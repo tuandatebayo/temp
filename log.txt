@@ -1,68 +1,127 @@
-(
-    set -eo pipefail
+{
+    echo "===== CURRENT TIME ====="
+    date
 
-    source /etc/profile.d/proxy.sh
-    export no_proxy="$NO_PROXY"
+    echo "===== SETUP STAGE ====="
+    grep -E 'Progress:|#### stage:' \
+        /var/log/cm-setup.log | tail -15
 
-    CFG=/root/.kube/config-default
-    TS=$(date +%Y%m%d-%H%M%S)
+    echo "===== SETUP PROCESS ====="
+    PID=$(pgrep -f '^/.*python3 .*cm-kubernetes-setup' | head -1)
+    echo "PID=$PID"
 
-    echo "===== CHECK SETUP PROCESS ====="
-    if pgrep -af '^/.*python3 .*cm-kubernetes-setup'; then
-        echo "ERROR: Setup still running"
-        exit 1
+    echo "===== ACTUAL PROCESS PROXY ====="
+    if [ -n "$PID" ]; then
+        tr '\0' '\n' < /proc/$PID/environ | grep -i proxy
     fi
 
-    echo "===== BACKUP KUBECONFIG ====="
-    cp -a "$CFG" "$CFG.bak.$TS"
+    echo "===== BCM PYTHON KUBERNETES CLIENT ====="
 
-    echo "===== FIND WORKING API SERVER ====="
-    API=""
+    /cm/local/apps/python312/bin/python3 - "$PID" <<'PY'
+import os
+import sys
+import subprocess
 
-    for IP in 10.64.105.103 10.64.105.104 10.64.105.105
-    do
-        echo "Testing $IP:6443"
+pid = sys.argv[1]
+env = os.environ.copy()
 
-        if kubectl --kubeconfig="$CFG" \
-            --server="https://$IP:6443" \
-            get --raw='/readyz' --request-timeout=5s
-        then
-            API="https://$IP:6443"
-            break
-        fi
-    done
+if pid:
+    with open(f"/proc/{pid}/environ", "rb") as f:
+        env = dict(
+            x.decode(errors="replace").split("=", 1)
+            for x in f.read().split(b"\0") if b"=" in x
+        )
 
-    if [ -z "$API" ]; then
-        echo "ERROR: All Kubernetes API endpoints unavailable"
-        exit 1
-    fi
+code = """
+import sys
+import kubernetes
+from kubernetes.client import Configuration
+from cmsetup.plugins.kubernetes.stages import stages
 
-    echo "===== SWITCH TO DIRECT API ====="
+print("Kubernetes Python Client:", kubernetes.__version__)
+cfg = Configuration()
+print("Client proxy:", cfg.proxy)
+print("Client no_proxy:", cfg.no_proxy)
 
-    CLUSTER=$(kubectl --kubeconfig="$CFG" \
-        config view --minify \
-        -o jsonpath='{.clusters[0].name}')
+host = sys.argv[1]
 
-    kubectl --kubeconfig="$CFG" config set-cluster \
-        "$CLUSTER" --server="$API"
+k = stages.kubectl_mod.Kubectl(
+    confpath="/root/.kube/config-default",
+    server=f"{host}:6443"
+)
 
-    export KUBECONFIG="$CFG"
+cm = k.read_namespaced_config_map(
+    "coredns",
+    namespace="kube-system"
+)
 
-    echo "===== VERIFY API ====="
-    kubectl get nodes --request-timeout=10s
+print("PASS:", host, cm.metadata.name)
+"""
 
-    echo "===== REMOVE KUBERNETES ====="
+for mode in ["CURRENT_PROXY", "WITHOUT_PROXY"]:
+    test_env = env.copy()
 
-    cm-kubernetes-setup \
-        --remove \
-        --cluster default \
-        --yes-i-really-mean-it \
-        --on-error-action abort \
-        -v
+    if mode == "WITHOUT_PROXY":
+        for key in list(test_env):
+            if key.lower() in (
+                "http_proxy", "https_proxy", "all_proxy"
+            ):
+                test_env.pop(key)
 
-    echo "===== VERIFY BCM CLEANUP ====="
-    cmsh -c "kubernetes; list"
-    cmsh -c "etcd; list"
-    cmsh -c "configurationoverlay; list"
+    for host in [
+        "dgx2-k8s-mt01",
+        "dgx2-k8s-mt02",
+        "dgx2-k8s-mt03"
+    ]:
+        print(f"\n===== {mode}: {host} =====", flush=True)
 
-) 2>&1 | tee "/root/k8s-remove-direct-api-$(date +%Y%m%d-%H%M%S).log"
+        try:
+            p = subprocess.run(
+                [sys.executable, "-u", "-c", code, host],
+                env=test_env,
+                timeout=20
+            )
+            print("Exit code:", p.returncode)
+        except subprocess.TimeoutExpired:
+            print("FAIL: TIMEOUT")
+PY
+
+    echo "===== PYTHON CLIENT PROXY SOURCE ====="
+
+    /cm/local/apps/python312/bin/python3 - <<'PY'
+import inspect
+from kubernetes.client import Configuration, rest
+
+for obj in [Configuration.__init__, rest.RESTClientObject.__init__]:
+    print("\nFILE:", inspect.getfile(obj))
+    for i, line in enumerate(inspect.getsource(obj).splitlines()):
+        if "proxy" in line.lower():
+            print(i, line)
+PY
+
+    echo "===== ETCD HEALTH ====="
+
+    ssh dgx2-k8s-mt01 '
+        PKI=/etc/kubernetes/pki/default
+
+        /cm/local/apps/etcd/current/bin/etcdctl \
+            --endpoints=https://10.64.105.103:2379,https://10.64.105.104:2379,https://10.64.105.105:2379 \
+            --cacert=$PKI/etcd/ca.crt \
+            --cert=$PKI/apiserver-etcd-client.crt \
+            --key=$PKI/apiserver-etcd-client.key \
+            --command-timeout=10s endpoint health
+    '
+
+    echo "===== BCM DELETE LB LABEL SOURCE ====="
+
+    grep -Rin -A 50 -E '^class .*Delete.*Exclude' \
+        /cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes/stages/
+
+    echo "===== KUBERNETES STATUS ====="
+    kubectl get nodes
+    kubectl get ns
+    helm list -A
+
+    echo "===== END ====="
+
+} 2>&1 | tee "/root/k8s-rootcause-$(date +%Y%m%d-%H%M%S).log"
