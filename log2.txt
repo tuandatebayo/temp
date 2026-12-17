@@ -1,0 +1,301 @@
+root@dgx2-bcm-hn01a:~# grep -Ei 'hl3-dgx-b300-02g|10\.64\.105\.37' /var/log/cmdaemon | tail -n 200
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 0 CloudTypes from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 0 OCIInstancePools from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 0 OCIGPUMemoryClusters from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 14 Devices from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 10 NodeHierarchyRules from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 0 NodeGroups from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 5 ConfigurationOverlays from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 104 MonitoringDataProducers from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 1284 MonitoringMeasurables from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 2 MonitoringConsolidators from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 14 MonitoringActions from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 3 MonitoringTriggers from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 0 StandaloneMonitoredEntities from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Retrieved 93 PrometheusQueries from active head node / director
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: DeviceManager::updateLookupMaps, devices: 14
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [MonitoringController::start]
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   WLM   ]   Info: Start WlmNotifier
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [MonitoringController::start], client services, started: 8 / 8, stopped: 0 / 0 (total: 21)
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [MonitoringController::update], start too soon
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: InitialManagerFill::finalize
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Got 1591 objects from active head node / director (https://master:8081), initialized: 1, result: 1
+Dec 17 10:11:07 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Managers fully initialized
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Run special node settings: /cm/local/apps/cmd/scripts/update-node-params.py
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No need to update kernel parameters
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Running locally
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [FileWriteInfoManager::start], loaded: 0
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Global config EnableCloudUpdateKernelParameters = 1
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, enp83s0f1np1, 46:D9:3B:BB:F3:64 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibp204s0f0, 00:00:01:5F:FE:80:00:00:00:00:00:00:04:23:A3:03:00:3B:0A:8E (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo8, 00:00:01:14:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:46 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibs301f3, 00:00:02:19:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:15 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo6, 00:00:01:93:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:16 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo12, 00:00:01:04:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:66 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibs301f1, 00:00:01:B4:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:13 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo4, 00:00:01:46:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:12 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, bond0, 46:D9:3B:BB:F3:64 (1)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, bmc_redfish0, 42:F9:FC:F4:BC:D0 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo10, 00:00:00:A9:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:76 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibp83s0f0, 00:00:01:16:FE:80:00:00:00:00:00:00:04:23:A3:03:00:3B:61:10 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo9, 00:00:00:DD:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:26 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, bond0.242, 46:D9:3B:BB:F3:64 (1)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo7, 00:00:00:E4:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:36 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, eno1, 4C:BB:47:C5:35:D8 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, enp204s0f1np1, 46:D9:3B:BB:F3:64 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo13, 00:00:00:F1:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:86 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibs301f2, 00:00:01:19:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:14 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::populate], found, ibo11, 00:00:00:F9:FE:80:00:00:00:00:00:00:48:31:06:03:00:73:DB:56 (0)
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Not setting cmdaemonUrl, management IP is 0.0.0.0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: ServiceStateCache, retrieved 0 service states, after: 0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Updated accelerators, count: 8 / 627, changed: 0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: ConfigWriter, unable to read: /var/spool/cmd/my.master.cmd.url
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: ConfigWriter, unable to read: /var/run/cmd.url
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Unable to set arch/OS info: https://master:8081, forward:
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Creating service for name: 'cuda-dcgm', initd name: 'nvidia-dcgm', addToChkConfig: 1, stopped: 0/0
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Adding service cuda-dcgm (cuda-dcgm), managed: 1
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: [OSService::initialize] cuda-dcgm allow start file: /var/spool/cmd/cuda-dcgm.nostart
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Creating service for name: 'rshim', initd name: '', addToChkConfig: 1, stopped: 0/0
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Adding service rshim (rshim), managed: 1
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: [OSService::initialize] rshim allow start file: /var/spool/cmd/rshim.nostart
+Dec 17 10:11:15 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: migrate service cuda-dcgm
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Creating service for name: 'mst', initd name: '', addToChkConfig: 1, stopped: 0/0
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Adding service mst (mst), managed: 1
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: [OSService::initialize] mst allow start file: /var/spool/cmd/mst.nostart
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: migrate service rshim
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: /bin/systemctl enable mst, exitcode = 1, signal = 0
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Creating service for name: 'nslcd', initd name: 'nslcd', addToChkConfig: 1, stopped: 0/0
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Adding service nslcd (nslcd), managed: 1
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: [OSService::initialize] nslcd allow start file: /var/spool/cmd/nslcd.nostart
+Dec 17 10:11:16 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: migrate service mst
+Dec 17 10:11:17 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [LabeledEntityManager::stop_cache]
+Dec 17 10:11:17 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: CMDaemon::updateSelf, initialize GPU tools
+Dec 17 10:11:17 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: initialize GPUToolsDCGM
+Dec 17 10:11:17 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: migrate service nslcd
+Dec 17 10:11:18 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [WlmServerCache::fill_map], size: 1
+Dec 17 10:11:18 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: WlmServerCache as 1, total ready: 1
+Dec 17 10:11:19 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Report file changes: 2 / 2
+Dec 17 10:11:22 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: ResourcePoolManagerSlave as 1, total ready: 2
+Dec 17 10:11:25 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: OSService::performUpdate call for: cuda-dcgm, first time
+Dec 17 10:11:25 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: cuda-dcgm as 1, total ready: 3
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: OSService::performUpdate call for: rshim, first time
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: rshim as 1, total ready: 4
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: OSService::performUpdate call for: mst, first time
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: mst as 1, total ready: 5
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [SysInfoCollectorManager::update], added: 2ea14b12-424a-42e0-9d44-f5bf989a8f7b (new, cache), total: 1
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Session for hl3-dgx-b300-02g: 325df3ae-031e-4064-8b21-b57ce4d440c6 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 00000000-0000-0000-0000-000000000000 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   HA    ]   Info: Got 0 failover status from active head node
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [  PROV   ]   Info: ProcessorSlave starting, existing queue: 0
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Ramdisk kernel cache, started: 0
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [  Tasks  ]   Info: BackgroundTaskManager::start
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: InfoScriptManager, started
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: ScriptHookManager, started, directory: /cm/local/apps/cmd/scripts/hooks/, hooks: 0
+Dec 17 10:11:26 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Synchronizing CA to hl3-dgx-b300-02g: client-type=1025, component=ldap (/cm/local/apps/openldap/etc/certs/ca.pem), private-key=false (/cm/local/apps/openldap/etc/certs/ca.key)
+Dec 17 10:11:26 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Synchronizing CA to hl3-dgx-b300-02g: client-type=1027, component=prs (/cm/local/apps/prs/etc/ca.pem), private-key=false (/cm/local/apps/prs/etc/ca.key)
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: CertManager::component_ca_received_from_headnode: cert= /C=US/ST=US/L=Santa Clara/O=NVIDIA Inc/OU=Bright Licensing/CN=CMDaemon LDAPS
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Could not get user/group for service invalidator: /
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: CertManager::component_ca_received_from_headnode: cert= /C=US/ST=US/L=Santa Clara/O=NVIDIA Inc/OU=Bright Licensing/CN=PRS
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Could not get user/group for service invalidator: /
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [GNSSLocationScraper::start], script: /cm/local/apps/cmd/scripts/cm-collect-gnss.py
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [MIGManager::start], script: /cm/local/apps/cmd/scripts/cm-mig-manage
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: MIGManager::start, no MIG settings to apply
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [NVSMManager::start], script: /cm/local/apps/cmd/scripts/cm-nvsm-manage
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [NVDebugManager::start], script: /cm/local/apps/cmd/scripts/cm-nvdebug-manage
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [DPUManager::start], script: /cm/local/apps/cmd/scripts/cm-dpu-manage
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [  USER   ]   Info: Updated /etc/ssh/sshd_config with usernames with disabled password
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [  USER   ]   Info: sshd.service, reload exit: 1
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: CMDaemon::Connect [  END  ]
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Event bucket started
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::start], running, fd: 25, efd: 26
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [Interface::run], start
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: GPUTools::do_maintenance, delay sending empty nv domain/partition info, uptime: 467 < 600
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: OSService::performUpdate call for: nslcd, first time
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Nslcd performing update, count: 1
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: nslcd as 1, total ready: 6
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [NodeHierarchyConfiguration::update], adding HA groups: 0
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [NodeHierarchyConfiguration::update], configuration updated, rules: 10, nodes: 14, devices: 14
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: SSHJumpConfig as 1, total ready: 7
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: NodeHierarchyConfiguration as 1, total ready: 8
+Dec 17 10:11:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: ProxyService as 1, total ready: 9
+Dec 17 10:11:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: GPUToolsDCGM as 1, total ready: 10
+Dec 17 10:11:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: WlmSupervisorManager as 1, total ready: 11
+Dec 17 10:11:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Report file changes: 4 / 4
+Dec 17 10:11:36 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: StatusRemoteManager::get_up_down_closed_muted: 6, 8, 6, 0
+Dec 17 10:11:36 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [DynamicResourcesCache::update], size: 1, updates: 1
+Dec 17 10:11:37 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: StatusRemoteManager::get_up_down_closed_muted: 6, 8, 6, 0
+Dec 17 10:11:37 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [MonitoringController::executeUpdateFollowUp], count: 1
+Dec 17 10:11:37 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [TaskInitializer::reinitialize] 0 / 29, producers: 1, entities: 1
+Dec 17 10:11:37 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [MonitoringController::update], done first update: 1, server: 0, client: 1
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: WLMRoleStateChange as 1, total ready: 12
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: Updating system configuration files
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: ConfigDumper as 1, total ready: 13
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: RamdiskService as 1, total ready: 14
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: updateHostsFile: updated /etc/hosts file
+Dec 17 10:11:41 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: SysConfigWriter::updateRsyslog, updated: /etc/rsyslog.conf, targets: dgx2-bcm-hn01a, dgx2-bcm-hn01b
+Dec 17 10:11:42 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: SysConfigWriter::updateSmtp, updated: /etc/postfix/main.cf
+Dec 17 10:11:42 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: SysConfigWriter::updateSmtp, updated: /etc/aliases
+Dec 17 10:11:44 hl3-dgx-b300-02g cmd: [  CONF   ]   Info: Updating system configuration files [done]
+Dec 17 10:11:44 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [ReadyService::mark], marked: SysConfigWriter as 1, total ready: 15
+Dec 17 10:11:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Report file changes: 10 / 10
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: GPUTools::do_maintenance, delay sending empty nv domain/partition info, uptime: 498 < 600
+Dec 17 10:12:17 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: init_connect, error: 0
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: connected, gpu: 0, 1, 2, 3, 4, 5, 6, 7[GPU](2147483647), nvswitch:[SWITCH](2147483646), cpu:[CPU](0), cpu core:[CPU_CORE](0), compure instance: [CI](0)
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: initializeMonitoring, driver version: 580.173.02
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: GPU field not available: cpu_core_clock_speed
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: GPU fields, gpu: 55, nvswitch: 45, compute instance: 5, cpu: 3, cpu core: 0, not available: 1, total: 106
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring error watching compute_instance field group 6: Bad parameter passed to function (-1)
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring watching nvswitch field group 5
+Dec 17 10:12:22 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring watching GPU fabric field group 8
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring watching GPU platform field group 9
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring watching GPU field group 4
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring error watching CPU field group 7: Bad parameter passed to function (-1)
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: monitoring error watching CPU core field group 0: Bad parameter passed to function (-1)
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   MON   ]   Info: [TaskInitializer::reinitialize] 1 / 29, producers: 1, entities: 0
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: update profiling gpus: 0, 1, 2, 3, 4, 5, 6, 7, provided: , fields: , append: 0
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 0, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 1, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 2, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 3, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 4, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 5, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 6, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: profiling watch gpu: 7, no fields
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: update_profiling_metric_fields, result: 1, error:
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: resume_profiling (failed), code: -6
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: reset_profiling
+Dec 17 10:12:23 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: DCGM: connected
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [SysInfoCollectorManager::update], updated: 2ea14b12-424a-42e0-9d44-f5bf989a8f7b (cache), total: 1
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: GPUTools::do_maintenance, reported NV domains: 8
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   GPU   ]   Info: GPUTools::do_maintenance, reported NV platforms: 8
+Dec 17 10:12:50 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: StatusRemoteManager::get_up_down_closed_muted: 6, 8, 6, 0
+Dec 17 10:12:50 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: StatusRemoteManager::get_up_down_closed_muted: 6, 8, 6, 0
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [ SERVICE ]   Info: Service mst is not running, attempting to restart
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+root@dgx2-bcm-hn01a:~#
+[dgx2-bcm-hn01a->device[hl3-dgx-b300-02g]]% show
+Parameter                               Value
+--------------------------------------- -------------------------------------------------------------
+Hostname                                hl3-dgx-b300-02g
+IP                                      10.64.105.37
+Network                                 dgx-internal
+Revision
+Type                                    PhysicalNode
+Mac                                     4C:BB:47:C5:35:D8
+Use exclusively for                      (category:dgx-category)
+Category                                dgx-category
+Activation                              Mon, 14 Dec 2026 16:39:35 +07
+Rack
+Chassis                                 < not set >
+Access Settings                         <submode>
+Roles                                   <0 in submode>
+Software image                          dgx-image-clone (category:dgx-category)
+Node installer disk                     no
+Install boot record                     no
+Install mode
+Next install mode
+Time zone                               Asia/Ho_Chi_Minh (partition:base)
+Management network
+Data node                               no
+Disk setup                              <3099 bytes> (category:dgx-category)
+Hardware RAID configuration             <0B>
+Initialize script                       <0B>
+Finalize script                         <0B>
+BIOS setup                              < not set >
+Allow networking restart                no
+PXE Label
+Block devices cleared on next boot
+Provisioning interface                  eno1
+Provisioning Transport                  RSYNCDAEMON
+Exclude list manipulate script          <0B>
+Exclude list full install               <0B>
+Exclude list sync install               <0B>
+Exclude list update                     <0B>
+Exclude list grab                       <0B>
+Exclude list grab new                   <0B>
+Power control                           none
+Custom power script
+Custom power script argument
+Power distribution units
+IO scheduler
+Kernel version                          6.8.0-149-generic (software image:dgx-image-clone)
+Kernel parameters                       rd.driver.blacklist=nouveau (software image:dgx-image-clone)
+Kernel output console                   tty0 (software image:dgx-image-clone)
+Boot loader                             syslinux (dgx-category)
+Boot loader protocol                    HTTP (dgx-category)
+Boot loader file
+Kernel modules                          55 (software image:dgx-image-clone)
+FIPS                                    no (dgx-category)
+Template node                           no
+From template node
+Default gateway                         10.64.105.254 (network: dgx-internal)
+Default gateway metric                  0
+Switch ports
+Interfaces                              <13 in submode>
+Static routes                           <0 in submode>
+GPU Settings                            <0 in submode>
+BMC Settings                            <submode>
+SELinux Settings                        <submode>
+Filesystem mounts                       <0 in submode>
+Filesystem exports                      <0 in submode>
+Services                                <0 in submode>
+Userdefined1
+Userdefined2
+User defined resources
+Supports GNSS                           no
+Custom ping script
+Custom ping script argument
+Custom remote console script
+Custom remote console script argument
+Partition                               base
+Version config files                    no
+Part number
+Serial number
+Authentication service                  category
+Notes                                   <0B>
+Prometheus metric forwarders            <0 in submode>
+[dgx2-bcm-hn01a->device[hl3-dgx-b300-02g]]% interfaces
+[dgx2-bcm-hn01a->device[hl3-dgx-b300-02g]->interfaces]% ls
+Type         Network device name    IP               Network          Start if
+------------ ---------------------- ---------------- ---------------- --------
+bond         bond0                  0.0.0.0          dgx-internal     always
+physical     eno1 [prov]            10.64.106.25     dgx-pxeboot      always
+physical     enp204s0f1np1 (bond0)  0.0.0.0                           always
+physical     enp83s0f1np1 (bond0)   0.0.0.0                           always
+physical     ibp112s0               10.65.6.25       ibnet            always
+physical     ibp151s0               10.65.2.25       ibnet            always
+physical     ibp185s0               10.65.4.25       ibnet            always
+physical     ibp220s0               10.65.3.25       ibnet            always
+physical     ibp237s0               10.65.1.25       ibnet            always
+physical     ibp23s0                10.65.5.25       ibnet            always
+physical     ibp57s0                10.65.7.25       ibnet            always
+physical     ibp95s0                10.65.8.25       ibnet            always
+vlan         bond0.242              10.64.105.37     dgx-internal     always
+[dgx2-bcm-hn01a->device[hl3-dgx-b300-02g]->interfaces]%
