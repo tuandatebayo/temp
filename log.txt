@@ -1,26 +1,133 @@
-source /etc/profile.d/proxy.sh
+(
+    set -euo pipefail
+    umask 077
 
-LOG="/root/k8s-recovery-status-$(date +%Y%m%d-%H%M%S).log"
+    source /etc/profile.d/proxy.sh
 
-{
-    echo "===== SETUP PROCESS ====="
-    pgrep -af cm-kubernetes-setup
+    PKI=/etc/kubernetes/pki/default
+    SRC=dgx2-k8s-mt01
+    TS=$(date +%Y%m%d-%H%M%S)
+    DIR="/root/etcd-repair-$TS"
 
-    echo "===== BACKUP STATUS ====="
-    ls -lh /root/k8s-recovery-*/*
+    mkdir -m 700 "$DIR"
 
-    echo "===== NO_PROXY ====="
-    env | grep -i no_proxy
+    echo "===== VERIFY SETUP STOPPED ====="
+    if pgrep -af '^/.*python3 .*cm-kubernetes-setup'; then
+        echo "ERROR: Setup is still running"
+        exit 1
+    fi
 
-    echo "===== SETUP OPTIONS ====="
-    cm-kubernetes-setup --help
+    echo "===== ETCD HEALTH AND SNAPSHOT ====="
+    ssh "$SRC" "
+        set -e
+        ETCD=/cm/local/apps/etcd/current/bin/etcdctl
+        export ETCDCTL_ENDPOINTS=https://10.64.105.103:2379
+        export ETCDCTL_CACERT=$PKI/etcd/ca.crt
+        export ETCDCTL_CERT=$PKI/apiserver-etcd-client.crt
+        export ETCDCTL_KEY=$PKI/apiserver-etcd-client.key
 
-    echo "===== KUBERNETES STATUS ====="
-    kubectl get nodes
-    kubectl get ns
-    helm list -A
+        \$ETCD endpoint health
+        \$ETCD snapshot save /root/etcd-repair-$TS.db
+    "
 
-    echo "===== LAST SETUP LOG ====="
-    tail -30 /var/log/cm-setup.log
+    echo "===== COPY VALID CERTIFICATE PAIR ====="
+    scp "$SRC:$PKI/apiserver-etcd-client.crt" "$DIR/"
+    scp "$SRC:$PKI/apiserver-etcd-client.key" "$DIR/"
+    chmod 600 "$DIR"/*
 
-} 2>&1 | tee "$LOG"
+    for NODE in dgx2-k8s-mt02 dgx2-k8s-mt03
+    do
+        echo "========== REPAIR $NODE =========="
+
+        case "$NODE" in
+            dgx2-k8s-mt02) IP=10.64.105.104 ;;
+            dgx2-k8s-mt03) IP=10.64.105.105 ;;
+        esac
+
+        REMOTE="/root/etcd-cert-backup-$TS"
+
+        ssh "$NODE" "mkdir -m 700 -p $REMOTE/new"
+
+        scp "$DIR"/apiserver-etcd-client.{crt,key} \
+            "$NODE:$REMOTE/new/"
+
+        ssh "$NODE" bash -s -- "$IP" "$REMOTE" <<'EOF'
+set -euo pipefail
+
+IP="$1"
+BACKUP="$2"
+PKI=/etc/kubernetes/pki/default
+
+echo "===== VERIFY CERTIFICATE ====="
+
+openssl verify -purpose sslserver \
+    -verify_ip "$IP" \
+    -CAfile "$PKI/etcd/ca.crt" \
+    "$BACKUP/new/apiserver-etcd-client.crt"
+
+openssl verify -purpose sslclient \
+    -CAfile "$PKI/etcd/ca.crt" \
+    "$BACKUP/new/apiserver-etcd-client.crt"
+
+cmp \
+    <(openssl x509 -in "$BACKUP/new/apiserver-etcd-client.crt" -pubkey -noout) \
+    <(openssl pkey -in "$BACKUP/new/apiserver-etcd-client.key" -pubout)
+
+echo "===== BACKUP ORIGINAL CERTIFICATE ====="
+
+cp -a "$PKI"/apiserver-etcd-client.{crt,key} "$BACKUP/"
+
+echo "===== INSTALL VALID CERTIFICATE ====="
+
+for EXT in crt key
+do
+    FILE="apiserver-etcd-client.$EXT"
+    TMP=$(mktemp "$PKI/.etcd-cert.XXXXXX")
+
+    cat "$BACKUP/new/$FILE" > "$TMP"
+    chown --reference="$PKI/$FILE" "$TMP"
+    chmod --reference="$PKI/$FILE" "$TMP"
+    mv -f "$TMP" "$PKI/$FILE"
+done
+
+systemctl is-active etcd
+
+openssl x509 -in "$PKI/apiserver-etcd-client.crt" \
+    -noout -subject -ext subjectAltName -fingerprint -sha256
+EOF
+
+        echo "===== VERIFY ENDPOINT $IP ====="
+
+        ssh "$SRC" "
+            /cm/local/apps/etcd/current/bin/etcdctl \
+                --endpoints=https://$IP:2379 \
+                --cacert=$PKI/etcd/ca.crt \
+                --cert=$PKI/apiserver-etcd-client.crt \
+                --key=$PKI/apiserver-etcd-client.key \
+                --command-timeout=10s \
+                endpoint health
+        "
+    done
+
+    echo "===== FINAL ETCD CLUSTER HEALTH ====="
+
+    ssh "$SRC" "
+        export ETCDCTL_ENDPOINTS=https://10.64.105.103:2379,https://10.64.105.104:2379,https://10.64.105.105:2379
+        export ETCDCTL_CACERT=$PKI/etcd/ca.crt
+        export ETCDCTL_CERT=$PKI/apiserver-etcd-client.crt
+        export ETCDCTL_KEY=$PKI/apiserver-etcd-client.key
+
+        /cm/local/apps/etcd/current/bin/etcdctl endpoint health
+        /cm/local/apps/etcd/current/bin/etcdctl endpoint status -w table
+    "
+
+    echo "===== KUBERNETES API ====="
+    kubectl get --raw='/readyz?verbose'
+
+    echo "===== SETUP RECOVERY OPTIONS ====="
+    cm-kubernetes-setup --help |
+        grep -Ei -A 3 'resume|retry|add-operators|on-error-action'
+
+    echo "===== COMPLETED ====="
+
+) 2>&1 | tee "/root/etcd-repair-$(date +%Y%m%d-%H%M%S).log"
