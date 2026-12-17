@@ -1,106 +1,77 @@
-root@dgx2-bcm-hn01a:~# bash log2.txt
-===== BCM VERSION =====
-cm-etcd 3.5.25-100104-cm11.0-5e7f36e727
-cm-kube-diagnose        11.0.1-100107-cm11.0-70746a0178
-cm-kubernetes-local-path-provisioner    0.0.36-100174-cm11.0-35a18992dc
-cm-kubernetes-permissions-manager       0.7.0-100183-cm11.0-87468dab09
-cm-python3      11.0-100208-cm11.0-fda1890635
-cm-python312    3.12.16-100103-cm11.0-27c2cdf557
-cm-setup        11.0-124260-cm11.0-7c7daf0c19
-cmdaemon        11.0-165271-cm11.0-987d2dffd3
-cmdaemon-cmsh   11.0-165271-cm11.0-987d2dffd3
-cmdaemon-pythoncm       11.0-165271-cm11.0-987d2dffd3
-cmdaemon-remotecm       11.0-165271-cm11.0-987d2dffd3
-===== CURRENT PROXY =====
-no_proxy=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g
-ftp_proxy=http://172.16.190.254:8080/
-https_proxy=http://172.16.190.254:8080/
-NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g
-FTP_PROXY=http://172.16.190.254:8080/
-HTTPS_PROXY=http://172.16.190.254:8080/
-HTTP_PROXY=http://172.16.190.254:8080/
-http_proxy=http://172.16.190.254:8080/
-===== TEST PYTHON CLIENT PROXY =====
-Python: 3.12.16 (main, Nov 12 2026, 17:22:24) [GCC 14.2.0]
-Kubernetes Client: 35.0.0
-Library: /cm/local/apps/python312/lib/python3.12/site-packages/kubernetes/__init__.py
+{
+    echo "===== HOSTNAME ====="
+    hostname
 
-===== HOST: 127.0.0.1:10443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+    echo "===== BCM PACKAGES ====="
+    dpkg-query -W | grep -Ei \
+        'cm-setup|cmdaemon|cm-python|cm-kube|cm-etcd'
 
-===== HOST: master:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+    echo "===== PYTHON CLIENT ====="
 
-===== HOST: dgx2-k8s-mt01:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+    /cm/local/apps/python312/bin/python3 - <<'PY'
+import os
+import sys
+import inspect
+import hashlib
+import kubernetes
 
-===== HOST: dgx2-k8s-mt02:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+from kubernetes.client import Configuration, ApiClient
 
-===== HOST: dgx2-k8s-mt03:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+print("Python:", sys.version)
+print("Kubernetes Client:", kubernetes.__version__)
 
-===== HOST: dgx2-k8s-mt01.cm.cluster:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+path = inspect.getfile(Configuration)
 
-===== HOST: 10.64.105.100:10443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+print("Source:", path)
+print("SHA256:", hashlib.sha256(open(path, "rb").read()).hexdigest())
 
-===== HOST: 10.64.105.103:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+print("\n===== NO_PROXY SOURCE =====")
 
-===== HOST: 10.64.105.104:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+for i, line in enumerate(
+    inspect.getsource(Configuration.__init__).splitlines()
+):
+    if "proxy" in line.lower():
+        print(i, line)
 
-===== HOST: 10.64.105.105:6443 =====
-Proxy: http://172.16.190.254:8080/
-No proxy: None
-Pool manager: ProxyManager
-RESULT: FAIL - USING PROXY
+print("\n===== STANDARDIZED PROXY TEST =====")
 
-===== BCM KUBECTL IMPLEMENTATION =====
-SOURCE: /cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/shared/functions/kubernetes/kubectl.py
-    def __init__(
-        self,
-        exepath: str = kube_constants.KUBECTL_EXECUTABLE,
-        *,
-        confpath: str,
-        server: str = "",
-    ) -> None:
-        self.exepath: str = exepath
-        self.kubeconfig: str = confpath
-        self.server: str = server
-        self.env: MutableMapping[str, str] = os.environ.copy()
+os.environ["HTTP_PROXY"] = "http://172.16.190.254:8080/"
+os.environ["HTTPS_PROXY"] = os.environ["HTTP_PROXY"]
+os.environ["http_proxy"] = os.environ["HTTP_PROXY"]
+os.environ["https_proxy"] = os.environ["HTTP_PROXY"]
 
-===== BCM CLEANUP STATUS =====
-===== PROXY CONNECTIVITY =====
-Tigera HTTP=200
-===== END =====
-root@dgx2-bcm-hn01a:~#
+os.environ["NO_PROXY"] = "localhost,127.0.0.1,master,test-master,10.64.105.103"
+os.environ["no_proxy"] = os.environ["NO_PROXY"]
+
+for host in [
+    "https://127.0.0.1:10443",
+    "https://master:6443",
+    "https://test-master:6443",
+    "https://10.64.105.103:6443",
+    "https://registry.k8s.io"
+]:
+    cfg = Configuration(host=host)
+    api = ApiClient(configuration=cfg)
+
+    print(host)
+    print("Proxy:", cfg.proxy)
+    print("No_proxy:", cfg.no_proxy)
+    print("Pool:", type(api.rest_client.pool_manager).__name__)
+
+    api.close()
+
+PY
+
+    echo "===== BCM API IMPLEMENTATION ====="
+
+    FILE=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/shared/functions/kubernetes/kubectl.py
+
+    sha256sum "$FILE"
+
+    grep -n -A 35 'def read_namespaced_config_map' "$FILE"
+
+    grep -nE 'ApiClient|Configuration|load_kube_config|subprocess|CoreV1Api' "$FILE"
+
+    echo "===== END ====="
+
+} 2>&1 | tee "/root/bcm-baseline-$(hostname -s).log"
