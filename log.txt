@@ -1,21 +1,49 @@
-for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
-do
-    echo "========== $NODE =========="
+export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
+export no_proxy="$NO_PROXY"
 
-    echo "===== DNS ====="
-    getent ahostsv4 "$NODE"
+LOG="/root/k8s-proxy-check-$(date +%Y%m%d-%H%M%S).log"
 
-    echo "===== API WITH CURRENT PROXY ====="
-    kubectl --kubeconfig=/root/.kube/config-default \
-        --server="https://$NODE:6443" \
-        get cm coredns -n kube-system \
-        --request-timeout=10s
+{
+    echo "========== NO_PROXY =========="
+    env | grep -i no_proxy
 
-    echo "===== API WITHOUT PROXY ====="
-    env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-        -u http_proxy -u https_proxy -u all_proxy \
+    echo "========== API HOSTNAME TEST =========="
+    for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+    do
+        echo "===== $NODE ====="
+
         kubectl --kubeconfig=/root/.kube/config-default \
-        --server="https://$NODE:6443" \
-        get cm coredns -n kube-system \
-        --request-timeout=10s
-done
+            --server="https://$NODE:6443" \
+            get cm coredns -n kube-system \
+            --request-timeout=10s
+    done
+
+    echo "========== SETUP PROCESS =========="
+    pgrep -af cm-kubernetes-setup
+
+    echo "========== SETUP PROCESS NO_PROXY =========="
+    for PID in $(pgrep -f '^/.*python3 .*cm-kubernetes-setup')
+    do
+        echo "===== PID $PID ====="
+        tr '\0' '\n' < /proc/$PID/environ | grep -i no_proxy
+    done
+
+    echo "========== PERSISTENT PROXY CONFIG =========="
+    grep -in no_proxy /etc/environment /etc/profile \
+        /etc/profile.d/*.sh /root/.bashrc /root/.profile \
+        2>/dev/null
+
+    echo "========== SETUP PROGRESS =========="
+    grep -Ei 'Progress:|#### stage:|ERROR|Forbidden|timeout|Could not confirm' \
+        /var/log/cm-setup.log | tail -50
+
+    echo "========== KUBERNETES STATUS =========="
+    kubectl get nodes -o wide
+    kubectl get ns
+    kubectl get pods -A
+    helm list -A
+
+    echo "========== END =========="
+} 2>&1 | tee "$LOG"
+
+echo "LOG SAVED: $LOG"
