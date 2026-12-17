@@ -1,122 +1,73 @@
-LOG="/root/k8s-etcd-debug-$(date +%Y%m%d-%H%M%S).log"
+LOG=/root/etcd-final-check-$(date +%Y%m%d-%H%M%S).log
 
 {
-    echo "========== HEADNODE =========="
-    hostname
-    date
-    ip -br addr
-    ip route
-    env | grep -i proxy
+    echo "===== BCM ETCD CONFIG ====="
+    cmsh -c "etcd; use kube-default; show"
 
-    echo "========== KUBERNETES STATUS =========="
-    kubectl get nodes -o wide
-    kubectl get pods -A -o wide
-    helm list -A --all
+    echo "===== BCM ETCD OVERLAY ====="
+    cmsh -c "configurationoverlay; use kube-default-etcd; roles; list"
 
-    echo "========== API ENDPOINT =========="
-    kubectl config view --minify \
-        -o jsonpath='{.clusters[0].cluster.server}'
-    echo
+    echo "===== BCM K8S CONFIG ====="
+    cmsh -c "kubernetes; use default; show"
 
-    echo "========== API READINESS =========="
-    kubectl get --raw='/readyz?verbose' \
-        --request-timeout=10s
+    echo "===== ETCD CLUSTER HEALTH ====="
+    ssh dgx2-k8s-mt01 '
+        PKI=/etc/kubernetes/pki/default
+        ETCDCTL=/cm/local/apps/etcd/current/bin/etcdctl
 
-    echo "========== API READINESS WITHOUT PROXY =========="
-    env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-        -u http_proxy -u https_proxy -u all_proxy \
-        kubectl get --raw='/readyz?verbose' \
-        --request-timeout=10s
+        export ETCDCTL_API=3
 
-    echo "========== ETCD CERTIFICATES FROM HEADNODE =========="
+        for IP in 10.64.105.103 10.64.105.104 10.64.105.105
+        do
+            echo "===== ETCD $IP ====="
+
+            "$ETCDCTL" \
+                --endpoints=https://$IP:2379 \
+                --cacert="$PKI/etcd/ca.crt" \
+                --cert="$PKI/apiserver-etcd-client.crt" \
+                --key="$PKI/apiserver-etcd-client.key" \
+                --dial-timeout=5s \
+                --command-timeout=10s \
+                endpoint health
+        done
+
+        "$ETCDCTL" \
+            --endpoints=https://10.64.105.103:2379 \
+            --cacert="$PKI/etcd/ca.crt" \
+            --cert="$PKI/apiserver-etcd-client.crt" \
+            --key="$PKI/apiserver-etcd-client.key" \
+            --write-out=table member list
+    '
+
+    echo "===== DIRECT API READINESS ====="
     for IP in 10.64.105.103 10.64.105.104 10.64.105.105
     do
-        echo "===== ETCD $IP ====="
-        timeout 8 openssl s_client \
-            -connect "$IP:2379" </dev/null 2>/dev/null |
-        openssl x509 -noout -subject -issuer \
-            -dates -ext subjectAltName -fingerprint -sha256
+        echo "===== API $IP ====="
+        kubectl --kubeconfig=/root/.kube/config-default \
+            --server="https://$IP:6443" \
+            get --raw="/readyz?verbose" \
+            --request-timeout=10s
     done
 
+    echo "===== BCM MANAGEMENT NETWORK ====="
     for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
     do
-        echo "========== $NODE =========="
-
-        ssh -o ConnectTimeout=10 "$NODE" '
-            hostname
-            date
-            ip -br addr
-            ip route
-
-            echo "===== PROXY ====="
-            env | grep -i proxy
-
-            echo "===== ETCD SERVICE ====="
-            systemctl status etcd --no-pager -l
-            systemctl cat etcd
-
-            echo "===== ETCD PROCESS ====="
-            ps -ef | grep "[e]tcd"
-
-            echo "===== LISTENING PORTS ====="
-            ss -lntp | grep -E "2379|2380|6443"
-
-            echo "===== API SERVER CONFIG ====="
-            grep -Ei "etcd|proxy|certificate" \
-                /etc/kubernetes/manifests/kube-apiserver.yaml
-
-            echo "===== ETCD CERTIFICATE FILES ====="
-            find /etc/etcd /etc/kubernetes /cm/local/apps/etcd \
-                -type f \( -name "*.crt" -o -name "*.pem" \) \
-                2>/dev/null |
-            while read -r CERT
-            do
-                if openssl x509 -in "$CERT" -noout 2>/dev/null
-                then
-                    echo "----- $CERT -----"
-                    openssl x509 -in "$CERT" -noout \
-                        -subject -issuer -dates \
-                        -ext subjectAltName -fingerprint -sha256
-                fi
-            done
-
-            echo "===== ETCD REMOTE CERTIFICATES ====="
-            for IP in 10.64.105.103 10.64.105.104 10.64.105.105
-            do
-                echo "----- $IP:2379 -----"
-                timeout 8 openssl s_client \
-                    -connect "$IP:2379" </dev/null 2>/dev/null |
-                openssl x509 -noout -subject -issuer \
-                    -ext subjectAltName -fingerprint -sha256
-            done
-
-            echo "===== ETCD LOG ====="
-            journalctl -u etcd -n 100 --no-pager
-
-            echo "===== KUBELET LOG ====="
-            journalctl -u kubelet -n 50 --no-pager
-
-            echo "===== CONTAINERD PROXY ====="
-            systemctl show containerd -p Environment
-
-            echo "===== API SERVER LOG ====="
-            CID=$(crictl ps --name kube-apiserver -q | head -1)
-            if [ -n "$CID" ]; then
-                crictl logs --tail=100 "$CID" 2>&1
-            fi
-        '
+        echo "===== $NODE ====="
+        cmsh -c "device use $NODE; show"
+        cmsh -c "device interfaces $NODE; list"
     done
 
-    echo "========== BCM ETCD CONFIG =========="
-    cmsh -c "etcd; list"
+    echo "===== CURRENT SETUP STAGE ====="
+    grep -E 'Progress:|#### stage:|status:' \
+        /var/log/cm-setup.log | tail -30
 
-    echo "========== BCM SETUP PROCESS =========="
-    pgrep -af cm-kubernetes-setup
+    echo "===== BCM WAIT IMPLEMENTATION ====="
+    grep -RinE 'wait.*kube.*api|wait.*api.*ready' \
+        /cm/local/apps/cm-setup/lib/python*/site-packages/cmsetup/plugins/kubernetes/ \
+        2>/dev/null | head -40
 
-    echo "========== BCM SETUP LOG =========="
-    tail -n 300 /var/log/cm-setup.log
-
-    echo "========== END =========="
+    echo "===== HELM RELEASES ====="
+    helm list -A
 
 } 2>&1 | tee "$LOG"
 
