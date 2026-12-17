@@ -1,0 +1,179 @@
+root@dgx2-bcm-hn01a:~# kubectl get node
+NAME               STATUS     ROLES                  AGE     VERSION
+dgx2-k8s-mt01      NotReady   control-plane,master   11m     v1.36.6
+dgx2-k8s-mt02      NotReady   control-plane,master   9m48s   v1.36.6
+dgx2-k8s-mt03      NotReady   control-plane,master   9m50s   v1.36.6
+hl3-dgx-b300-02g   NotReady   worker                 10m     v1.36.6
+root@dgx2-bcm-hn01a:~# kubectl get pod -A
+NAMESPACE     NAME                                    READY   STATUS    RESTARTS      AGE
+kube-system   coredns-589f44dc88-cgbgn                0/1     Pending   0             11m
+kube-system   coredns-589f44dc88-lbbj2                0/1     Pending   0             11m
+kube-system   kube-apiserver-dgx2-k8s-mt01            1/1     Running   0             10m
+kube-system   kube-apiserver-dgx2-k8s-mt02            1/1     Running   0             9m49s
+kube-system   kube-apiserver-dgx2-k8s-mt03            1/1     Running   0             9m53s
+kube-system   kube-controller-manager-dgx2-k8s-mt01   1/1     Running   1             11m
+kube-system   kube-controller-manager-dgx2-k8s-mt02   1/1     Running   0             9m49s
+kube-system   kube-controller-manager-dgx2-k8s-mt03   1/1     Running   0             9m53s
+kube-system   kube-proxy-5nsjl                        1/1     Running   0             10m
+kube-system   kube-proxy-n6rzf                        1/1     Running   0             9m53s
+kube-system   kube-proxy-qq667                        1/1     Running   2 (11m ago)   11m
+kube-system   kube-proxy-szr2j                        1/1     Running   0             9m51s
+kube-system   kube-scheduler-dgx2-k8s-mt01            1/1     Running   2 (11m ago)   11m
+kube-system   kube-scheduler-dgx2-k8s-mt02            1/1     Running   0             9m49s
+kube-system   kube-scheduler-dgx2-k8s-mt03            1/1     Running   0             9m53s
+root@dgx2-bcm-hn01a:~# kubectl describe node dgx2-k8s-mt01
+Name:               dgx2-k8s-mt01
+Roles:              control-plane,master
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    brightcomputing.com/node-category=k8s-master-category
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=dgx2-k8s-mt01
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+                    node-role.kubernetes.io/master=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Thu, 17 Dec 2026 15:27:46 +0700
+Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+                    node.kubernetes.io/not-ready:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  dgx2-k8s-mt01
+  AcquireTime:     <unset>
+  RenewTime:       Thu, 17 Dec 2026 15:39:43 +0700
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Thu, 17 Dec 2026 15:38:43 +0700   Thu, 17 Dec 2026 15:27:46 +0700   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Thu, 17 Dec 2026 15:38:43 +0700   Thu, 17 Dec 2026 15:27:46 +0700   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Thu, 17 Dec 2026 15:38:43 +0700   Thu, 17 Dec 2026 15:27:46 +0700   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            False   Thu, 17 Dec 2026 15:38:43 +0700   Thu, 17 Dec 2026 15:27:46 +0700   KubeletNotReady              container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+Addresses:
+  InternalIP:  10.64.105.103
+  Hostname:    dgx2-k8s-mt01
+Capacity:
+  cpu:                10
+  ephemeral-storage:  6080Mi
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16374384Ki
+  pods:               110
+Allocatable:
+  cpu:                10
+  ephemeral-storage:  5737807863
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16271984Ki
+  pods:               110
+System Info:
+  Machine ID:                 2b560de4d03046308417bf9ec404a13d
+  System UUID:                3acc3242-d1ae-8a5e-2ee3-e108b89f119d
+  Boot ID:                    df90b5ea-3a19-4de6-a630-177c48b31f92
+  Kernel Version:             6.8.0-149-generic
+  OS Image:                   Ubuntu 24.04.4 LTS
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.2
+  Kubelet Version:            v1.36.6
+PodCIDR:                      10.126.0.0/24
+PodCIDRs:                     10.126.0.0/24
+Non-terminated Pods:          (4 in total)
+  Namespace                   Name                                     CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                     ------------  ----------  ---------------  -------------  ---
+  kube-system                 kube-apiserver-dgx2-k8s-mt01             250m (2%)     0 (0%)      0 (0%)           0 (0%)         10m
+  kube-system                 kube-controller-manager-dgx2-k8s-mt01    200m (2%)     0 (0%)      0 (0%)           0 (0%)         11m
+  kube-system                 kube-proxy-qq667                         0 (0%)        0 (0%)      0 (0%)           0 (0%)         11m
+  kube-system                 kube-scheduler-dgx2-k8s-mt01             100m (1%)     0 (0%)      0 (0%)           0 (0%)         11m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                550m (5%)  0 (0%)
+  memory             0 (0%)     0 (0%)
+  ephemeral-storage  0 (0%)     0 (0%)
+  hugepages-1Gi      0 (0%)     0 (0%)
+  hugepages-2Mi      0 (0%)     0 (0%)
+Events:
+  Type    Reason          Age   From             Message
+  ----    ------          ----  ----             -------
+  Normal  RegisteredNode  11m   node-controller  Node dgx2-k8s-mt01 event: Registered Node dgx2-k8s-mt01 in Controller
+  Normal  RegisteredNode  10m   node-controller  Node dgx2-k8s-mt01 event: Registered Node dgx2-k8s-mt01 in Controller
+root@dgx2-bcm-hn01a:~# kubectl get pod -A
+NAMESPACE     NAME                                    READY   STATUS    RESTARTS      AGE
+kube-system   coredns-589f44dc88-cgbgn                0/1     Pending   0             12m
+kube-system   coredns-589f44dc88-lbbj2                0/1     Pending   0             12m
+kube-system   kube-apiserver-dgx2-k8s-mt01            1/1     Running   0             11m
+kube-system   kube-apiserver-dgx2-k8s-mt02            1/1     Running   0             10m
+kube-system   kube-apiserver-dgx2-k8s-mt03            1/1     Running   0             10m
+kube-system   kube-controller-manager-dgx2-k8s-mt01   1/1     Running   1             12m
+kube-system   kube-controller-manager-dgx2-k8s-mt02   1/1     Running   0             10m
+kube-system   kube-controller-manager-dgx2-k8s-mt03   1/1     Running   0             10m
+kube-system   kube-proxy-5nsjl                        1/1     Running   0             11m
+kube-system   kube-proxy-n6rzf                        1/1     Running   0             10m
+kube-system   kube-proxy-qq667                        1/1     Running   2 (12m ago)   12m
+kube-system   kube-proxy-szr2j                        1/1     Running   0             10m
+kube-system   kube-scheduler-dgx2-k8s-mt01            1/1     Running   2 (12m ago)   12m
+kube-system   kube-scheduler-dgx2-k8s-mt02            1/1     Running   0             10m
+kube-system   kube-scheduler-dgx2-k8s-mt03            1/1     Running   0             10m
+root@dgx2-bcm-hn01a:~# kubectl describe pod -n kube-system coredns-589f44dc88-cgbgn
+Name:                 coredns-589f44dc88-cgbgn
+Namespace:            kube-system
+Priority:             2000000000
+Priority Class Name:  system-cluster-critical
+Service Account:      coredns
+Node:                 <none>
+Labels:               k8s-app=kube-dns
+                      pod-template-hash=589f44dc88
+Annotations:          <none>
+Status:               Pending
+IP:
+IPs:                  <none>
+Controlled By:        ReplicaSet/coredns-589f44dc88
+Containers:
+  coredns:
+    Image:       registry.k8s.io/coredns/coredns:v1.14.2
+    Ports:       53/UDP (dns), 53/TCP (dns-tcp), 9153/TCP (metrics), 8080/TCP (liveness-probe), 8181/TCP (readiness-probe)
+    Host Ports:  0/UDP (dns), 0/TCP (dns-tcp), 0/TCP (metrics), 0/TCP (liveness-probe), 0/TCP (readiness-probe)
+    Args:
+      -conf
+      /etc/coredns/Corefile
+    Limits:
+      memory:  170Mi
+    Requests:
+      cpu:        100m
+      memory:     70Mi
+    Liveness:     http-get http://:liveness-probe/health delay=60s timeout=5s period=10s #success=1 #failure=5
+    Readiness:    http-get http://:readiness-probe/ready delay=0s timeout=1s period=10s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /etc/coredns from config-volume (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-dwfjl (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False
+Volumes:
+  config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      coredns
+    Optional:  false
+  kube-api-access-dwfjl:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              kubernetes.io/os=linux
+Tolerations:                 CriticalAddonsOnly op=Exists
+                             node-role.kubernetes.io/control-plane:NoSchedule
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age                  From               Message
+  ----     ------            ----                 ----               -------
+  Warning  FailedScheduling  12m                  default-scheduler  0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+  Warning  FailedScheduling  11m                  default-scheduler  0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+  Warning  FailedScheduling  81s (x2 over 6m21s)  default-scheduler  0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+root@dgx2-bcm-hn01a:~#
