@@ -1,0 +1,465 @@
+===== BCM ETCD CONFIG =====
+Name                             kube-default                                          
+Revision                                                                               
+Heart Beat Interval              0.1s                                                  
+Election Timeout                 1s                                                    
+CA                               /etc/kubernetes/pki/default/etcd/ca.crt               
+CA Key                           /etc/kubernetes/pki/default/etcd/ca.key               
+Member Certificate               /etc/kubernetes/pki/default/etcd/etcd-member.crt      
+Member Certificate Key           /etc/kubernetes/pki/default/etcd/etcd-member.key      
+Client Certificate               /etc/kubernetes/pki/default/apiserver-etcd-client.crt 
+Client Certificate Key           /etc/kubernetes/pki/default/apiserver-etcd-client.key 
+Client CA                                                                              
+Module file template             <664B>                                                
+Notes                                                                                  
+===== BCM ETCD OVERLAY =====
+Etcd::Host                  
+===== BCM K8S CONFIG =====
+gateway_proxy_enabled                true                                                                                 
+Name                                 default                                                                              
+Revision                                                                                                                  
+Etcd Cluster                         kube-default                                                                         
+Pod Network                          kube-default-pod                                                                     
+Pod Network Node Mask                                                                                                     
+Internal Network                     dgx-internal                                                                         
+KubeDNS IP                           10.150.255.254                                                                       
+Kubernetes API server                                                                                                     
+Kubernetes API server proxy port     10443                                                                                
+App Groups                           <0 in submode>                                                                       
+Label Sets                           <2 in submode>                                                                       
+Notes                                                                                                                     
+Version                              1.36.6                                                                               
+Trusted domains                      dgx2-bcm-hn01a.cm.cluster,master,localhost,10.64.105.103,10.64.105.104,10.64.105.105 
+Module file template                 <919B>                                                                               
+Kubeadm init file                    <1.41KiB>                                                                            
+Service Network                      kube-default-service                                                                 
+Kubeadm CERT Key                     ********                                                                             
+Kube CA Cert                         ********                                                                             
+Kube CA Key                          ********                                                                             
+Kubernetes users                     <0 in submode>                                                                       
+External                             no                                                                                   
+External Kubernetes Ingress server                                                                                        
+External port                        0                                                                                    
+Capi template                        no                                                                                   
+Capi namespace                       default                                                                              
+Kubernetes management cluster                                                                                             
+Ingress Proxy Enable                 yes                                                                                  
+Ingress Proxy Listen Port            443                                                                                  
+Ingress Proxy Backend Port           443                                                                                  
+===== ETCD CLUSTER HEALTH =====
+===== ETCD 10.64.105.103 =====
+https://10.64.105.103:2379 is healthy: successfully committed proposal: took = 6.094446ms
+===== ETCD 10.64.105.104 =====
+{"level":"warn","ts":"2026-12-17T16:07:58.928651+0700","logger":"client","caller":"v3@v3.5.25/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc0003c45a0/10.64.105.104:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = latest balancer error: connection error: desc = \"transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate is valid for 10.64.105.101, 10.64.106.101, not 10.64.105.104\""}
+https://10.64.105.104:2379 is unhealthy: failed to commit proposal: context deadline exceeded
+Error: unhealthy cluster
+===== ETCD 10.64.105.105 =====
+{"level":"warn","ts":"2026-12-17T16:08:08.949510+0700","logger":"client","caller":"v3@v3.5.25/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc000491680/10.64.105.105:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = latest balancer error: connection error: desc = \"transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate is valid for 10.64.105.101, 10.64.106.101, not 10.64.105.105\""}
+https://10.64.105.105:2379 is unhealthy: failed to commit proposal: context deadline exceeded
+Error: unhealthy cluster
++------------------+---------+---------------+----------------------------+----------------------------+------------+
+|        ID        | STATUS  |     NAME      |         PEER ADDRS         |        CLIENT ADDRS        | IS LEARNER |
++------------------+---------+---------------+----------------------------+----------------------------+------------+
+| 5b5fe12112278841 | started | dgx2-k8s-mt03 | https://10.64.105.105:2380 | https://10.64.105.105:2379 |      false |
+| cfab4fd9db2bb113 | started | dgx2-k8s-mt02 | https://10.64.105.104:2380 | https://10.64.105.104:2379 |      false |
+| ea335f6e8f25a665 | started | dgx2-k8s-mt01 | https://10.64.105.103:2380 | https://10.64.105.103:2379 |      false |
++------------------+---------+---------------+----------------------------+----------------------------+------------+
+===== DIRECT API READINESS =====
+===== API 10.64.105.103 =====
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+===== API 10.64.105.104 =====
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+===== API 10.64.105.105 =====
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+===== BCM MANAGEMENT NETWORK =====
+===== dgx2-k8s-mt01 =====
+Hostname                                dgx2-k8s-mt01                                                 
+IP                                      10.64.105.103                                                 
+Network                                 dgx-internal                                                  
+Revision                                                                                              
+Type                                    PhysicalNode                                                  
+Mac                                     00:50:56:B2:D9:DB                                             
+Use exclusively for                      (category:k8s-master-category)                               
+Category                                k8s-master-category                                           
+Activation                              Mon, 14 Dec 2026 15:05:25 +07                                 
+Rack                                                                                                  
+Chassis                                 < not set >                                                   
+Access Settings                         <submode>                                                     
+Roles                                   <0 in submode>                                                
+Software image                          k8s-master-image (category:k8s-master-category)               
+Node installer disk                     no                                                            
+Install boot record                     no                                                            
+Install mode                                                                                          
+Next install mode                                                                                     
+Time zone                               Asia/Ho_Chi_Minh (partition:base)                             
+Management network                      dgx-internal                                                  
+Data node                               yes                                                           
+Disk setup                              <1697 bytes> (category:k8s-master-category)                   
+Hardware RAID configuration             <0B>                                                          
+Initialize script                       <0B>                                                          
+Finalize script                         <0B>                                                          
+BIOS setup                              < not set >                                                   
+Allow networking restart                no                                                            
+PXE Label                                                                                             
+Block devices cleared on next boot                                                                    
+Provisioning interface                  ens34                                                         
+Provisioning Transport                  RSYNCDAEMON                                                   
+Exclude list manipulate script          <0B>                                                          
+Exclude list full install               <0B>                                                          
+Exclude list sync install               <0B>                                                          
+Exclude list update                     <0B>                                                          
+Exclude list grab                       <0B>                                                          
+Exclude list grab new                   <0B>                                                          
+Power control                           none                                                          
+Custom power script                                                                                   
+Custom power script argument                                                                          
+Power distribution units                                                                              
+IO scheduler                                                                                          
+Kernel version                          6.8.0-149-generic (software image:k8s-master-image)           
+Kernel parameters                       rd.driver.blacklist=nouveau (software image:k8s-master-image) 
+Kernel output console                   tty0 (software image:k8s-master-image)                        
+Boot loader                             syslinux (k8s-master-category)                                
+Boot loader protocol                    HTTP (k8s-master-category)                                    
+Boot loader file                                                                                      
+Kernel modules                          55 (software image:k8s-master-image)                          
+FIPS                                    no (k8s-master-category)                                      
+Template node                           no                                                            
+From template node                                                                                    
+Default gateway                         10.64.105.254 (network: dgx-internal)                         
+Default gateway metric                  0                                                             
+Switch ports                                                                                          
+Interfaces                              <2 in submode>                                                
+Static routes                           <0 in submode>                                                
+GPU Settings                            <0 in submode>                                                
+BMC Settings                            <submode>                                                     
+SELinux Settings                        <submode>                                                     
+Filesystem mounts                       <0 in submode>                                                
+Filesystem exports                      <0 in submode>                                                
+Services                                <0 in submode>                                                
+Userdefined1                                                                                          
+Userdefined2                                                                                          
+User defined resources                                                                                
+Supports GNSS                           no                                                            
+Custom ping script                                                                                    
+Custom ping script argument                                                                           
+Custom remote console script                                                                          
+Custom remote console script argument                                                                 
+Partition                               base                                                          
+Version config files                    no                                                            
+Part number                                                                                           
+Serial number                                                                                         
+Authentication service                  category                                                      
+Notes                                   <0B>                                                          
+Prometheus metric forwarders            <0 in submode>                                                
+physical     ens33                10.64.105.103    dgx-internal     always  
+physical     ens34 [prov]         10.64.106.103    dgx-pxeboot      always  
+===== dgx2-k8s-mt02 =====
+Hostname                                dgx2-k8s-mt02                                                 
+IP                                      10.64.105.104                                                 
+Network                                 dgx-internal                                                  
+Revision                                                                                              
+Type                                    PhysicalNode                                                  
+Mac                                     00:50:56:B2:6F:D5                                             
+Use exclusively for                      (category:k8s-master-category)                               
+Category                                k8s-master-category                                           
+Activation                              Mon, 14 Dec 2026 15:11:25 +07                                 
+Rack                                                                                                  
+Chassis                                 < not set >                                                   
+Access Settings                         <submode>                                                     
+Roles                                   <0 in submode>                                                
+Software image                          k8s-master-image (category:k8s-master-category)               
+Node installer disk                     no                                                            
+Install boot record                     no                                                            
+Install mode                                                                                          
+Next install mode                                                                                     
+Time zone                               Asia/Ho_Chi_Minh (partition:base)                             
+Management network                      dgx-internal                                                  
+Data node                               yes                                                           
+Disk setup                              <1697 bytes> (category:k8s-master-category)                   
+Hardware RAID configuration             <0B>                                                          
+Initialize script                       <0B>                                                          
+Finalize script                         <0B>                                                          
+BIOS setup                              < not set >                                                   
+Allow networking restart                no                                                            
+PXE Label                                                                                             
+Block devices cleared on next boot                                                                    
+Provisioning interface                  ens34                                                         
+Provisioning Transport                  RSYNCDAEMON                                                   
+Exclude list manipulate script          <0B>                                                          
+Exclude list full install               <0B>                                                          
+Exclude list sync install               <0B>                                                          
+Exclude list update                     <0B>                                                          
+Exclude list grab                       <0B>                                                          
+Exclude list grab new                   <0B>                                                          
+Power control                           none                                                          
+Custom power script                                                                                   
+Custom power script argument                                                                          
+Power distribution units                                                                              
+IO scheduler                                                                                          
+Kernel version                          6.8.0-149-generic (software image:k8s-master-image)           
+Kernel parameters                       rd.driver.blacklist=nouveau (software image:k8s-master-image) 
+Kernel output console                   tty0 (software image:k8s-master-image)                        
+Boot loader                             syslinux (k8s-master-category)                                
+Boot loader protocol                    HTTP (k8s-master-category)                                    
+Boot loader file                                                                                      
+Kernel modules                          55 (software image:k8s-master-image)                          
+FIPS                                    no (k8s-master-category)                                      
+Template node                           no                                                            
+From template node                                                                                    
+Default gateway                         10.64.105.254 (network: dgx-internal)                         
+Default gateway metric                  0                                                             
+Switch ports                                                                                          
+Interfaces                              <2 in submode>                                                
+Static routes                           <0 in submode>                                                
+GPU Settings                            <0 in submode>                                                
+BMC Settings                            <submode>                                                     
+SELinux Settings                        <submode>                                                     
+Filesystem mounts                       <0 in submode>                                                
+Filesystem exports                      <0 in submode>                                                
+Services                                <0 in submode>                                                
+Userdefined1                                                                                          
+Userdefined2                                                                                          
+User defined resources                                                                                
+Supports GNSS                           no                                                            
+Custom ping script                                                                                    
+Custom ping script argument                                                                           
+Custom remote console script                                                                          
+Custom remote console script argument                                                                 
+Partition                               base                                                          
+Version config files                    no                                                            
+Part number                                                                                           
+Serial number                                                                                         
+Authentication service                  category                                                      
+Notes                                   <0B>                                                          
+Prometheus metric forwarders            <0 in submode>                                                
+physical     ens33                10.64.105.104    dgx-internal     always  
+physical     ens34 [prov]         10.64.106.104    dgx-pxeboot      always  
+===== dgx2-k8s-mt03 =====
+Hostname                                dgx2-k8s-mt03                                                 
+IP                                      10.64.105.105                                                 
+Network                                 dgx-internal                                                  
+Revision                                                                                              
+Type                                    PhysicalNode                                                  
+Mac                                     00:50:56:B2:E7:43                                             
+Use exclusively for                      (category:k8s-master-category)                               
+Category                                k8s-master-category                                           
+Activation                              Mon, 14 Dec 2026 15:12:24 +07                                 
+Rack                                                                                                  
+Chassis                                 < not set >                                                   
+Access Settings                         <submode>                                                     
+Roles                                   <0 in submode>                                                
+Software image                          k8s-master-image (category:k8s-master-category)               
+Node installer disk                     no                                                            
+Install boot record                     no                                                            
+Install mode                                                                                          
+Next install mode                                                                                     
+Time zone                               Asia/Ho_Chi_Minh (partition:base)                             
+Management network                      dgx-internal                                                  
+Data node                               yes                                                           
+Disk setup                              <1697 bytes> (category:k8s-master-category)                   
+Hardware RAID configuration             <0B>                                                          
+Initialize script                       <0B>                                                          
+Finalize script                         <0B>                                                          
+BIOS setup                              < not set >                                                   
+Allow networking restart                no                                                            
+PXE Label                                                                                             
+Block devices cleared on next boot                                                                    
+Provisioning interface                  ens34                                                         
+Provisioning Transport                  RSYNCDAEMON                                                   
+Exclude list manipulate script          <0B>                                                          
+Exclude list full install               <0B>                                                          
+Exclude list sync install               <0B>                                                          
+Exclude list update                     <0B>                                                          
+Exclude list grab                       <0B>                                                          
+Exclude list grab new                   <0B>                                                          
+Power control                           none                                                          
+Custom power script                                                                                   
+Custom power script argument                                                                          
+Power distribution units                                                                              
+IO scheduler                                                                                          
+Kernel version                          6.8.0-149-generic (software image:k8s-master-image)           
+Kernel parameters                       rd.driver.blacklist=nouveau (software image:k8s-master-image) 
+Kernel output console                   tty0 (software image:k8s-master-image)                        
+Boot loader                             syslinux (k8s-master-category)                                
+Boot loader protocol                    HTTP (k8s-master-category)                                    
+Boot loader file                                                                                      
+Kernel modules                          55 (software image:k8s-master-image)                          
+FIPS                                    no (k8s-master-category)                                      
+Template node                           no                                                            
+From template node                                                                                    
+Default gateway                         10.64.105.254 (network: dgx-internal)                         
+Default gateway metric                  0                                                             
+Switch ports                                                                                          
+Interfaces                              <2 in submode>                                                
+Static routes                           <0 in submode>                                                
+GPU Settings                            <0 in submode>                                                
+BMC Settings                            <submode>                                                     
+SELinux Settings                        <submode>                                                     
+Filesystem mounts                       <0 in submode>                                                
+Filesystem exports                      <0 in submode>                                                
+Services                                <0 in submode>                                                
+Userdefined1                                                                                          
+Userdefined2                                                                                          
+User defined resources                                                                                
+Supports GNSS                           no                                                            
+Custom ping script                                                                                    
+Custom ping script argument                                                                           
+Custom remote console script                                                                          
+Custom remote console script argument                                                                 
+Partition                               base                                                          
+Version config files                    no                                                            
+Part number                                                                                           
+Serial number                                                                                         
+Authentication service                  category                                                      
+Notes                                   <0B>                                                          
+Prometheus metric forwarders            <0 in submode>                                                
+physical     ens33                10.64.105.105    dgx-internal     always  
+physical     ens34 [prov]         10.64.106.105    dgx-pxeboot      always  
+===== CURRENT SETUP STAGE =====
+I 17-Dec-2026 15:26:31 | cmsetup.engine.cmlog | #### stage: kubernetes: Setup Etcd Spool
+I 17-Dec-2026 15:26:32 | cmsetup.engine.cmlog | ## Progress: 48
+I 17-Dec-2026 15:26:32 | cmsetup.engine.cmlog | #### stage: kubernetes: Create Etcd Configuration Overlay
+I 17-Dec-2026 15:26:34 | cmsetup.engine.cmlog | ## Progress: 49
+I 17-Dec-2026 15:26:34 | cmsetup.engine.cmlog | #### stage: kubernetes: Merge Assign Role
+I 17-Dec-2026 15:26:41 | cmsetup.engine.cmlog | ## Progress: 50
+I 17-Dec-2026 15:26:41 | cmsetup.engine.cmlog | #### stage: kubernetes: Collection Data Node Enable
+I 17-Dec-2026 15:26:43 | cmsetup.engine.cmlog | #### stage: kubernetes: IP Ports Open Handler
+I 17-Dec-2026 15:26:47 | cmsetup.engine.cmlog | ## Progress: 52
+I 17-Dec-2026 15:26:47 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Etcd
+I 17-Dec-2026 15:27:11 | cmsetup.engine.cmlog | ## Progress: 53
+I 17-Dec-2026 15:27:11 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Containerd Runtime Ready State
+I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | ## Progress: 54
+I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | #### stage: kubernetes: Cleanup Left Over Containerd Processes
+I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | #### stage: kubernetes: Merge Assign Role
+I 17-Dec-2026 15:27:17 | cmsetup.engine.cmlog | ## Progress: 55
+I 17-Dec-2026 15:27:17 | cmsetup.engine.cmlog | #### stage: kubernetes: Kubeadm Initialize First Node
+I 17-Dec-2026 15:27:51 | cmsetup.engine.cmlog | ## Progress: 56
+I 17-Dec-2026 15:27:51 | cmsetup.engine.cmlog | #### stage: kubernetes: Add Nodes To Configuration Overlays
+I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | ## Progress: 57
+I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | #### stage: kubernetes: Add Categories To Kube Overlay
+I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Containerd Runtime Ready State
+I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | ## Progress: 59
+I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | #### stage: kubernetes: Merge Add Kube Label Set
+I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | #### stage: kubernetes: Cleanup Left Over Containerd Processes
+I 17-Dec-2026 15:28:02 | cmsetup.engine.cmlog | ## Progress: 60
+I 17-Dec-2026 15:28:02 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait Until All Kubelets Have Started
+I 17-Dec-2026 15:43:06 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait Until All Control Planes Kube Api Ready
+I 17-Dec-2026 15:58:07 | cmsetup.engine.cmlog | ## Progress: 61
+I 17-Dec-2026 15:58:07 | cmsetup.engine.cmlog | #### stage: kubernetes: Delete Exclude LB Label From Control Plane Nodes
+===== BCM WAIT IMPLEMENTATION =====
+/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes/stages/stages.py:1701:class WaitUntilAllControlPlanesKubeApiReady(stage.Stage):
+/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes/stages/stages.py:1705:            f"Going to wait until control-plane nodes have a working Kubernetes API server: {', '.join(hostnames)}"
+/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes/plugin.py:424:            stages.WaitUntilAllControlPlanesKubeApiReady(),
+===== HELM RELEASES =====
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
