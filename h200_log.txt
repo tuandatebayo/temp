@@ -1,0 +1,656 @@
+
+========== HEADNODE hl-bcm-head-01 / TARGET hl-bcm-head-01 ==========
+
+========== HOST AND TIME ==========
+
++ hostname -f 
+hl-bcm-head-01.cm.cluster
+[exit=0]
+
++ date -Is 
+2026-12-17T11:02:23+07:00
+[exit=0]
+
+========== IP / POLICY ROUTING ==========
+
++ ip -br -4 addr 
+lo               UNKNOWN        127.0.0.1/8 
+ens192           UP             10.64.105.6/24 10.64.105.5/24 
+ens224           UP             10.64.106.6/24 10.64.106.5/24 
+docker0          DOWN           172.17.0.1/16 
+[exit=0]
+
++ ip -4 rule show 
+0:	from all lookup local
+32766:	from all lookup main
+32767:	from all lookup default
+[exit=0]
+
++ ip -4 route show table all 
+default via 10.64.105.254 dev ens192 onlink 
+10.64.105.0/24 dev ens192 proto kernel scope link src 10.64.105.6 
+10.64.106.0/24 dev ens224 proto kernel scope link src 10.64.106.6 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+local 10.64.105.5 dev ens192 table local proto kernel scope host src 10.64.105.6 
+local 10.64.105.6 dev ens192 table local proto kernel scope host src 10.64.105.6 
+broadcast 10.64.105.255 dev ens192 table local proto kernel scope link src 10.64.105.6 
+local 10.64.106.5 dev ens224 table local proto kernel scope host src 10.64.106.6 
+local 10.64.106.6 dev ens224 table local proto kernel scope host src 10.64.106.6 
+broadcast 10.64.106.255 dev ens224 table local proto kernel scope link src 10.64.106.6 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local 172.17.0.1 dev docker0 table local proto kernel scope host src 172.17.0.1 
+broadcast 172.17.255.255 dev docker0 table local proto kernel scope link src 172.17.0.1 linkdown 
+[exit=0]
+
+========== VLAN / BOND / ARP ==========
+
++ ip -d link show type vlan 
+[exit=0]
+
++ ip -s link 
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    RX:  bytes  packets errors dropped  missed   mcast           
+    8655810228 15377179      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    8655810228 15377179      0       0       0       0 
+2: ens192: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:50:56:b2:2c:a9 brd ff:ff:ff:ff:ff:ff
+    RX:    bytes   packets errors dropped  missed   mcast           
+    357527833756 383444261      0      17       0   46653 
+    TX:    bytes   packets errors dropped carrier collsns           
+    340450987016 203931496      0       0       0       0 
+    altname enp11s0
+3: ens224: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:50:56:b2:e0:55 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes  packets errors dropped  missed   mcast           
+    1330380264 13994830      0       0       0   46653 
+    TX:  bytes  packets errors dropped carrier collsns           
+    1832591261  9371797      0       0       0       0 
+    altname enp19s0
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default 
+    link/ether 02:bf:fa:a7:47:89 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+             0       0      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+             0       0      0       0       0       0 
+[exit=0]
+
++ ip -4 neigh show 
+10.64.105.9 dev ens192 lladdr 00:50:56:b2:11:cc REACHABLE 
+10.64.105.14 dev ens192 lladdr b6:a1:62:d2:88:12 REACHABLE 
+10.64.106.18 dev ens224 lladdr 5c:ff:35:fe:2a:ee STALE 
+10.64.106.27 dev ens224 FAILED 
+10.64.106.9 dev ens224 lladdr 00:50:56:b2:13:bd STALE 
+10.64.106.14 dev ens224 lladdr 5c:ff:35:fe:2b:15 STALE 
+10.64.106.33 dev ens224 lladdr 4c:bb:47:c5:35:e2 STALE 
+10.64.106.77 dev ens224 lladdr 4c:bb:47:c5:32:da STALE 
+10.64.105.11 dev ens192 lladdr 52:5a:40:eb:fe:6a REACHABLE 
+10.64.105.35 dev ens192 lladdr 52:c3:40:ff:82:20 STALE 
+10.64.106.29 dev ens224 lladdr 4c:bb:47:c5:35:e7 STALE 
+10.64.105.17 dev ens192 lladdr a2:3c:1a:5c:a5:31 REACHABLE 
+10.64.106.11 dev ens224 lladdr 5c:ff:35:fe:22:8b STALE 
+10.64.106.35 dev ens224 lladdr 00:50:56:b2:d9:db STALE 
+10.64.105.4 dev ens192 lladdr 00:50:56:b2:8f:17 REACHABLE 
+10.64.105.13 dev ens192 lladdr 86:ce:76:d8:fd:b3 REACHABLE 
+10.64.106.17 dev ens224 lladdr 5c:ff:35:fe:1e:46 STALE 
+10.64.105.72 dev ens192 lladdr 00:50:56:b2:35:a0 REACHABLE 
+10.64.106.31 dev ens224 lladdr 00:50:56:b2:f0:92 STALE 
+10.64.106.13 dev ens224 lladdr 5c:ff:35:fe:2b:3f STALE 
+10.64.106.37 dev ens224 lladdr 4c:bb:47:c5:35:d8 STALE 
+10.64.105.15 dev ens192 lladdr 76:70:4d:fc:07:65 REACHABLE 
+10.64.106.15 dev ens224 lladdr 5c:ff:35:fe:22:42 STALE 
+10.64.105.8 dev ens192 lladdr 00:50:56:b2:52:70 REACHABLE 
+10.64.105.32 dev ens192 lladdr 96:c9:94:da:44:6f STALE 
+10.64.106.26 dev ens224 lladdr 4c:bb:47:c5:36:0b STALE 
+10.64.106.8 dev ens224 lladdr 00:50:56:b2:20:8d STALE 
+10.64.106.32 dev ens224 lladdr 00:50:56:b2:6f:d5 STALE 
+10.64.105.254 dev ens192 lladdr 00:09:0f:09:00:20 REACHABLE 
+10.64.105.5 dev ens192 FAILED 
+10.64.105.10 dev ens192 lladdr 00:50:56:b2:68:b7 REACHABLE 
+10.64.106.28 dev ens224 lladdr 4c:bb:47:c5:36:0b STALE 
+10.64.106.254 dev ens224 lladdr 00:09:0f:09:00:20 STALE 
+10.64.105.16 dev ens192 lladdr 4e:09:64:95:9c:4b REACHABLE 
+10.64.106.10 dev ens224 lladdr 00:50:56:b2:5b:2a STALE 
+10.64.105.7 dev ens192 lladdr 00:50:56:b2:27:a7 REACHABLE 
+10.64.106.34 dev ens224 lladdr 4c:bb:47:c5:35:a3 STALE 
+10.64.106.16 dev ens224 lladdr 5c:ff:35:fe:20:db STALE 
+10.64.105.12 dev ens192 lladdr 96:17:69:1d:87:71 REACHABLE 
+10.64.106.30 dev ens224 lladdr 4c:bb:47:c5:35:a0 STALE 
+10.64.105.18 dev ens192 lladdr ee:1f:eb:f3:f2:38 REACHABLE 
+10.64.106.12 dev ens224 lladdr 5c:ff:35:fe:1d:5b REACHABLE 
+10.64.106.75 dev ens224 lladdr 4c:bb:47:c5:35:e7 STALE 
+10.64.106.36 dev ens224 lladdr 4c:bb:47:c5:32:da STALE 
+[exit=0]
+
+========== RP_FILTER ==========
+all = 0
+default = 0
+docker0 = 0
+ens192 = 0
+ens224 = 0
+lo = 0
+
+========== CMD SERVICE / PORT 8081 ==========
+
++ systemctl show cmd -p ActiveState -p SubState -p MainPID -p FragmentPath 
+MainPID=3620
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/cmd.service
+[exit=0]
+LISTEN 0      128                                    *:8081             *:*    users:(("cmd",pid=3651,fd=8))                                                                                                                                                                                                                                                                                                      
+ESTAB      0      0               10.64.105.6:33732             10.64.105.6:8081  users:(("cmsh",pid=4181292,fd=9))      
+ESTAB      0      0      [::ffff:10.64.105.6]:8081     [::ffff:10.64.105.6]:33732 users:(("cmd",pid=3651,fd=56))         
+ESTAB      0      0      [::ffff:10.64.105.6]:8081    [::ffff:10.64.36.169]:62163 users:(("cmd",pid=3651,fd=38))         
+ESTAB      0      0      [::ffff:10.64.105.6]:8081    [::ffff:10.64.36.169]:62235 users:(("cmd",pid=3651,fd=60))         
+ESTAB      0      0      [::ffff:10.64.105.6]:8081    [::ffff:10.64.36.169]:64434 users:(("cmd",pid=3651,fd=63))         
+ESTAB      0      0      [::ffff:10.64.106.6]:8081  [::ffff:172.16.206.130]:32269 users:(("cmd",pid=3651,fd=88))         
+
+========== PROXY (credentials redacted) ==========
+Shell environment:
+HTTPS_PROXY=http://172.16.190.254:8080
+HTTP_PROXY=http://172.16.190.254:8080
+NO_PROXY=127.0.0.1,::1,localhost,.local,.vpnlocal,.proxylocal,.svc,.cluster
+http_proxy=http://172.16.190.254:8080
+https_proxy=http://172.16.190.254:8080
+no_proxy=localhost,127.0.0.1,::1,.local,.vpnlocal,.proxylocal,.svc,.cluster
+CMDaemon process environment:
+(none)
+/etc/environment:2: proxy-related setting (value hidden)
+/etc/environment:3: proxy-related setting (value hidden)
+/etc/environment:4: proxy-related setting (value hidden)
+/etc/environment:5: proxy-related setting (value hidden)
+/etc/environment:7: proxy-related setting (value hidden)
+/etc/environment:8: proxy-related setting (value hidden)
+/cm/local/apps/cmd/etc/cmd.conf:180: proxy-related setting (value hidden)
+/cm/local/apps/cmd/etc/cmd.conf:181: proxy-related setting (value hidden)
+
+========== NODE DNS ==========
+
++ getent ahostsv4 hl-bcm-head-01 
+10.64.105.6     STREAM hl-bcm-head-01.cm.cluster
+10.64.105.6     DGRAM  
+10.64.105.6     RAW    
+[exit=0]
+
+========== HEADNODE -> NODE (source selected by kernel) ==========
+
+========== HEAD -> NODE INTERNAL: auto -> 10.64.105.6 ==========
+
++ ip -4 route get 10.64.105.6 
+local 10.64.105.6 dev lo src 10.64.105.6 uid 0 
+    cache <local> 
+[exit=0]
+
++ ping -4 -c 3 -W 2 10.64.105.6 
+PING 10.64.105.6 (10.64.105.6) 56(84) bytes of data.
+64 bytes from 10.64.105.6: icmp_seq=1 ttl=64 time=0.043 ms
+64 bytes from 10.64.105.6: icmp_seq=2 ttl=64 time=0.077 ms
+64 bytes from 10.64.105.6: icmp_seq=3 ttl=64 time=0.085 ms
+
+--- 10.64.105.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2060ms
+rtt min/avg/max/mdev = 0.043/0.068/0.085/0.018 ms
+[exit=0]
+
++ nc -4 -vz -w 5 10.64.105.6 8081 
+Connection to 10.64.105.6 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n https://10.64.105.6:8081/json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.6:8081...
+* Connected to 10.64.105.6 (10.64.105.6) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [6 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3209 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=hl-bcm-head-01.cm.cluster
+*  start date: Aug 20 03:51:21 2025 GMT
+*  expire date: Jul 28 03:51:21 2125 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.6:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+100    13  100    13    0     0    266      0 --:--:-- --:--:-- --:--:--   270
+* Connection #0 to host 10.64.105.6 left intact
+HTTP=200 LOCAL=10.64.105.6 REMOTE=10.64.105.6 TLS_TIME=0.007518
+[exit=0]
+
+========== HEAD -> NODE PXE: auto -> 10.64.106.6 ==========
+
++ ip -4 route get 10.64.106.6 
+local 10.64.106.6 dev lo src 10.64.106.6 uid 0 
+    cache <local> 
+[exit=0]
+
++ ping -4 -c 3 -W 2 10.64.106.6 
+PING 10.64.106.6 (10.64.106.6) 56(84) bytes of data.
+64 bytes from 10.64.106.6: icmp_seq=1 ttl=64 time=0.057 ms
+64 bytes from 10.64.106.6: icmp_seq=2 ttl=64 time=0.087 ms
+64 bytes from 10.64.106.6: icmp_seq=3 ttl=64 time=0.101 ms
+
+--- 10.64.106.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2039ms
+rtt min/avg/max/mdev = 0.057/0.081/0.101/0.018 ms
+[exit=0]
+
++ nc -4 -vz -w 5 10.64.106.6 8081 
+Connection to 10.64.106.6 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n https://10.64.106.6:8081/json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.106.6:8081...
+* Connected to 10.64.106.6 (10.64.106.6) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [6 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3209 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=hl-bcm-head-01.cm.cluster
+*  start date: Aug 20 03:51:21 2025 GMT
+*  expire date: Jul 28 03:51:21 2125 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.106.6:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+100    13  100    13    0     0    266      0 --:--:-- --:--:-- --:--:--   270
+* Connection #0 to host 10.64.106.6 left intact
+HTTP=200 LOCAL=10.64.106.6 REMOTE=10.64.106.6 TLS_TIME=0.007999
+[exit=0]
+
+========== HEADNODE -> NODE (forced local source addresses) ==========
+
+========== HEAD INTERNAL -> NODE INTERNAL: 10.64.105.6 -> 10.64.105.6 ==========
+
++ ip -4 route get 10.64.105.6 from 10.64.105.6 
+local 10.64.105.6 from 10.64.105.6 dev lo uid 0 
+    cache <local> 
+[exit=0]
+
++ ping -4 -I 10.64.105.6 -c 3 -W 2 10.64.105.6 
+PING 10.64.105.6 (10.64.105.6) from 10.64.105.6 : 56(84) bytes of data.
+64 bytes from 10.64.105.6: icmp_seq=1 ttl=64 time=0.108 ms
+64 bytes from 10.64.105.6: icmp_seq=2 ttl=64 time=0.096 ms
+64 bytes from 10.64.105.6: icmp_seq=3 ttl=64 time=0.126 ms
+
+--- 10.64.105.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2025ms
+rtt min/avg/max/mdev = 0.096/0.110/0.126/0.012 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.6 -vz -w 5 10.64.105.6 8081 
+Connection to 10.64.105.6 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.6 https://10.64.105.6:8081/json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.6:8081...
+* Name '10.64.105.6' family 2 resolved to '10.64.105.6' family 2
+* Local port: 0
+* Connected to 10.64.105.6 (10.64.105.6) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [6 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3209 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=hl-bcm-head-01.cm.cluster
+*  start date: Aug 20 03:51:21 2025 GMT
+*  expire date: Jul 28 03:51:21 2125 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.6:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+100    13  100    13    0     0    242      0 --:--:-- --:--:-- --:--:--   245
+* Connection #0 to host 10.64.105.6 left intact
+HTTP=200 LOCAL=10.64.105.6 REMOTE=10.64.105.6 TLS_TIME=0.011679
+[exit=0]
+
+========== HEAD INTERNAL -> NODE INTERNAL: 10.64.105.5 -> 10.64.105.6 ==========
+
++ ip -4 route get 10.64.105.6 from 10.64.105.5 
+local 10.64.105.6 from 10.64.105.5 dev lo uid 0 
+    cache <local> 
+[exit=0]
+
++ ping -4 -I 10.64.105.5 -c 3 -W 2 10.64.105.6 
+PING 10.64.105.6 (10.64.105.6) from 10.64.105.5 : 56(84) bytes of data.
+64 bytes from 10.64.105.6: icmp_seq=1 ttl=64 time=0.089 ms
+64 bytes from 10.64.105.6: icmp_seq=2 ttl=64 time=0.078 ms
+64 bytes from 10.64.105.6: icmp_seq=3 ttl=64 time=0.107 ms
+
+--- 10.64.105.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2088ms
+rtt min/avg/max/mdev = 0.078/0.091/0.107/0.011 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.5 -vz -w 5 10.64.105.6 8081 
+Connection to 10.64.105.6 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.5 https://10.64.105.6:8081/json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.6:8081...
+* Name '10.64.105.5' family 2 resolved to '10.64.105.5' family 2
+* Local port: 0
+* Connected to 10.64.105.6 (10.64.105.6) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [6 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3209 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=hl-bcm-head-01.cm.cluster
+*  start date: Aug 20 03:51:21 2025 GMT
+*  expire date: Jul 28 03:51:21 2125 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.6:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+100    13  100    13    0     0    272      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.6 left intact
+HTTP=200 LOCAL=10.64.105.5 REMOTE=10.64.105.6 TLS_TIME=0.006832
+[exit=0]
+
+========== HEAD PXE VIP -> NODE PXE: 10.64.106.5 -> 10.64.106.6 ==========
+
++ ip -4 route get 10.64.106.6 from 10.64.106.5 
+local 10.64.106.6 from 10.64.106.5 dev lo uid 0 
+    cache <local> 
+[exit=0]
+
++ ping -4 -I 10.64.106.5 -c 3 -W 2 10.64.106.6 
+PING 10.64.106.6 (10.64.106.6) from 10.64.106.5 : 56(84) bytes of data.
+64 bytes from 10.64.106.6: icmp_seq=1 ttl=64 time=0.085 ms
+64 bytes from 10.64.106.6: icmp_seq=2 ttl=64 time=0.348 ms
+64 bytes from 10.64.106.6: icmp_seq=3 ttl=64 time=0.110 ms
+
+--- 10.64.106.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.085/0.181/0.348/0.118 ms
+[exit=0]
+
++ nc -4 -s 10.64.106.5 -vz -w 5 10.64.106.6 8081 
+Connection to 10.64.106.6 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.106.5 https://10.64.106.6:8081/json 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.106.6:8081...
+* Name '10.64.106.5' family 2 resolved to '10.64.106.5' family 2
+* Local port: 0
+* Connected to 10.64.106.6 (10.64.106.6) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [6 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3209 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=hl-bcm-head-01.cm.cluster
+*  start date: Aug 20 03:51:21 2025 GMT
+*  expire date: Jul 28 03:51:21 2125 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.106.6:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+100    13  100    13    0     0    269      0 --:--:-- --:--:-- --:--:--   270
+* Connection #0 to host 10.64.106.6 left intact
+HTTP=200 LOCAL=10.64.106.5 REMOTE=10.64.106.6 TLS_TIME=0.006860
+[exit=0]
+
+========== NODE SIDE VIA SSH (PXE preferred; no host-key bypass) ==========
+SSH unavailable (key, known_hosts or connectivity). Run node section manually on DGX:
+bash bcm_network_debug.txt --node 10.64.105.6 10.64.106.6 10.64.105.5 10.64.105.6 10.64.105.7 10.64.106.5 bond0.242
+
+========== HEADNODE LOCAL CMD LOG (node-specific; last 40 matching lines) ==========
+Dec 17 10:38:10 hl-bcm-head-01 cmd: [  PROV   ]   Info: suppressing event for request 88a4a8d5-9d70-41c8-be1f-813be9cb9812 hl-bcm-head-01:/var/spool/cmd/monitoring -> hl-bcm-head-02:/var/spool/cmd/backup/hl-bcm-head-01/var/spool/cmd/monitoring state STARTED as broadcast event
+Dec 17 10:38:10 hl-bcm-head-01 cmd: [   MON   ]   Info: Prepare for monitoring backup: 12485
+Dec 17 10:38:17 hl-bcm-head-01 cmd: [   MON   ]   Info: Continue after monitoring backup increment counter: 12486, duration: 6
+Dec 17 10:38:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: suppressing event for request 88a4a8d5-9d70-41c8-be1f-813be9cb9812 hl-bcm-head-01:/var/spool/cmd/monitoring -> hl-bcm-head-02:/var/spool/cmd/backup/hl-bcm-head-01/var/spool/cmd/monitoring state COMPLETED as broadcast event
+Dec 17 10:38:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: ProvisioningScheduler: setting provider association for /var/spool/cmd/monitoring at hl-bcm-head-01:/var/spool/cmd/monitoring to up-to-date.
+Dec 17 10:38:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: hl-bcm-head-02:/var/spool/cmd/monitoring usage count = 0
+Dec 17 10:38:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Backup::Manager], change index for monitoring node 48e019cb-a13f-4e6d-81ad-128ac2ea34e0, backup node: 3123ccd0-21bf-4790-9da0-492364f7f293, index: 12486, path: , reloaded: 0
+Dec 17 10:42:57 hl-bcm-head-01 cmd: [   MON   ]   Info: [Balancer::run_once], to up: 0, to down: 0, monitoring nodes: 2, configuration changes: 0, selected: 0 / 0, deselected: 0 / 0, full check: 1
+Dec 17 10:50:11 hl-bcm-head-01 cmd: [  JSON   ]   Info: No cookie certificate found, cookies: 0
+Dec 17 10:50:16 hl-bcm-head-01 cmd: [  JSON   ]   Info: No cookie certificate found, cookies: 0
+Dec 17 10:50:18 hl-bcm-head-01 cmd: [  JSON   ]   Info: No cookie certificate found, cookies: 0
+Dec 17 10:50:27 hl-bcm-head-01 cmd: [  JSON   ]   Info: No cookie certificate found, cookies: 0
+Dec 17 10:52:36 hl-bcm-head-01 cmd: [   MON   ]   Info: [MonitoringController::sync]
+Dec 17 10:52:57 hl-bcm-head-01 cmd: [   MON   ]   Info: [Balancer::run_once], to up: 0, to down: 0, monitoring nodes: 2, configuration changes: 0, selected: 0 / 0, deselected: 0 / 0, full check: 1
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: Constructed ProvisioningRequest for request ID b2f74078-3df4-4ece-b1bc-9cc23495cde1 target node is hl-bcm-head-02, requested FSPart is /var/spool/cmd/monitoring, sync point is /var/spool/cmd/monitoring, mode is 3, dry run is 0, from node installer is 0
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: requesting automatic monitoring backup for hl-bcm-head-02, possible backup nodes: 1
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [   MON   ]   Info: [Backup::Scheduler::get_backup_node], monitoring node: hl-bcm-head-02, backup node: hl-bcm-head-01
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: [Provisioning], add job on: hl-bcm-head-01, mode: 3, sync point: /var/spool/cmd/monitoring, include: 0, exclude: 0, usage count = 1
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: Provisioner(pre): suspended monitoring: 10.64.105.7, counter: 14212
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: Provisioner, /var/spool/cmd/monitoring to /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring, prefix: , mode: grab, for request b2f74078-3df4-4ece-b1bc-9cc23495cde1
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [   CMD   ]   Info: [ExcludeListBuilder::build], node: hl-bcm-head-02, path: /var/spool/cmd/monitoring, root: 0, ssh: 0, prefix: , sync mode: grab, lines: 0
+Dec 17 10:53:07 hl-bcm-head-01 cmd: [  PROV   ]   Info: suppressing event for request b2f74078-3df4-4ece-b1bc-9cc23495cde1 hl-bcm-head-02:/var/spool/cmd/monitoring -> hl-bcm-head-01:/var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring state STARTED as broadcast event
+Dec 17 10:53:08 hl-bcm-head-01 cmd: [  PROV   ]   Info: rsync info, unable to find source: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring, destination: /var/spool/cmd/monitoring, reversed: 1
+Dec 17 10:53:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: Provisioner(post): resumed monitoring: 10.64.105.7, counter: 14213
+Dec 17 10:53:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: suppressing event for request b2f74078-3df4-4ece-b1bc-9cc23495cde1 hl-bcm-head-02:/var/spool/cmd/monitoring -> hl-bcm-head-01:/var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring state COMPLETED as broadcast event
+Dec 17 10:53:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: ProvisioningScheduler: setting provider association for /var/spool/cmd/monitoring at hl-bcm-head-02:/var/spool/cmd/monitoring to up-to-date.
+Dec 17 10:53:17 hl-bcm-head-01 cmd: [  PROV   ]   Info: hl-bcm-head-01:/var/spool/cmd/monitoring usage count = 0
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Engine::initialize], index file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/index_262144_128.map, force: 1
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Engine::initialize], data file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000000.map
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Engine::initialize], data file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000001.map
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Index::open], file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/index_262144_128.map: 23, size: 16777216, real size: 16777216, pages: 524288
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Index::close] (memmap), file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/index_262144_128.map, size: 16777216, r: 0
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Data::close] (memmap), file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000000.map, size: 1073741824, r: 0
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Data::close] (memmap), file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000001.map, size: 1073741824, r: 0
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Data::open] file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000000.map: 7, size: 1073741824
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Engine::initialize], open data file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000000.map
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Data::open] file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000001.map: 22, size: 1073741824
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Engine::initialize], open data file: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring/data_262144_128_00000001.map
+Dec 17 10:53:28 hl-bcm-head-01 cmd: [   MON   ]   Info: [Backup::Manager], change index for monitoring node 3123ccd0-21bf-4790-9da0-492364f7f293, backup node: 48e019cb-a13f-4e6d-81ad-128ac2ea34e0, index: 14213, path: /var/spool/cmd/backup/hl-bcm-head-02/var/spool/cmd/monitoring, reloaded: 1
+Dec 17 11:00:00 hl-bcm-head-01 cmd: [  JSON   ]   Info: No cookie certificate found, cookies: 0
+
+========== DONE ==========
+Log saved to: /tmp/bcm-net-debug-hl-bcm-head-01-hl-bcm-head-01-20261217-110223.log

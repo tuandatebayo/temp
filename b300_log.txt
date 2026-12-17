@@ -1,0 +1,2243 @@
+========== HEADNODE dgx2-bcm-hn01a / TARGET hl3-dgx-b300-02g ==========
+
+========== HOST AND TIME ==========
+
++ hostname -f
+dgx2-bcm-hn01a.cm.cluster
+[exit=0]
+
++ date -Is
+2026-12-17T11:10:52+07:00
+[exit=0]
+
+========== IP / POLICY ROUTING ==========
+
++ ip -br -4 addr
+lo               UNKNOWN        127.0.0.1/8
+ens33            UP             10.64.105.101/24 10.64.105.100/24
+ens34            UP             10.64.106.101/24 10.64.106.100/24
+[exit=0]
+
++ ip -4 rule show
+0:      from all lookup local
+32766:  from all lookup main
+32767:  from all lookup default
+[exit=0]
+
++ ip -4 route show table all
+default via 10.64.105.254 dev ens33 onlink
+10.64.105.0/24 dev ens33 proto kernel scope link src 10.64.105.101
+10.64.106.0/24 dev ens34 proto kernel scope link src 10.64.106.101
+local 10.64.105.100 dev ens33 table local proto kernel scope host src 10.64.105.101
+local 10.64.105.101 dev ens33 table local proto kernel scope host src 10.64.105.101
+broadcast 10.64.105.255 dev ens33 table local proto kernel scope link src 10.64.105.101
+local 10.64.106.100 dev ens34 table local proto kernel scope host src 10.64.106.101
+local 10.64.106.101 dev ens34 table local proto kernel scope host src 10.64.106.101
+broadcast 10.64.106.255 dev ens34 table local proto kernel scope link src 10.64.106.101
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1
+[exit=0]
+
+========== VLAN / BOND / ARP ==========
+
++ ip -d link show type vlan
+[exit=0]
+
++ ip -s link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    RX:  bytes packets errors dropped  missed   mcast
+     381386649  924564      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+     381386649  924564      0       0       0       0
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:50:56:b2:22:e3 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+    2682151978 5010403      0       0       0   22246
+    TX:  bytes packets errors dropped carrier collsns
+    2479235491 4412765      0       0       0       0
+    altname enp2s1
+3: ens34: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:50:56:b2:f4:de brd ff:ff:ff:ff:ff:ff
+    RX:    bytes packets errors dropped  missed   mcast
+      2870673576 9367130      0       0       0   22246
+    TX:    bytes packets errors dropped carrier collsns
+    146260105828 4214117      0       0       0       0
+    altname enp2s3
+[exit=0]
+
++ ip -4 neigh show
+10.64.106.105 dev ens34 lladdr 00:50:56:b2:e7:43 STALE
+10.64.105.72 dev ens33 lladdr 00:50:56:b2:35:a0 REACHABLE
+10.64.105.103 dev ens33 lladdr 00:50:56:b2:96:a9 REACHABLE
+10.64.105.105 dev ens33 lladdr 00:50:56:b2:50:67 REACHABLE
+10.64.105.35 dev ens33 lladdr 52:c3:40:ff:82:20 STALE
+10.64.105.33 dev ens33 lladdr 22:0c:d1:19:fa:50 STALE
+10.64.106.75 dev ens34 lladdr 4c:bb:47:c5:35:e7 STALE
+10.64.105.37 dev ens33 lladdr 46:d9:3b:bb:f3:64 STALE
+10.64.106.77 dev ens34 lladdr 4c:bb:47:c5:32:da STALE
+10.64.106.50 dev ens34 FAILED
+10.64.106.102 dev ens34 lladdr 00:50:56:b2:f0:92 STALE
+10.64.106.25 dev ens34 lladdr 4c:bb:47:c5:35:d8 REACHABLE
+10.64.106.104 dev ens34 lladdr 00:50:56:b2:6f:d5 STALE
+10.64.106.52 dev ens34 FAILED
+10.64.105.102 dev ens33 lladdr 00:50:56:b2:78:bb REACHABLE
+10.64.105.100 dev ens33 FAILED
+10.64.105.31 dev ens33 FAILED
+10.64.105.104 dev ens33 lladdr 00:50:56:b2:f3:4e DELAY
+10.64.105.1 dev ens33 INCOMPLETE
+10.64.105.34 dev ens33 FAILED
+10.64.105.38 dev ens33 FAILED
+10.64.105.32 dev ens33 lladdr 96:c9:94:da:44:6f STALE
+10.64.105.36 dev ens33 FAILED
+10.64.106.78 dev ens34 lladdr 4c:bb:47:c5:35:a0 STALE
+10.64.106.26 dev ens34 lladdr 4c:bb:47:c5:36:0b STALE
+10.64.106.76 dev ens34 lladdr 4c:bb:47:c5:35:e2 STALE
+10.64.106.24 dev ens34 INCOMPLETE
+10.64.106.103 dev ens34 lladdr 00:50:56:b2:d9:db STALE
+10.64.106.51 dev ens34 lladdr 4c:bb:47:c5:35:a3 STALE
+10.64.105.254 dev ens33 lladdr 00:09:0f:09:00:20 REACHABLE
+[exit=0]
+
+========== RP_FILTER ==========
+all = 0
+default = 0
+ens33 = 0
+ens34 = 0
+lo = 0
+
+========== CMD SERVICE / PORT 8081 ==========
+
++ systemctl show cmd -p ActiveState -p SubState -p MainPID -p FragmentPath
+MainPID=2543
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/cmd.service
+[exit=0]
+LISTEN 0      4096                                  *:8081             *:*    users:(("cmd",pid=2567,fd=8))                                                                                                                                                                                                                                           
+ESTAB      0      0               10.64.105.101:37240           10.64.105.101:8081  users:(("cmsh",pid=382010,fd=8))
+ESTAB      0      0      [::ffff:10.64.105.101]:8081    [::ffff:10.64.36.169]:49345 users:(("cmd",pid=2567,fd=46))
+ESTAB      0      0      [::ffff:10.64.105.100]:8081  [::ffff:172.16.206.130]:57755 users:(("cmd",pid=2567,fd=54))
+ESTAB      0      0      [::ffff:10.64.105.101]:8081    [::ffff:10.64.36.169]:52631 users:(("cmd",pid=2567,fd=44))
+ESTAB      0      1724   [::ffff:10.64.105.101]:8081   [::ffff:10.64.105.102]:42968 users:(("cmd",pid=2567,fd=37))
+ESTAB      0      0      [::ffff:10.64.105.101]:8081    [::ffff:10.64.36.169]:58928 users:(("cmd",pid=2567,fd=57))
+ESTAB      0      0      [::ffff:10.64.105.101]:8081   [::ffff:10.64.105.101]:37240 users:(("cmd",pid=2567,fd=48))
+
+========== PROXY (credentials redacted) ==========
+Shell environment:
+http_proxy=http://172.16.190.254:8080
+https_proxy=http://172.16.190.254:8080
+no_proxy=localhost,127.0.0.1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+CMDaemon process environment:
+(none)
+/cm/local/apps/cmd/etc/cmd.conf:198: proxy-related setting (value hidden)
+/cm/local/apps/cmd/etc/cmd.conf:199: proxy-related setting (value hidden)
+
+========== NODE DNS ==========
+
++ getent ahostsv4 hl3-dgx-b300-02g
+10.64.106.25    STREAM hl3-dgx-b300-02g.cm.cluster
+10.64.106.25    DGRAM
+10.64.106.25    RAW
+[exit=0]
+
+========== HEADNODE -> NODE (source selected by kernel) ==========
+
+========== HEAD -> NODE INTERNAL: auto -> 10.64.105.37 ==========
+
++ ip -4 route get 10.64.105.37
+10.64.105.37 dev ens33 src 10.64.105.101 uid 0
+    cache
+[exit=0]
+
++ ping -4 -c 3 -W 2 10.64.105.37
+PING 10.64.105.37 (10.64.105.37) 56(84) bytes of data.
+64 bytes from 10.64.105.37: icmp_seq=1 ttl=64 time=0.303 ms
+64 bytes from 10.64.105.37: icmp_seq=2 ttl=64 time=0.323 ms
+64 bytes from 10.64.105.37: icmp_seq=3 ttl=64 time=0.403 ms
+
+--- 10.64.105.37 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.303/0.343/0.403/0.043 ms
+[exit=0]
+
++ nc -4 -vz -w 5 10.64.105.37 8081
+Connection to 10.64.105.37 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n https://10.64.105.37:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.37:8081...
+* Connected to 10.64.105.37 (10.64.105.37) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3014 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=4c-bb-47-c5-35-d8
+*  start date: Dec 13 09:49:58 2026 GMT
+*  expire date: Nov 20 09:49:58 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.37:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    271      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.37 left intact
+HTTP=200 LOCAL=10.64.105.101 REMOTE=10.64.105.37 TLS_TIME=0.006065
+[exit=0]
+
+========== HEAD -> NODE PXE: auto -> 10.64.106.25 ==========
+
++ ip -4 route get 10.64.106.25
+10.64.106.25 dev ens34 src 10.64.106.101 uid 0
+    cache
+[exit=0]
+
++ ping -4 -c 3 -W 2 10.64.106.25
+PING 10.64.106.25 (10.64.106.25) 56(84) bytes of data.
+64 bytes from 10.64.106.25: icmp_seq=1 ttl=64 time=0.260 ms
+64 bytes from 10.64.106.25: icmp_seq=2 ttl=64 time=0.437 ms
+64 bytes from 10.64.106.25: icmp_seq=3 ttl=64 time=0.293 ms
+
+--- 10.64.106.25 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.260/0.330/0.437/0.076 ms
+[exit=0]
+
++ nc -4 -vz -w 5 10.64.106.25 8081
+Connection to 10.64.106.25 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n https://10.64.106.25:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.106.25:8081...
+* Connected to 10.64.106.25 (10.64.106.25) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3014 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=4c-bb-47-c5-35-d8
+*  start date: Dec 13 09:49:58 2026 GMT
+*  expire date: Nov 20 09:49:58 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.106.25:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    281      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.106.25 left intact
+HTTP=200 LOCAL=10.64.106.101 REMOTE=10.64.106.25 TLS_TIME=0.004590
+[exit=0]
+
+========== HEADNODE -> NODE (forced local source addresses) ==========
+
+========== HEAD INTERNAL -> NODE INTERNAL: 10.64.105.101 -> 10.64.105.37 ==========
+
++ ip -4 route get 10.64.105.37 from 10.64.105.101
+10.64.105.37 from 10.64.105.101 dev ens33 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.101 -c 3 -W 2 10.64.105.37
+PING 10.64.105.37 (10.64.105.37) from 10.64.105.101 : 56(84) bytes of data.
+64 bytes from 10.64.105.37: icmp_seq=1 ttl=64 time=0.279 ms
+64 bytes from 10.64.105.37: icmp_seq=2 ttl=64 time=0.368 ms
+64 bytes from 10.64.105.37: icmp_seq=3 ttl=64 time=0.312 ms
+
+--- 10.64.105.37 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2050ms
+rtt min/avg/max/mdev = 0.279/0.319/0.368/0.036 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.101 -vz -w 5 10.64.105.37 8081
+Connection to 10.64.105.37 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.101 https://10.64.105.37:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.37:8081...
+* Name '10.64.105.101' family 2 resolved to '10.64.105.101' family 2
+* Local port: 0
+* Connected to 10.64.105.37 (10.64.105.37) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3014 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=4c-bb-47-c5-35-d8
+*  start date: Dec 13 09:49:58 2026 GMT
+*  expire date: Nov 20 09:49:58 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.37:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    273      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.37 left intact
+HTTP=200 LOCAL=10.64.105.101 REMOTE=10.64.105.37 TLS_TIME=0.006088
+[exit=0]
+
+========== HEAD INTERNAL -> NODE INTERNAL: 10.64.105.100 -> 10.64.105.37 ==========
+
++ ip -4 route get 10.64.105.37 from 10.64.105.100
+10.64.105.37 from 10.64.105.100 dev ens33 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.100 -c 3 -W 2 10.64.105.37
+PING 10.64.105.37 (10.64.105.37) from 10.64.105.100 : 56(84) bytes of data.
+64 bytes from 10.64.105.37: icmp_seq=1 ttl=64 time=0.355 ms
+64 bytes from 10.64.105.37: icmp_seq=2 ttl=64 time=0.350 ms
+64 bytes from 10.64.105.37: icmp_seq=3 ttl=64 time=0.300 ms
+
+--- 10.64.105.37 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.300/0.335/0.355/0.024 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.100 -vz -w 5 10.64.105.37 8081
+Connection to 10.64.105.37 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.100 https://10.64.105.37:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.37:8081...
+* Name '10.64.105.100' family 2 resolved to '10.64.105.100' family 2
+* Local port: 0
+* Connected to 10.64.105.37 (10.64.105.37) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3014 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=4c-bb-47-c5-35-d8
+*  start date: Dec 13 09:49:58 2026 GMT
+*  expire date: Nov 20 09:49:58 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.37:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    273      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.37 left intact
+HTTP=200 LOCAL=10.64.105.100 REMOTE=10.64.105.37 TLS_TIME=0.005023
+[exit=0]
+
+========== HEAD PXE VIP -> NODE PXE: 10.64.106.100 -> 10.64.106.25 ==========
+
++ ip -4 route get 10.64.106.25 from 10.64.106.100
+10.64.106.25 from 10.64.106.100 dev ens34 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.106.100 -c 3 -W 2 10.64.106.25
+PING 10.64.106.25 (10.64.106.25) from 10.64.106.100 : 56(84) bytes of data.
+64 bytes from 10.64.106.25: icmp_seq=1 ttl=64 time=0.331 ms
+64 bytes from 10.64.106.25: icmp_seq=2 ttl=64 time=0.433 ms
+64 bytes from 10.64.106.25: icmp_seq=3 ttl=64 time=0.320 ms
+
+--- 10.64.106.25 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.320/0.361/0.433/0.050 ms
+[exit=0]
+
++ nc -4 -s 10.64.106.100 -vz -w 5 10.64.106.25 8081
+Connection to 10.64.106.25 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.106.100 https://10.64.106.25:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.106.25:8081...
+* Name '10.64.106.100' family 2 resolved to '10.64.106.100' family 2
+* Local port: 0
+* Connected to 10.64.106.25 (10.64.106.25) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [648 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3014 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=4c-bb-47-c5-35-d8
+*  start date: Dec 13 09:49:58 2026 GMT
+*  expire date: Nov 20 09:49:58 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.106.25:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    278      0 --:--:-- --:--:-- --:--:--   282
+* Connection #0 to host 10.64.106.25 left intact
+HTTP=200 LOCAL=10.64.106.100 REMOTE=10.64.106.25 TLS_TIME=0.004937
+[exit=0]
+
+========== NODE SIDE VIA SSH (PXE preferred; no host-key bypass) ==========
+SSH target: 10.64.106.25
+
+========== HOST AND TIME ==========
+
++ hostname -f
+hl3-dgx-b300-02g.cm.cluster
+[exit=0]
+
++ date -Is
+2026-12-17T11:11:04+07:00
+[exit=0]
+
+========== IP / POLICY ROUTING ==========
+
++ ip -br -4 addr
+lo               UNKNOWN        127.0.0.1/8
+eno1             UP             10.64.106.25/24
+ibo10            UP             10.65.5.25/16
+ibo12            UP             10.65.7.25/16
+ibo13            UP             10.65.8.25/16
+ibo11            UP             10.65.6.25/16
+ibo7             UP             10.65.2.25/16
+ibo9             UP             10.65.4.25/16
+ibo8             UP             10.65.3.25/16
+bond0.242@bond0  UP             10.64.105.37/24
+ibo6             UP             10.65.1.25/16
+[exit=0]
+
++ ip -4 rule show
+0:      from all lookup local
+32766:  from all lookup main
+32767:  from all lookup default
+[exit=0]
+
++ ip -4 route show table all
+default via 10.64.105.254 dev bond0.242 onlink
+10.64.105.0/24 dev bond0.242 proto kernel scope link src 10.64.105.37
+10.64.106.0/24 dev eno1 proto kernel scope link src 10.64.106.25
+10.65.0.0/16 dev ibo11 proto kernel scope link src 10.65.6.25
+10.65.0.0/16 dev ibo7 proto kernel scope link src 10.65.2.25
+10.65.0.0/16 dev ibo9 proto kernel scope link src 10.65.4.25
+10.65.0.0/16 dev ibo8 proto kernel scope link src 10.65.3.25
+10.65.0.0/16 dev ibo6 proto kernel scope link src 10.65.1.25
+10.65.0.0/16 dev ibo10 proto kernel scope link src 10.65.5.25
+10.65.0.0/16 dev ibo12 proto kernel scope link src 10.65.7.25
+10.65.0.0/16 dev ibo13 proto kernel scope link src 10.65.8.25
+local 10.64.105.37 dev bond0.242 table local proto kernel scope host src 10.64.105.37
+broadcast 10.64.105.255 dev bond0.242 table local proto kernel scope link src 10.64.105.37
+local 10.64.106.25 dev eno1 table local proto kernel scope host src 10.64.106.25
+broadcast 10.64.106.255 dev eno1 table local proto kernel scope link src 10.64.106.25
+local 10.65.1.25 dev ibo6 table local proto kernel scope host src 10.65.1.25
+local 10.65.2.25 dev ibo7 table local proto kernel scope host src 10.65.2.25
+local 10.65.3.25 dev ibo8 table local proto kernel scope host src 10.65.3.25
+local 10.65.4.25 dev ibo9 table local proto kernel scope host src 10.65.4.25
+local 10.65.5.25 dev ibo10 table local proto kernel scope host src 10.65.5.25
+local 10.65.6.25 dev ibo11 table local proto kernel scope host src 10.65.6.25
+local 10.65.7.25 dev ibo12 table local proto kernel scope host src 10.65.7.25
+local 10.65.8.25 dev ibo13 table local proto kernel scope host src 10.65.8.25
+broadcast 10.65.255.255 dev ibo11 table local proto kernel scope link src 10.65.6.25
+broadcast 10.65.255.255 dev ibo7 table local proto kernel scope link src 10.65.2.25
+broadcast 10.65.255.255 dev ibo9 table local proto kernel scope link src 10.65.4.25
+broadcast 10.65.255.255 dev ibo8 table local proto kernel scope link src 10.65.3.25
+broadcast 10.65.255.255 dev ibo6 table local proto kernel scope link src 10.65.1.25
+broadcast 10.65.255.255 dev ibo10 table local proto kernel scope link src 10.65.5.25
+broadcast 10.65.255.255 dev ibo12 table local proto kernel scope link src 10.65.7.25
+broadcast 10.65.255.255 dev ibo13 table local proto kernel scope link src 10.65.8.25
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1
+[exit=0]
+
+========== VLAN / BOND / ARP ==========
+
++ ip -d link show type vlan
+21: bond0.242@bond0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 46:d9:3b:bb:f3:64 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 0 maxmtu 65535
+    vlan protocol 802.1Q id 242 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536
+[exit=0]
+
++ ip -s link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    RX:  bytes packets errors dropped  missed   mcast
+     494107514  182301      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+     494107514  182301      0       0       0       0
+2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 4c:bb:47:c5:35:d8 brd ff:ff:ff:ff:ff:ff
+    RX:   bytes packets errors dropped  missed   mcast
+    12465184763 8270378      0       0       0    1804
+    TX:   bytes packets errors dropped carrier collsns
+       60314320  723923      0       0       0       0
+    altname enp42s0
+    altname ens303
+3: bmc_redfish0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 42:f9:fc:f4:bc:d0 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+4: enp83s0f1np1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master bond0 state UP mode DEFAULT group default qlen 1000
+    link/ether 46:d9:3b:bb:f3:64 brd ff:ff:ff:ff:ff:ff permaddr 04:23:a3:3b:61:11
+    RX:  bytes packets errors dropped  missed   mcast
+        196996    2275      0       0       0     855
+    TX:  bytes packets errors dropped carrier collsns
+       1619701    6699      0       0       0       0
+5: enp204s0f1np1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master bond0 state UP mode DEFAULT group default qlen 1000
+    link/ether 46:d9:3b:bb:f3:64 brd ff:ff:ff:ff:ff:ff permaddr 04:23:a3:3b:0a:8f
+    RX:  bytes packets errors dropped  missed   mcast
+       1968275    5194      0       0       0    2809
+    TX:  bytes packets errors dropped carrier collsns
+        184291    1302      0       0       0       0
+6: ibo10: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:00:a9:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:76 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1316      17      0       0       0       0
+    altname ibp23s0
+7: ibo4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:12 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+    altname ibp39s0f0
+    altname ibs301f0
+8: ibs301f1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:b4:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:13 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+    altname ibp39s0f1
+9: ibs301f2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:19:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:14 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+    altname ibp39s0f2
+10: ibs301f3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:02:19:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:15 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+    altname ibp39s0f3
+11: ibo12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:04:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:66 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1392      18      0       0       0       0
+    altname ibp57s0
+12: ibp83s0f0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:16:fe:80:00:00:00:00:00:00:04:23:a3:03:00:3b:61:10 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+13: ibo13: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:00:f1:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:86 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1256      16      0       0       0       0
+    altname ibp95s0
+14: ibo11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:00:f9:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:56 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1316      17      0       0       0       0
+    altname ibp112s0
+15: ibo7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:00:e4:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:36 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1316      17      0       0       0       0
+    altname ibp151s0
+16: ibo9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:00:dd:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:26 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1316      17      0       0       0       0
+    altname ibp185s0
+17: ibp204s0f0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:5f:fe:80:00:00:00:00:00:00:04:23:a3:03:00:3b:0a:8e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+             0       0      0       0       0       0
+18: ibo8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:14:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:46 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1316      17      0       0       0       0
+    altname ibp220s0
+20: bond0: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 46:d9:3b:bb:f3:64 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+       2165271    7469      0       0       0    3664
+    TX:  bytes packets errors dropped carrier collsns
+       1803992    8001      0       3       0       0
+21: bond0.242@bond0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 46:d9:3b:bb:f3:64 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+       2009117    6762      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+       1680187    7271      0       2       0       0
+22: ibo6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/infiniband 00:00:01:93:fe:80:00:00:00:00:00:00:48:31:06:03:00:73:db:16 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1156      15      0       0       0       0
+    altname ibp237s0
+23: tmfifo_net0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 00:1a:ca:ff:ff:02 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+         32346     135      0       0       0       0
+24: tmfifo_net1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 00:1a:ca:ff:ff:04 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+         32346     135      0       0       0       0
+[exit=0]
+
++ ip -4 neigh show
+10.64.105.254 dev bond0.242 lladdr 00:09:0f:09:00:20 STALE
+10.64.105.72 dev bond0.242 lladdr 00:50:56:b2:35:a0 DELAY
+10.64.105.101 dev bond0.242 lladdr 00:50:56:b2:22:e3 REACHABLE
+10.64.105.100 dev bond0.242 lladdr 00:50:56:b2:22:e3 REACHABLE
+10.64.106.100 dev eno1 lladdr 00:50:56:b2:f4:de DELAY
+10.64.106.101 dev eno1 lladdr 00:50:56:b2:f4:de REACHABLE
+10.64.105.102 dev bond0.242 lladdr 00:50:56:b2:78:bb DELAY
+10.64.106.102 dev eno1 lladdr 00:50:56:b2:f0:92 STALE
+[exit=0]
+
++ cat /proc/net/bonding/bond0
+Ethernet Channel Bonding Driver: v6.8.0-149-generic
+
+Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+Transmit Hash Policy: layer2 (0)
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+Peer Notification Delay (ms): 0
+
+802.3ad info
+LACP active: on
+LACP rate: slow
+Min links: 0
+Aggregator selection policy (ad_select): stable
+System priority: 65535
+System MAC address: 46:d9:3b:bb:f3:64
+Active Aggregator Info:
+        Aggregator ID: 1
+        Number of ports: 2
+        Actor Key: 29
+        Partner Key: 32783
+        Partner Mac Address: 00:23:04:ee:be:05
+
+Slave Interface: enp204s0f1np1
+MII Status: up
+Speed: 100000 Mbps
+Duplex: full
+Link Failure Count: 0
+Permanent HW addr: 04:23:a3:3b:0a:8f
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 0
+Partner Churned Count: 0
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 46:d9:3b:bb:f3:64
+    port key: 29
+    port priority: 255
+    port number: 1
+    port state: 61
+details partner lacp pdu:
+    system priority: 32667
+    system mac address: 00:23:04:ee:be:05
+    oper key: 32783
+    port priority: 32768
+    port number: 16697
+    port state: 61
+
+Slave Interface: enp83s0f1np1
+MII Status: up
+Speed: 100000 Mbps
+Duplex: full
+Link Failure Count: 1
+Permanent HW addr: 04:23:a3:3b:61:11
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 0
+Partner Churned Count: 0
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 46:d9:3b:bb:f3:64
+    port key: 29
+    port priority: 255
+    port number: 2
+    port state: 61
+details partner lacp pdu:
+    system priority: 32667
+    system mac address: 00:23:04:ee:be:05
+    oper key: 32783
+    port priority: 32768
+    port number: 313
+    port state: 61
+[exit=0]
+
+========== NIC ERROR COUNTERS: enp204s0f1np1 ==========
+     tx_tls_drop_no_sync_data: 0
+     tx_tls_drop_bypass_req: 0
+     rx_xdp_drop: 0
+     tx_queue_dropped: 0
+     rx_oversize_pkts_sw_drop: 0
+     rx_xsk_xdp_drop: 0
+     rx_xsk_oversize_pkts_sw_drop: 0
+     rx_crc_errors_phy: 0
+     rx_in_range_len_errors_phy: 0
+     rx_discards_phy: 0
+     tx_discards_phy: 0
+     tx_errors_phy: 0
+     link_down_events_phy: 0
+     rx_prio0_discards: 0
+     rx_prio1_discards: 0
+     rx_prio2_discards: 0
+     rx_prio3_discards: 0
+     rx_prio4_discards: 0
+     rx_prio5_discards: 0
+     rx_prio6_discards: 0
+     rx_prio7_discards: 0
+     tx_pause_storm_error_events: 0
+     ipsec_rx_drop_pkts: 0
+     ipsec_rx_drop_bytes: 0
+     ipsec_rx_drop_mismatch_sa_sel: 0
+     ipsec_tx_drop_pkts: 0
+     ipsec_tx_drop_bytes: 0
+     ipsec_rx_drop_sp_alloc: 0
+     ipsec_rx_drop_sadb_miss: 0
+     ipsec_tx_drop_bundle: 0
+     ipsec_tx_drop_no_state: 0
+     ipsec_tx_drop_not_ip: 0
+     ipsec_tx_drop_trailer: 0
+     rx0_xdp_drop: 0
+     rx0_oversize_pkts_sw_drop: 0
+     rx1_xdp_drop: 0
+     rx1_oversize_pkts_sw_drop: 0
+     rx2_xdp_drop: 0
+     rx2_oversize_pkts_sw_drop: 0
+     rx3_xdp_drop: 0
+     rx3_oversize_pkts_sw_drop: 0
+     rx4_xdp_drop: 0
+     rx4_oversize_pkts_sw_drop: 0
+     rx5_xdp_drop: 0
+     rx5_oversize_pkts_sw_drop: 0
+     rx6_xdp_drop: 0
+     rx6_oversize_pkts_sw_drop: 0
+     rx7_xdp_drop: 0
+     rx7_oversize_pkts_sw_drop: 0
+     rx8_xdp_drop: 0
+     rx8_oversize_pkts_sw_drop: 0
+     rx9_xdp_drop: 0
+     rx9_oversize_pkts_sw_drop: 0
+     rx10_xdp_drop: 0
+     rx10_oversize_pkts_sw_drop: 0
+     rx11_xdp_drop: 0
+     rx11_oversize_pkts_sw_drop: 0
+     rx12_xdp_drop: 0
+     rx12_oversize_pkts_sw_drop: 0
+     rx13_xdp_drop: 0
+     rx13_oversize_pkts_sw_drop: 0
+     rx14_xdp_drop: 0
+     rx14_oversize_pkts_sw_drop: 0
+     rx15_xdp_drop: 0
+     rx15_oversize_pkts_sw_drop: 0
+     rx16_xdp_drop: 0
+     rx16_oversize_pkts_sw_drop: 0
+     rx17_xdp_drop: 0
+     rx17_oversize_pkts_sw_drop: 0
+     rx18_xdp_drop: 0
+     rx18_oversize_pkts_sw_drop: 0
+     rx19_xdp_drop: 0
+     rx19_oversize_pkts_sw_drop: 0
+     rx20_xdp_drop: 0
+     rx20_oversize_pkts_sw_drop: 0
+     rx21_xdp_drop: 0
+     rx21_oversize_pkts_sw_drop: 0
+     rx22_xdp_drop: 0
+     rx22_oversize_pkts_sw_drop: 0
+     rx23_xdp_drop: 0
+     rx23_oversize_pkts_sw_drop: 0
+     rx24_xdp_drop: 0
+     rx24_oversize_pkts_sw_drop: 0
+     rx25_xdp_drop: 0
+     rx25_oversize_pkts_sw_drop: 0
+     rx26_xdp_drop: 0
+     rx26_oversize_pkts_sw_drop: 0
+     rx27_xdp_drop: 0
+     rx27_oversize_pkts_sw_drop: 0
+     rx28_xdp_drop: 0
+     rx28_oversize_pkts_sw_drop: 0
+     rx29_xdp_drop: 0
+     rx29_oversize_pkts_sw_drop: 0
+     rx30_xdp_drop: 0
+     rx30_oversize_pkts_sw_drop: 0
+     rx31_xdp_drop: 0
+     rx31_oversize_pkts_sw_drop: 0
+     rx32_xdp_drop: 0
+     rx32_oversize_pkts_sw_drop: 0
+     rx33_xdp_drop: 0
+     rx33_oversize_pkts_sw_drop: 0
+     rx34_xdp_drop: 0
+     rx34_oversize_pkts_sw_drop: 0
+     rx35_xdp_drop: 0
+     rx35_oversize_pkts_sw_drop: 0
+     rx36_xdp_drop: 0
+     rx36_oversize_pkts_sw_drop: 0
+     rx37_xdp_drop: 0
+     rx37_oversize_pkts_sw_drop: 0
+     rx38_xdp_drop: 0
+     rx38_oversize_pkts_sw_drop: 0
+     rx39_xdp_drop: 0
+     rx39_oversize_pkts_sw_drop: 0
+     rx40_xdp_drop: 0
+     rx40_oversize_pkts_sw_drop: 0
+     rx41_xdp_drop: 0
+     rx41_oversize_pkts_sw_drop: 0
+     rx42_xdp_drop: 0
+     rx42_oversize_pkts_sw_drop: 0
+     rx43_xdp_drop: 0
+     rx43_oversize_pkts_sw_drop: 0
+     rx44_xdp_drop: 0
+     rx44_oversize_pkts_sw_drop: 0
+     rx45_xdp_drop: 0
+     rx45_oversize_pkts_sw_drop: 0
+     rx46_xdp_drop: 0
+     rx46_oversize_pkts_sw_drop: 0
+     rx47_xdp_drop: 0
+     rx47_oversize_pkts_sw_drop: 0
+     rx48_xdp_drop: 0
+     rx48_oversize_pkts_sw_drop: 0
+     rx49_xdp_drop: 0
+     rx49_oversize_pkts_sw_drop: 0
+     rx50_xdp_drop: 0
+     rx50_oversize_pkts_sw_drop: 0
+     rx51_xdp_drop: 0
+     rx51_oversize_pkts_sw_drop: 0
+     rx52_xdp_drop: 0
+     rx52_oversize_pkts_sw_drop: 0
+     rx53_xdp_drop: 0
+     rx53_oversize_pkts_sw_drop: 0
+     rx54_xdp_drop: 0
+     rx54_oversize_pkts_sw_drop: 0
+     rx55_xdp_drop: 0
+     rx55_oversize_pkts_sw_drop: 0
+     rx56_xdp_drop: 0
+     rx56_oversize_pkts_sw_drop: 0
+     rx57_xdp_drop: 0
+     rx57_oversize_pkts_sw_drop: 0
+     rx58_xdp_drop: 0
+     rx58_oversize_pkts_sw_drop: 0
+     rx59_xdp_drop: 0
+     rx59_oversize_pkts_sw_drop: 0
+     rx60_xdp_drop: 0
+     rx60_oversize_pkts_sw_drop: 0
+     rx61_xdp_drop: 0
+     rx61_oversize_pkts_sw_drop: 0
+     rx62_xdp_drop: 0
+     rx62_oversize_pkts_sw_drop: 0
+     tx0_tls_drop_no_sync_data: 0
+     tx0_tls_drop_bypass_req: 0
+     tx0_dropped: 0
+     tx1_tls_drop_no_sync_data: 0
+     tx1_tls_drop_bypass_req: 0
+     tx1_dropped: 0
+     tx2_tls_drop_no_sync_data: 0
+     tx2_tls_drop_bypass_req: 0
+     tx2_dropped: 0
+     tx3_tls_drop_no_sync_data: 0
+     tx3_tls_drop_bypass_req: 0
+     tx3_dropped: 0
+     tx4_tls_drop_no_sync_data: 0
+     tx4_tls_drop_bypass_req: 0
+     tx4_dropped: 0
+     tx5_tls_drop_no_sync_data: 0
+     tx5_tls_drop_bypass_req: 0
+     tx5_dropped: 0
+     tx6_tls_drop_no_sync_data: 0
+     tx6_tls_drop_bypass_req: 0
+     tx6_dropped: 0
+     tx7_tls_drop_no_sync_data: 0
+     tx7_tls_drop_bypass_req: 0
+     tx7_dropped: 0
+     tx8_tls_drop_no_sync_data: 0
+     tx8_tls_drop_bypass_req: 0
+     tx8_dropped: 0
+     tx9_tls_drop_no_sync_data: 0
+     tx9_tls_drop_bypass_req: 0
+     tx9_dropped: 0
+     tx10_tls_drop_no_sync_data: 0
+     tx10_tls_drop_bypass_req: 0
+     tx10_dropped: 0
+     tx11_tls_drop_no_sync_data: 0
+     tx11_tls_drop_bypass_req: 0
+     tx11_dropped: 0
+     tx12_tls_drop_no_sync_data: 0
+     tx12_tls_drop_bypass_req: 0
+     tx12_dropped: 0
+     tx13_tls_drop_no_sync_data: 0
+     tx13_tls_drop_bypass_req: 0
+     tx13_dropped: 0
+     tx14_tls_drop_no_sync_data: 0
+     tx14_tls_drop_bypass_req: 0
+     tx14_dropped: 0
+     tx15_tls_drop_no_sync_data: 0
+     tx15_tls_drop_bypass_req: 0
+     tx15_dropped: 0
+     tx16_tls_drop_no_sync_data: 0
+     tx16_tls_drop_bypass_req: 0
+     tx16_dropped: 0
+     tx17_tls_drop_no_sync_data: 0
+     tx17_tls_drop_bypass_req: 0
+     tx17_dropped: 0
+     tx18_tls_drop_no_sync_data: 0
+     tx18_tls_drop_bypass_req: 0
+     tx18_dropped: 0
+     tx19_tls_drop_no_sync_data: 0
+     tx19_tls_drop_bypass_req: 0
+     tx19_dropped: 0
+     tx20_tls_drop_no_sync_data: 0
+     tx20_tls_drop_bypass_req: 0
+     tx20_dropped: 0
+     tx21_tls_drop_no_sync_data: 0
+     tx21_tls_drop_bypass_req: 0
+     tx21_dropped: 0
+     tx22_tls_drop_no_sync_data: 0
+     tx22_tls_drop_bypass_req: 0
+     tx22_dropped: 0
+     tx23_tls_drop_no_sync_data: 0
+     tx23_tls_drop_bypass_req: 0
+     tx23_dropped: 0
+     tx24_tls_drop_no_sync_data: 0
+     tx24_tls_drop_bypass_req: 0
+     tx24_dropped: 0
+     tx25_tls_drop_no_sync_data: 0
+     tx25_tls_drop_bypass_req: 0
+     tx25_dropped: 0
+     tx26_tls_drop_no_sync_data: 0
+     tx26_tls_drop_bypass_req: 0
+     tx26_dropped: 0
+     tx27_tls_drop_no_sync_data: 0
+     tx27_tls_drop_bypass_req: 0
+     tx27_dropped: 0
+     tx28_tls_drop_no_sync_data: 0
+     tx28_tls_drop_bypass_req: 0
+     tx28_dropped: 0
+     tx29_tls_drop_no_sync_data: 0
+     tx29_tls_drop_bypass_req: 0
+     tx29_dropped: 0
+     tx30_tls_drop_no_sync_data: 0
+     tx30_tls_drop_bypass_req: 0
+     tx30_dropped: 0
+     tx31_tls_drop_no_sync_data: 0
+     tx31_tls_drop_bypass_req: 0
+     tx31_dropped: 0
+     tx32_tls_drop_no_sync_data: 0
+     tx32_tls_drop_bypass_req: 0
+     tx32_dropped: 0
+     tx33_tls_drop_no_sync_data: 0
+     tx33_tls_drop_bypass_req: 0
+     tx33_dropped: 0
+     tx34_tls_drop_no_sync_data: 0
+     tx34_tls_drop_bypass_req: 0
+     tx34_dropped: 0
+     tx35_tls_drop_no_sync_data: 0
+     tx35_tls_drop_bypass_req: 0
+     tx35_dropped: 0
+     tx36_tls_drop_no_sync_data: 0
+     tx36_tls_drop_bypass_req: 0
+     tx36_dropped: 0
+     tx37_tls_drop_no_sync_data: 0
+     tx37_tls_drop_bypass_req: 0
+     tx37_dropped: 0
+     tx38_tls_drop_no_sync_data: 0
+     tx38_tls_drop_bypass_req: 0
+     tx38_dropped: 0
+     tx39_tls_drop_no_sync_data: 0
+     tx39_tls_drop_bypass_req: 0
+     tx39_dropped: 0
+     tx40_tls_drop_no_sync_data: 0
+     tx40_tls_drop_bypass_req: 0
+     tx40_dropped: 0
+     tx41_tls_drop_no_sync_data: 0
+     tx41_tls_drop_bypass_req: 0
+     tx41_dropped: 0
+     tx42_tls_drop_no_sync_data: 0
+     tx42_tls_drop_bypass_req: 0
+     tx42_dropped: 0
+     tx43_tls_drop_no_sync_data: 0
+     tx43_tls_drop_bypass_req: 0
+     tx43_dropped: 0
+     tx44_tls_drop_no_sync_data: 0
+     tx44_tls_drop_bypass_req: 0
+     tx44_dropped: 0
+     tx45_tls_drop_no_sync_data: 0
+     tx45_tls_drop_bypass_req: 0
+     tx45_dropped: 0
+     tx46_tls_drop_no_sync_data: 0
+     tx46_tls_drop_bypass_req: 0
+     tx46_dropped: 0
+     tx47_tls_drop_no_sync_data: 0
+     tx47_tls_drop_bypass_req: 0
+     tx47_dropped: 0
+     tx48_tls_drop_no_sync_data: 0
+     tx48_tls_drop_bypass_req: 0
+     tx48_dropped: 0
+     tx49_tls_drop_no_sync_data: 0
+     tx49_tls_drop_bypass_req: 0
+     tx49_dropped: 0
+     tx50_tls_drop_no_sync_data: 0
+     tx50_tls_drop_bypass_req: 0
+     tx50_dropped: 0
+     tx51_tls_drop_no_sync_data: 0
+     tx51_tls_drop_bypass_req: 0
+     tx51_dropped: 0
+     tx52_tls_drop_no_sync_data: 0
+     tx52_tls_drop_bypass_req: 0
+     tx52_dropped: 0
+     tx53_tls_drop_no_sync_data: 0
+     tx53_tls_drop_bypass_req: 0
+     tx53_dropped: 0
+     tx54_tls_drop_no_sync_data: 0
+     tx54_tls_drop_bypass_req: 0
+     tx54_dropped: 0
+     tx55_tls_drop_no_sync_data: 0
+     tx55_tls_drop_bypass_req: 0
+     tx55_dropped: 0
+     tx56_tls_drop_no_sync_data: 0
+     tx56_tls_drop_bypass_req: 0
+     tx56_dropped: 0
+     tx57_tls_drop_no_sync_data: 0
+     tx57_tls_drop_bypass_req: 0
+     tx57_dropped: 0
+     tx58_tls_drop_no_sync_data: 0
+     tx58_tls_drop_bypass_req: 0
+     tx58_dropped: 0
+     tx59_tls_drop_no_sync_data: 0
+     tx59_tls_drop_bypass_req: 0
+     tx59_dropped: 0
+     tx60_tls_drop_no_sync_data: 0
+     tx60_tls_drop_bypass_req: 0
+     tx60_dropped: 0
+     tx61_tls_drop_no_sync_data: 0
+     tx61_tls_drop_bypass_req: 0
+     tx61_dropped: 0
+     tx62_tls_drop_no_sync_data: 0
+     tx62_tls_drop_bypass_req: 0
+     tx62_dropped: 0
+     rx_prio0_buf_discard: 0
+     rx_prio0_cong_discard: 0
+     rx_prio1_buf_discard: 0
+     rx_prio1_cong_discard: 0
+     rx_prio2_buf_discard: 0
+     rx_prio2_cong_discard: 0
+     rx_prio3_buf_discard: 0
+     rx_prio3_cong_discard: 0
+     rx_prio4_buf_discard: 0
+     rx_prio4_cong_discard: 0
+     rx_prio5_buf_discard: 0
+     rx_prio5_cong_discard: 0
+     rx_prio6_buf_discard: 0
+     rx_prio6_cong_discard: 0
+     rx_prio7_buf_discard: 0
+     rx_prio7_cong_discard: 0
+     macsec_rx_pkts_drop: 0
+     macsec_rx_bytes_drop: 0
+     macsec_tx_pkts_drop: 0
+     macsec_tx_bytes_drop: 0
+
+========== NIC ERROR COUNTERS: enp83s0f1np1 ==========
+     tx_tls_drop_no_sync_data: 0
+     tx_tls_drop_bypass_req: 0
+     rx_xdp_drop: 0
+     tx_queue_dropped: 0
+     rx_oversize_pkts_sw_drop: 0
+     rx_xsk_xdp_drop: 0
+     rx_xsk_oversize_pkts_sw_drop: 0
+     rx_crc_errors_phy: 0
+     rx_in_range_len_errors_phy: 0
+     rx_discards_phy: 0
+     tx_discards_phy: 0
+     tx_errors_phy: 0
+     link_down_events_phy: 1
+     rx_prio0_discards: 0
+     rx_prio1_discards: 0
+     rx_prio2_discards: 0
+     rx_prio3_discards: 0
+     rx_prio4_discards: 0
+     rx_prio5_discards: 0
+     rx_prio6_discards: 0
+     rx_prio7_discards: 0
+     tx_pause_storm_error_events: 0
+     ipsec_rx_drop_pkts: 0
+     ipsec_rx_drop_bytes: 0
+     ipsec_rx_drop_mismatch_sa_sel: 0
+     ipsec_tx_drop_pkts: 0
+     ipsec_tx_drop_bytes: 0
+     ipsec_rx_drop_sp_alloc: 0
+     ipsec_rx_drop_sadb_miss: 0
+     ipsec_tx_drop_bundle: 0
+     ipsec_tx_drop_no_state: 0
+     ipsec_tx_drop_not_ip: 0
+     ipsec_tx_drop_trailer: 0
+     rx0_xdp_drop: 0
+     rx0_oversize_pkts_sw_drop: 0
+     rx1_xdp_drop: 0
+     rx1_oversize_pkts_sw_drop: 0
+     rx2_xdp_drop: 0
+     rx2_oversize_pkts_sw_drop: 0
+     rx3_xdp_drop: 0
+     rx3_oversize_pkts_sw_drop: 0
+     rx4_xdp_drop: 0
+     rx4_oversize_pkts_sw_drop: 0
+     rx5_xdp_drop: 0
+     rx5_oversize_pkts_sw_drop: 0
+     rx6_xdp_drop: 0
+     rx6_oversize_pkts_sw_drop: 0
+     rx7_xdp_drop: 0
+     rx7_oversize_pkts_sw_drop: 0
+     rx8_xdp_drop: 0
+     rx8_oversize_pkts_sw_drop: 0
+     rx9_xdp_drop: 0
+     rx9_oversize_pkts_sw_drop: 0
+     rx10_xdp_drop: 0
+     rx10_oversize_pkts_sw_drop: 0
+     rx11_xdp_drop: 0
+     rx11_oversize_pkts_sw_drop: 0
+     rx12_xdp_drop: 0
+     rx12_oversize_pkts_sw_drop: 0
+     rx13_xdp_drop: 0
+     rx13_oversize_pkts_sw_drop: 0
+     rx14_xdp_drop: 0
+     rx14_oversize_pkts_sw_drop: 0
+     rx15_xdp_drop: 0
+     rx15_oversize_pkts_sw_drop: 0
+     rx16_xdp_drop: 0
+     rx16_oversize_pkts_sw_drop: 0
+     rx17_xdp_drop: 0
+     rx17_oversize_pkts_sw_drop: 0
+     rx18_xdp_drop: 0
+     rx18_oversize_pkts_sw_drop: 0
+     rx19_xdp_drop: 0
+     rx19_oversize_pkts_sw_drop: 0
+     rx20_xdp_drop: 0
+     rx20_oversize_pkts_sw_drop: 0
+     rx21_xdp_drop: 0
+     rx21_oversize_pkts_sw_drop: 0
+     rx22_xdp_drop: 0
+     rx22_oversize_pkts_sw_drop: 0
+     rx23_xdp_drop: 0
+     rx23_oversize_pkts_sw_drop: 0
+     rx24_xdp_drop: 0
+     rx24_oversize_pkts_sw_drop: 0
+     rx25_xdp_drop: 0
+     rx25_oversize_pkts_sw_drop: 0
+     rx26_xdp_drop: 0
+     rx26_oversize_pkts_sw_drop: 0
+     rx27_xdp_drop: 0
+     rx27_oversize_pkts_sw_drop: 0
+     rx28_xdp_drop: 0
+     rx28_oversize_pkts_sw_drop: 0
+     rx29_xdp_drop: 0
+     rx29_oversize_pkts_sw_drop: 0
+     rx30_xdp_drop: 0
+     rx30_oversize_pkts_sw_drop: 0
+     rx31_xdp_drop: 0
+     rx31_oversize_pkts_sw_drop: 0
+     rx32_xdp_drop: 0
+     rx32_oversize_pkts_sw_drop: 0
+     rx33_xdp_drop: 0
+     rx33_oversize_pkts_sw_drop: 0
+     rx34_xdp_drop: 0
+     rx34_oversize_pkts_sw_drop: 0
+     rx35_xdp_drop: 0
+     rx35_oversize_pkts_sw_drop: 0
+     rx36_xdp_drop: 0
+     rx36_oversize_pkts_sw_drop: 0
+     rx37_xdp_drop: 0
+     rx37_oversize_pkts_sw_drop: 0
+     rx38_xdp_drop: 0
+     rx38_oversize_pkts_sw_drop: 0
+     rx39_xdp_drop: 0
+     rx39_oversize_pkts_sw_drop: 0
+     rx40_xdp_drop: 0
+     rx40_oversize_pkts_sw_drop: 0
+     rx41_xdp_drop: 0
+     rx41_oversize_pkts_sw_drop: 0
+     rx42_xdp_drop: 0
+     rx42_oversize_pkts_sw_drop: 0
+     rx43_xdp_drop: 0
+     rx43_oversize_pkts_sw_drop: 0
+     rx44_xdp_drop: 0
+     rx44_oversize_pkts_sw_drop: 0
+     rx45_xdp_drop: 0
+     rx45_oversize_pkts_sw_drop: 0
+     rx46_xdp_drop: 0
+     rx46_oversize_pkts_sw_drop: 0
+     rx47_xdp_drop: 0
+     rx47_oversize_pkts_sw_drop: 0
+     rx48_xdp_drop: 0
+     rx48_oversize_pkts_sw_drop: 0
+     rx49_xdp_drop: 0
+     rx49_oversize_pkts_sw_drop: 0
+     rx50_xdp_drop: 0
+     rx50_oversize_pkts_sw_drop: 0
+     rx51_xdp_drop: 0
+     rx51_oversize_pkts_sw_drop: 0
+     rx52_xdp_drop: 0
+     rx52_oversize_pkts_sw_drop: 0
+     rx53_xdp_drop: 0
+     rx53_oversize_pkts_sw_drop: 0
+     rx54_xdp_drop: 0
+     rx54_oversize_pkts_sw_drop: 0
+     rx55_xdp_drop: 0
+     rx55_oversize_pkts_sw_drop: 0
+     rx56_xdp_drop: 0
+     rx56_oversize_pkts_sw_drop: 0
+     rx57_xdp_drop: 0
+     rx57_oversize_pkts_sw_drop: 0
+     rx58_xdp_drop: 0
+     rx58_oversize_pkts_sw_drop: 0
+     rx59_xdp_drop: 0
+     rx59_oversize_pkts_sw_drop: 0
+     rx60_xdp_drop: 0
+     rx60_oversize_pkts_sw_drop: 0
+     rx61_xdp_drop: 0
+     rx61_oversize_pkts_sw_drop: 0
+     rx62_xdp_drop: 0
+     rx62_oversize_pkts_sw_drop: 0
+     tx0_tls_drop_no_sync_data: 0
+     tx0_tls_drop_bypass_req: 0
+     tx0_dropped: 0
+     tx1_tls_drop_no_sync_data: 0
+     tx1_tls_drop_bypass_req: 0
+     tx1_dropped: 0
+     tx2_tls_drop_no_sync_data: 0
+     tx2_tls_drop_bypass_req: 0
+     tx2_dropped: 0
+     tx3_tls_drop_no_sync_data: 0
+     tx3_tls_drop_bypass_req: 0
+     tx3_dropped: 0
+     tx4_tls_drop_no_sync_data: 0
+     tx4_tls_drop_bypass_req: 0
+     tx4_dropped: 0
+     tx5_tls_drop_no_sync_data: 0
+     tx5_tls_drop_bypass_req: 0
+     tx5_dropped: 0
+     tx6_tls_drop_no_sync_data: 0
+     tx6_tls_drop_bypass_req: 0
+     tx6_dropped: 0
+     tx7_tls_drop_no_sync_data: 0
+     tx7_tls_drop_bypass_req: 0
+     tx7_dropped: 0
+     tx8_tls_drop_no_sync_data: 0
+     tx8_tls_drop_bypass_req: 0
+     tx8_dropped: 0
+     tx9_tls_drop_no_sync_data: 0
+     tx9_tls_drop_bypass_req: 0
+     tx9_dropped: 0
+     tx10_tls_drop_no_sync_data: 0
+     tx10_tls_drop_bypass_req: 0
+     tx10_dropped: 0
+     tx11_tls_drop_no_sync_data: 0
+     tx11_tls_drop_bypass_req: 0
+     tx11_dropped: 0
+     tx12_tls_drop_no_sync_data: 0
+     tx12_tls_drop_bypass_req: 0
+     tx12_dropped: 0
+     tx13_tls_drop_no_sync_data: 0
+     tx13_tls_drop_bypass_req: 0
+     tx13_dropped: 0
+     tx14_tls_drop_no_sync_data: 0
+     tx14_tls_drop_bypass_req: 0
+     tx14_dropped: 0
+     tx15_tls_drop_no_sync_data: 0
+     tx15_tls_drop_bypass_req: 0
+     tx15_dropped: 0
+     tx16_tls_drop_no_sync_data: 0
+     tx16_tls_drop_bypass_req: 0
+     tx16_dropped: 0
+     tx17_tls_drop_no_sync_data: 0
+     tx17_tls_drop_bypass_req: 0
+     tx17_dropped: 0
+     tx18_tls_drop_no_sync_data: 0
+     tx18_tls_drop_bypass_req: 0
+     tx18_dropped: 0
+     tx19_tls_drop_no_sync_data: 0
+     tx19_tls_drop_bypass_req: 0
+     tx19_dropped: 0
+     tx20_tls_drop_no_sync_data: 0
+     tx20_tls_drop_bypass_req: 0
+     tx20_dropped: 0
+     tx21_tls_drop_no_sync_data: 0
+     tx21_tls_drop_bypass_req: 0
+     tx21_dropped: 0
+     tx22_tls_drop_no_sync_data: 0
+     tx22_tls_drop_bypass_req: 0
+     tx22_dropped: 0
+     tx23_tls_drop_no_sync_data: 0
+     tx23_tls_drop_bypass_req: 0
+     tx23_dropped: 0
+     tx24_tls_drop_no_sync_data: 0
+     tx24_tls_drop_bypass_req: 0
+     tx24_dropped: 0
+     tx25_tls_drop_no_sync_data: 0
+     tx25_tls_drop_bypass_req: 0
+     tx25_dropped: 0
+     tx26_tls_drop_no_sync_data: 0
+     tx26_tls_drop_bypass_req: 0
+     tx26_dropped: 0
+     tx27_tls_drop_no_sync_data: 0
+     tx27_tls_drop_bypass_req: 0
+     tx27_dropped: 0
+     tx28_tls_drop_no_sync_data: 0
+     tx28_tls_drop_bypass_req: 0
+     tx28_dropped: 0
+     tx29_tls_drop_no_sync_data: 0
+     tx29_tls_drop_bypass_req: 0
+     tx29_dropped: 0
+     tx30_tls_drop_no_sync_data: 0
+     tx30_tls_drop_bypass_req: 0
+     tx30_dropped: 0
+     tx31_tls_drop_no_sync_data: 0
+     tx31_tls_drop_bypass_req: 0
+     tx31_dropped: 0
+     tx32_tls_drop_no_sync_data: 0
+     tx32_tls_drop_bypass_req: 0
+     tx32_dropped: 0
+     tx33_tls_drop_no_sync_data: 0
+     tx33_tls_drop_bypass_req: 0
+     tx33_dropped: 0
+     tx34_tls_drop_no_sync_data: 0
+     tx34_tls_drop_bypass_req: 0
+     tx34_dropped: 0
+     tx35_tls_drop_no_sync_data: 0
+     tx35_tls_drop_bypass_req: 0
+     tx35_dropped: 0
+     tx36_tls_drop_no_sync_data: 0
+     tx36_tls_drop_bypass_req: 0
+     tx36_dropped: 0
+     tx37_tls_drop_no_sync_data: 0
+     tx37_tls_drop_bypass_req: 0
+     tx37_dropped: 0
+     tx38_tls_drop_no_sync_data: 0
+     tx38_tls_drop_bypass_req: 0
+     tx38_dropped: 0
+     tx39_tls_drop_no_sync_data: 0
+     tx39_tls_drop_bypass_req: 0
+     tx39_dropped: 0
+     tx40_tls_drop_no_sync_data: 0
+     tx40_tls_drop_bypass_req: 0
+     tx40_dropped: 0
+     tx41_tls_drop_no_sync_data: 0
+     tx41_tls_drop_bypass_req: 0
+     tx41_dropped: 0
+     tx42_tls_drop_no_sync_data: 0
+     tx42_tls_drop_bypass_req: 0
+     tx42_dropped: 0
+     tx43_tls_drop_no_sync_data: 0
+     tx43_tls_drop_bypass_req: 0
+     tx43_dropped: 0
+     tx44_tls_drop_no_sync_data: 0
+     tx44_tls_drop_bypass_req: 0
+     tx44_dropped: 0
+     tx45_tls_drop_no_sync_data: 0
+     tx45_tls_drop_bypass_req: 0
+     tx45_dropped: 0
+     tx46_tls_drop_no_sync_data: 0
+     tx46_tls_drop_bypass_req: 0
+     tx46_dropped: 0
+     tx47_tls_drop_no_sync_data: 0
+     tx47_tls_drop_bypass_req: 0
+     tx47_dropped: 0
+     tx48_tls_drop_no_sync_data: 0
+     tx48_tls_drop_bypass_req: 0
+     tx48_dropped: 0
+     tx49_tls_drop_no_sync_data: 0
+     tx49_tls_drop_bypass_req: 0
+     tx49_dropped: 0
+     tx50_tls_drop_no_sync_data: 0
+     tx50_tls_drop_bypass_req: 0
+     tx50_dropped: 0
+     tx51_tls_drop_no_sync_data: 0
+     tx51_tls_drop_bypass_req: 0
+     tx51_dropped: 0
+     tx52_tls_drop_no_sync_data: 0
+     tx52_tls_drop_bypass_req: 0
+     tx52_dropped: 0
+     tx53_tls_drop_no_sync_data: 0
+     tx53_tls_drop_bypass_req: 0
+     tx53_dropped: 0
+     tx54_tls_drop_no_sync_data: 0
+     tx54_tls_drop_bypass_req: 0
+     tx54_dropped: 0
+     tx55_tls_drop_no_sync_data: 0
+     tx55_tls_drop_bypass_req: 0
+     tx55_dropped: 0
+     tx56_tls_drop_no_sync_data: 0
+     tx56_tls_drop_bypass_req: 0
+     tx56_dropped: 0
+     tx57_tls_drop_no_sync_data: 0
+     tx57_tls_drop_bypass_req: 0
+     tx57_dropped: 0
+     tx58_tls_drop_no_sync_data: 0
+     tx58_tls_drop_bypass_req: 0
+     tx58_dropped: 0
+     tx59_tls_drop_no_sync_data: 0
+     tx59_tls_drop_bypass_req: 0
+     tx59_dropped: 0
+     tx60_tls_drop_no_sync_data: 0
+     tx60_tls_drop_bypass_req: 0
+     tx60_dropped: 0
+     tx61_tls_drop_no_sync_data: 0
+     tx61_tls_drop_bypass_req: 0
+     tx61_dropped: 0
+     tx62_tls_drop_no_sync_data: 0
+     tx62_tls_drop_bypass_req: 0
+     tx62_dropped: 0
+     rx_prio0_buf_discard: 0
+     rx_prio0_cong_discard: 0
+     rx_prio1_buf_discard: 0
+     rx_prio1_cong_discard: 0
+     rx_prio2_buf_discard: 0
+     rx_prio2_cong_discard: 0
+     rx_prio3_buf_discard: 0
+     rx_prio3_cong_discard: 0
+     rx_prio4_buf_discard: 0
+     rx_prio4_cong_discard: 0
+     rx_prio5_buf_discard: 0
+     rx_prio5_cong_discard: 0
+     rx_prio6_buf_discard: 0
+     rx_prio6_cong_discard: 0
+     rx_prio7_buf_discard: 0
+     rx_prio7_cong_discard: 0
+     macsec_rx_pkts_drop: 0
+     macsec_rx_bytes_drop: 0
+     macsec_tx_pkts_drop: 0
+     macsec_tx_bytes_drop: 0
+
+========== RP_FILTER ==========
+all = 2
+bmc_redfish0 = 1
+bond0.242 = 1
+bond0 = 1
+default = 1
+eno1 = 0
+enp204s0f1np1 = 1
+enp83s0f1np1 = 1
+ibo10 = 1
+ibo11 = 1
+ibo12 = 1
+ibo13 = 1
+ibo4 = 1
+ibo6 = 1
+ibo7 = 1
+ibo8 = 1
+ibo9 = 1
+ibp204s0f0 = 1
+ibp83s0f0 = 1
+ibs301f1 = 1
+ibs301f2 = 1
+ibs301f3 = 1
+lo = 0
+tmfifo_net0 = 1
+tmfifo_net1 = 1
+
+========== CMD SERVICE / PORT 8081 ==========
+
++ systemctl show cmd -p ActiveState -p SubState -p MainPID -p FragmentPath
+MainPID=49080
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/cmd.service
+[exit=0]
+LISTEN 0      4096               *:8081             *:*    users:(("cmd",pid=49103,fd=3))
+
+========== PROXY (credentials redacted) ==========
+Shell environment:
+(none)
+CMDaemon process environment:
+(none)
+/cm/local/apps/cmd/etc/cmd.conf:198: proxy-related setting (value hidden)
+/cm/local/apps/cmd/etc/cmd.conf:199: proxy-related setting (value hidden)
+
+========== MASTER RESOLUTION ==========
+
++ getent ahostsv4 master
+10.64.106.100   STREAM master.cm.cluster
+10.64.106.100   DGRAM
+10.64.106.100   RAW
+[exit=0]
+
+========== BCM URL FILES ==========
+
++ cat /var/run/cmd.url
+https://master:8081[exit=0]
+
++ cat /var/spool/cmd/my.master.cmd.url
+https://master:8081[exit=0]
+
+========== CMD SESSION (recent matching log lines) ==========
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Not setting cmdaemonUrl, management IP is 0.0.0.0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 00000000-0000-0000-0000-000000000000 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Set cmdaemonUrl: https://10.64.106.25:8081, existing:
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]Warning: Register node session with a bad node key: 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 68440a19-46b8-4e91-9965-fcb2b192e7a3 on https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+
+========== NODE -> INTERNAL VIP (IP): 10.64.105.37 -> 10.64.105.100 ==========
+
++ ip -4 route get 10.64.105.100 from 10.64.105.37
+10.64.105.100 from 10.64.105.37 dev bond0.242 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -c 3 -W 2 10.64.105.100
+PING 10.64.105.100 (10.64.105.100) from 10.64.105.37 : 56(84) bytes of data.
+64 bytes from 10.64.105.100: icmp_seq=1 ttl=64 time=0.306 ms
+64 bytes from 10.64.105.100: icmp_seq=2 ttl=64 time=0.489 ms
+64 bytes from 10.64.105.100: icmp_seq=3 ttl=64 time=0.388 ms
+
+--- 10.64.105.100 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2059ms
+rtt min/avg/max/mdev = 0.306/0.394/0.489/0.074 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.37 -vz -w 5 10.64.105.100 8081
+Connection to 10.64.105.100 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.37 https://10.64.105.100:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.100:8081...
+* Name '10.64.105.37' family 2 resolved to '10.64.105.37' family 2
+* Local port: 0
+* Connected to 10.64.105.100 (10.64.105.100) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [656 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3110 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=dgx2-bcm-hn01a.cm.cluster
+*  start date: Dec 13 08:31:54 2026 GMT
+*  expire date: Nov 20 08:31:54 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.100:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    264      0 --:--:-- --:--:-- --:--:--   265
+* Connection #0 to host 10.64.105.100 left intact
+HTTP=200 LOCAL=10.64.105.37 REMOTE=10.64.105.100 TLS_TIME=0.007546
+[exit=0]
+
+========== NODE -> INTERNAL VIP (hostname): 10.64.105.37 -> 10.64.105.100 ==========
+
++ ip -4 route get 10.64.105.100 from 10.64.105.37
+10.64.105.100 from 10.64.105.37 dev bond0.242 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -c 3 -W 2 10.64.105.100
+PING 10.64.105.100 (10.64.105.100) from 10.64.105.37 : 56(84) bytes of data.
+64 bytes from 10.64.105.100: icmp_seq=1 ttl=64 time=0.283 ms
+64 bytes from 10.64.105.100: icmp_seq=2 ttl=64 time=0.337 ms
+64 bytes from 10.64.105.100: icmp_seq=3 ttl=64 time=2.06 ms
+
+--- 10.64.105.100 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.283/0.894/2.063/0.826 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.37 -vz -w 5 10.64.105.100 8081
+Connection to 10.64.105.100 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.37 --resolve master:8081:10.64.105.100 https://master:8081/json
+* Added master:8081:10.64.105.100 to DNS cache
+* Hostname master was found in DNS cache
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.100:8081...
+* Name '10.64.105.37' family 2 resolved to '10.64.105.37' family 2
+* Local port: 0
+* Connected to master (10.64.105.100) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [656 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3110 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=dgx2-bcm-hn01a.cm.cluster
+*  start date: Dec 13 08:31:54 2026 GMT
+*  expire date: Nov 20 08:31:54 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: master:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    269      0 --:--:-- --:--:-- --:--:--   270
+* Connection #0 to host master left intact
+HTTP=200 LOCAL=10.64.105.37 REMOTE=10.64.105.100 TLS_TIME=0.006711
+[exit=0]
+
+========== NODE -> INTERNAL HEAD A: 10.64.105.37 -> 10.64.105.101 ==========
+
++ ip -4 route get 10.64.105.101 from 10.64.105.37
+10.64.105.101 from 10.64.105.37 dev bond0.242 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -c 3 -W 2 10.64.105.101
+PING 10.64.105.101 (10.64.105.101) from 10.64.105.37 : 56(84) bytes of data.
+64 bytes from 10.64.105.101: icmp_seq=1 ttl=64 time=0.324 ms
+64 bytes from 10.64.105.101: icmp_seq=2 ttl=64 time=0.381 ms
+64 bytes from 10.64.105.101: icmp_seq=3 ttl=64 time=0.359 ms
+
+--- 10.64.105.101 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2050ms
+rtt min/avg/max/mdev = 0.324/0.354/0.381/0.023 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.37 -vz -w 5 10.64.105.101 8081
+Connection to 10.64.105.101 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.37 https://10.64.105.101:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.101:8081...
+* Name '10.64.105.37' family 2 resolved to '10.64.105.37' family 2
+* Local port: 0
+* Connected to 10.64.105.101 (10.64.105.101) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [656 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3110 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=dgx2-bcm-hn01a.cm.cluster
+*  start date: Dec 13 08:31:54 2026 GMT
+*  expire date: Nov 20 08:31:54 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.101:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    273      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.101 left intact
+HTTP=200 LOCAL=10.64.105.37 REMOTE=10.64.105.101 TLS_TIME=0.006187
+[exit=0]
+
+========== NODE -> INTERNAL HEAD B: 10.64.105.37 -> 10.64.105.102 ==========
+
++ ip -4 route get 10.64.105.102 from 10.64.105.37
+10.64.105.102 from 10.64.105.37 dev bond0.242 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -c 3 -W 2 10.64.105.102
+PING 10.64.105.102 (10.64.105.102) from 10.64.105.37 : 56(84) bytes of data.
+64 bytes from 10.64.105.102: icmp_seq=1 ttl=64 time=0.465 ms
+64 bytes from 10.64.105.102: icmp_seq=2 ttl=64 time=0.379 ms
+64 bytes from 10.64.105.102: icmp_seq=3 ttl=64 time=0.445 ms
+
+--- 10.64.105.102 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.379/0.429/0.465/0.036 ms
+[exit=0]
+
++ nc -4 -s 10.64.105.37 -vz -w 5 10.64.105.102 8081
+Connection to 10.64.105.102 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.105.37 https://10.64.105.102:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.105.102:8081...
+* Name '10.64.105.37' family 2 resolved to '10.64.105.37' family 2
+* Local port: 0
+* Connected to 10.64.105.102 (10.64.105.102) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [656 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3140 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=dgx2-bcm-hn01b.cm.cluster
+*  start date: Dec 14 02:55:27 2026 GMT
+*  expire date: Nov 21 02:55:27 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.105.102:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    270      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.105.102 left intact
+HTTP=200 LOCAL=10.64.105.37 REMOTE=10.64.105.102 TLS_TIME=0.006512
+[exit=0]
+
+========== NODE -> PXE VIP: 10.64.106.25 -> 10.64.106.100 ==========
+
++ ip -4 route get 10.64.106.100 from 10.64.106.25
+10.64.106.100 from 10.64.106.25 dev eno1 uid 0
+    cache
+[exit=0]
+
++ ping -4 -I 10.64.106.25 -c 3 -W 2 10.64.106.100
+PING 10.64.106.100 (10.64.106.100) from 10.64.106.25 : 56(84) bytes of data.
+64 bytes from 10.64.106.100: icmp_seq=1 ttl=64 time=0.388 ms
+64 bytes from 10.64.106.100: icmp_seq=2 ttl=64 time=0.404 ms
+64 bytes from 10.64.106.100: icmp_seq=3 ttl=64 time=0.334 ms
+
+--- 10.64.106.100 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2051ms
+rtt min/avg/max/mdev = 0.334/0.375/0.404/0.029 ms
+[exit=0]
+
++ nc -4 -s 10.64.106.25 -vz -w 5 10.64.106.100 8081
+Connection to 10.64.106.100 8081 port [tcp/tproxy] succeeded!
+[exit=0]
+
++ curl -q -4 -k -v --noproxy \* --connect-timeout 5 --max-time 12 -o /dev/null -w HTTP=%\{http_code\}\ LOCAL=%\{local_ip\}\ REMOTE=%\{remote_ip\}\ TLS_TIME=%\{time_appconnect\}\\n --interface 10.64.106.25 https://10.64.106.100:8081/json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 10.64.106.100:8081...
+* Name '10.64.106.25' family 2 resolved to '10.64.106.25' family 2
+* Local port: 0
+* Connected to 10.64.106.100 (10.64.106.100) port 8081
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Request CERT (13):
+{ [656 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3110 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Certificate (11):
+} [8 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=dgx2-bcm-hn01a.cm.cluster
+*  start date: Dec 13 08:31:54 2026 GMT
+*  expire date: Nov 20 08:31:54 2126 GMT
+*  issuer: C=VN; ST=Ha Noi; L=Ha Noi; O=MISA; OU=IT; CN=BCM
+*  SSL certificate verify result: self-signed certificate in certificate chain (19), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha512WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET /json HTTP/1.1
+> Host: 10.64.106.100:8081
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Content-Length: 13
+< Content-Type: application/json
+<
+{ [5 bytes data]
+100    13  100    13    0     0    272      0 --:--:-- --:--:-- --:--:--   276
+* Connection #0 to host 10.64.106.100 left intact
+HTTP=200 LOCAL=10.64.106.25 REMOTE=10.64.106.100 TLS_TIME=0.006497
+[exit=0]
+
+========== INTERNAL ARP / MTU ==========
+
++ arping -I bond0.242 -s 10.64.105.37 -c 3 -w 5 10.64.105.100
+ARPING 10.64.105.100 from 10.64.105.37 bond0.242
+Unicast reply from 10.64.105.100 [00:50:56:B2:22:E3]  0.827ms
+Unicast reply from 10.64.105.100 [00:50:56:B2:22:E3]  0.908ms
+Unicast reply from 10.64.105.100 [00:50:56:B2:22:E3]  0.971ms
+Sent 3 probes (1 broadcast(s))
+Received 3 response(s)
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -M do -s 1472 -c 3 -W 2 10.64.105.100
+PING 10.64.105.100 (10.64.105.100) from 10.64.105.37 : 1472(1500) bytes of data.
+1480 bytes from 10.64.105.100: icmp_seq=1 ttl=64 time=0.273 ms
+1480 bytes from 10.64.105.100: icmp_seq=2 ttl=64 time=0.344 ms
+1480 bytes from 10.64.105.100: icmp_seq=3 ttl=64 time=0.395 ms
+
+--- 10.64.105.100 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2087ms
+rtt min/avg/max/mdev = 0.273/0.337/0.395/0.050 ms
+[exit=0]
+
++ ping -4 -I 10.64.105.37 -M do -s 8972 -c 3 -W 2 10.64.105.100
+PING 10.64.105.100 (10.64.105.100) from 10.64.105.37 : 8972(9000) bytes of data.
+ping: local error: message too long, mtu=1500
+ping: local error: message too long, mtu=1500
+ping: local error: message too long, mtu=1500
+
+--- 10.64.105.100 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2046ms
+
+[exit=1]
+Remote diagnostics exit=0
+
+========== HEADNODE LOCAL CMD LOG (node-specific; last 40 matching lines) ==========
+Dec 14 16:39:46 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01a (0 / 1)
+Dec 14 16:51:43 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request c1d4aa78-9c33-49fa-a894-6829d15f42ea dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions dd8de5c9-3eb5-4e0e-8743-da9b8bd6b6d6
+Dec 14 16:56:02 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request c1d4aa78-9c33-49fa-a894-6829d15f42ea dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions dd8de5c9-3eb5-4e0e-8743-da9b8bd6b6d6
+Dec 14 16:59:06 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (27 / 128) no rcm hl3-dgx-b300-02g, todo: 4
+Dec 14 17:17:19 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request b31b52ab-f2ce-4c19-81e2-ccf2862316d3 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions d8e6fd2a-2f25-4550-8c8a-c1915ef4b7e3
+Dec 14 17:20:42 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request b31b52ab-f2ce-4c19-81e2-ccf2862316d3 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions d8e6fd2a-2f25-4550-8c8a-c1915ef4b7e3
+Dec 14 21:11:49 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01a (0 / 1)
+Dec 14 21:12:13 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (3 / 128) no rcm hl3-dgx-b300-02g, todo: 4
+Dec 15 09:27:15 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 09:27:28 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01a (0 / 1)
+Dec 15 09:29:22 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 09:29:35 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01a (1 / 2)
+Dec 15 09:55:32 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 09:55:44 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01b (0 / 2)
+Dec 15 11:55:03 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 6345080e-0152-45ad-8a88-902fff354c48 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions 27399b02-b406-436e-9277-23d5c9fcf93e
+Dec 15 11:58:54 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 6345080e-0152-45ad-8a88-902fff354c48 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions 27399b02-b406-436e-9277-23d5c9fcf93e
+Dec 15 12:31:07 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request f65c8aff-8eff-44b0-98ab-72498975c41b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions e57487fb-243f-45d5-97dc-2b163c42b270
+Dec 15 12:34:05 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request f65c8aff-8eff-44b0-98ab-72498975c41b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions e57487fb-243f-45d5-97dc-2b163c42b270
+Dec 15 13:53:52 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 13:54:04 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01b (0 / 2)
+Dec 15 14:01:36 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 657ab6f2-0d05-4ef9-bcd7-4b610d59c3ab dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions bcc5dcea-b91d-4aaa-944b-4108754b05c4
+Dec 15 14:05:05 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 657ab6f2-0d05-4ef9-bcd7-4b610d59c3ab dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions bcc5dcea-b91d-4aaa-944b-4108754b05c4
+Dec 15 14:25:39 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 14:27:39 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 14:44:13 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request dd2e5159-df94-4f66-a05d-c34d6684ab3b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions 18503a5a-d77b-4125-a530-9d2c6262c8df
+Dec 15 14:44:24 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request dd2e5159-df94-4f66-a05d-c34d6684ab3b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions 18503a5a-d77b-4125-a530-9d2c6262c8df
+Dec 15 14:46:27 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (21 / 128) no rcm hl3-dgx-b300-02g, todo: 1
+Dec 15 14:54:04 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (22 / 128) no rcm hl3-dgx-b300-02g, todo: 2
+Dec 15 14:58:31 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: cmdaemonUrl empty for node that was up: hl3-dgx-b300-02g
+Dec 15 14:58:44 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Switch monitoring node for: hl3-dgx-b300-02g, to: dgx2-bcm-hn01b (0 / 2)
+Dec 15 15:21:54 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 29f24a72-0871-4ef6-bc1c-b74c1dfaad25 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions 82b24b7c-0e7f-4995-aa8c-91c30dd4cba6
+Dec 15 15:25:54 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 29f24a72-0871-4ef6-bc1c-b74c1dfaad25 dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions 82b24b7c-0e7f-4995-aa8c-91c30dd4cba6
+Dec 15 15:43:36 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (19 / 128) no rcm hl3-dgx-b300-02g, todo: 1
+Dec 15 15:54:47 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (24 / 128) no rcm hl3-dgx-b300-02g, todo: 3
+Dec 15 16:53:36 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (131 / 128) no rcm hl3-dgx-b300-02g, todo: 1
+Dec 16 11:05:11 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 99ef83f9-d487-4d4e-9bb6-9441891ebabf dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions 28f60f04-cd18-4262-97d7-8bffaf547ce6
+Dec 16 11:08:25 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request 99ef83f9-d487-4d4e-9bb6-9441891ebabf dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions 28f60f04-cd18-4262-97d7-8bffaf547ce6
+Dec 16 11:11:04 dgx2-bcm-hn01a cmd: [   CMD   ]   Info: Eventmanager::eventDeliveryThread (248 / 128) no rcm hl3-dgx-b300-02g, todo: 5
+Dec 17 10:06:30 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request e7e5a8b9-6a18-4888-8fc1-2c70f6ec361b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state STARTED to sessions bde6be1a-1f55-47c1-a090-aea7d38adbd9
+Dec 17 10:09:26 dgx2-bcm-hn01a cmd: [  PROV   ]   Info: sending event for request e7e5a8b9-6a18-4888-8fc1-2c70f6ec361b dgx2-bcm-hn01a:/cm/images/dgx-image-clone -> hl3-dgx-b300-02g:/ state COMPLETED to sessions bde6be1a-1f55-47c1-a090-aea7d38adbd9
+
+========== DONE ==========
