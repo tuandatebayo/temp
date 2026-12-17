@@ -1,68 +1,46 @@
-NP="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
-
 TS=$(date +%Y%m%d-%H%M%S)
-LOG="/root/k8s-proxy-fix-${TS}.log"
+DIR="/root/k8s-recovery-$TS"
+BASE=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes
+
+mkdir -m 700 "$DIR"
 
 {
-    echo "===== BACKUP PROXY CONFIG ====="
+    echo "===== BACKUP ====="
+    cp -a /root/cm-kubernetes-setup.conf "$DIR/"
+    cp -a /var/log/cm-setup.log "$DIR/"
 
-    for FILE in /etc/profile.d/proxy.sh /root/.bashrc
-    do
-        [ -f "$FILE" ] || continue
+    echo "===== ETCD SNAPSHOT ====="
+    ssh dgx2-k8s-mt01 '
+        PKI=/etc/kubernetes/pki/default
 
-        cp -a "$FILE" "${FILE}.bak.${TS}" || continue
+        /cm/local/apps/etcd/current/bin/etcdctl \
+            --endpoints=https://10.64.105.103:2379 \
+            --cacert="$PKI/etcd/ca.crt" \
+            --cert="$PKI/apiserver-etcd-client.crt" \
+            --key="$PKI/apiserver-etcd-client.key" \
+            --command-timeout=60s \
+            snapshot save /root/etcd-before-recovery.db
+    ' && scp dgx2-k8s-mt01:/root/etcd-before-recovery.db "$DIR/"
 
-        sed -i -E \
-            "s|^[[:space:]]*export (NO_PROXY\|no_proxy)=.*|export \1=\"$NP\"|" \
-            "$FILE"
+    echo "===== CURRENT STAGE IMPLEMENTATION ====="
+    grep -Rin -A 65 -E '^class .*Delete.*Exclude' \
+        "$BASE/stages/" 2>/dev/null
 
-        grep -in 'no_proxy' "$FILE"
-    done
+    echo "===== REMAINING SETUP STAGES ====="
+    grep -in -B 10 -A 100 'DeleteExclude' \
+        "$BASE/plugin.py"
 
-    export NO_PROXY="$NP"
-    export no_proxy="$NP"
+    echo "===== RECOVERY OPTIONS ====="
+    cm-kubernetes-setup --help |
+        grep -Ei -A 3 'resume|retry|add-operators|on-error-action|abort'
 
-    echo "===== API CONNECTIVITY ====="
-
-    for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
-    do
-        echo "===== $NODE ====="
-
-        kubectl --kubeconfig=/root/.kube/config-default \
-            --server="https://$NODE:6443" \
-            get cm coredns -n kube-system \
-            --request-timeout=10s
-    done
+    echo "===== SCREEN SESSION ====="
+    screen -ls
 
     echo "===== SETUP PROCESS ====="
-    pgrep -af cm-kubernetes-setup
+    ps -p 511457 -o pid,ppid,tty,etime,stat,wchan:32
 
-    echo "===== SETUP PROCESS TREE ====="
-    pstree -ap 511457
+    echo "===== BACKUP FILES ====="
+    ls -lh "$DIR"
 
-    echo "===== PROCESS STATUS ====="
-    ps -p 511457 -o pid,ppid,etime,stat,%cpu,%mem,wchan:32
-    ps --ppid 511457 -o pid,ppid,etime,stat,args
-
-    echo "===== ACTUAL SETUP STAGES ====="
-
-    grep -E 'cmsetup.engine.cmlog.*(Progress:|#### stage:)|Finished execution' \
-        /var/log/cm-setup.log | tail -25
-
-    echo "===== LAST LOG UPDATE ====="
-    date
-    stat /var/log/cm-setup.log
-
-    echo "===== LAST 30 LOG LINES ====="
-    tail -30 /var/log/cm-setup.log
-
-    echo "===== KUBERNETES STATUS ====="
-    kubectl get nodes -o wide
-    kubectl get ns
-    helm list -A
-
-    echo "===== END ====="
-
-} 2>&1 | tee "$LOG"
-
-echo "LOG SAVED: $LOG"
+} 2>&1 | tee "$DIR/recovery.log"
