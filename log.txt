@@ -1,74 +1,25 @@
-LOG=/root/etcd-final-check-$(date +%Y%m%d-%H%M%S).log
+PKI=/etc/kubernetes/pki/default
 
-{
-    echo "===== BCM ETCD CONFIG ====="
-    cmsh -c "etcd; use kube-default; show"
+for NODE in localhost dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+do
+    echo "========== $NODE =========="
+    ssh "$NODE" "
+        stat $PKI/apiserver-etcd-client.crt
+        openssl x509 \
+            -in $PKI/apiserver-etcd-client.crt \
+            -noout -subject -ext subjectAltName \
+            -fingerprint -sha256 -purpose
+    "
+done
 
-    echo "===== BCM ETCD OVERLAY ====="
-    cmsh -c "configurationoverlay; use kube-default-etcd; roles; list"
+echo "===== BCM CERTIFICATE UTILITY ====="
+cm-component-certificate --help
 
-    echo "===== BCM K8S CONFIG ====="
-    cmsh -c "kubernetes; use default; show"
+echo "===== BCM WAIT LOGIC ====="
+sed -n '1701,1775p' \
+/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes/stages/stages.py
 
-    echo "===== ETCD CLUSTER HEALTH ====="
-    ssh dgx2-k8s-mt01 '
-        PKI=/etc/kubernetes/pki/default
-        ETCDCTL=/cm/local/apps/etcd/current/bin/etcdctl
+echo "===== CURRENT SETUP ====="
+pgrep -af cm-kubernetes-setup
 
-        export ETCDCTL_API=3
-
-        for IP in 10.64.105.103 10.64.105.104 10.64.105.105
-        do
-            echo "===== ETCD $IP ====="
-
-            "$ETCDCTL" \
-                --endpoints=https://$IP:2379 \
-                --cacert="$PKI/etcd/ca.crt" \
-                --cert="$PKI/apiserver-etcd-client.crt" \
-                --key="$PKI/apiserver-etcd-client.key" \
-                --dial-timeout=5s \
-                --command-timeout=10s \
-                endpoint health
-        done
-
-        "$ETCDCTL" \
-            --endpoints=https://10.64.105.103:2379 \
-            --cacert="$PKI/etcd/ca.crt" \
-            --cert="$PKI/apiserver-etcd-client.crt" \
-            --key="$PKI/apiserver-etcd-client.key" \
-            --write-out=table member list
-    '
-
-    echo "===== DIRECT API READINESS ====="
-    for IP in 10.64.105.103 10.64.105.104 10.64.105.105
-    do
-        echo "===== API $IP ====="
-        kubectl --kubeconfig=/root/.kube/config-default \
-            --server="https://$IP:6443" \
-            get --raw="/readyz?verbose" \
-            --request-timeout=10s
-    done
-
-    echo "===== BCM MANAGEMENT NETWORK ====="
-    for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
-    do
-        echo "===== $NODE ====="
-        cmsh -c "device use $NODE; show"
-        cmsh -c "device interfaces $NODE; list"
-    done
-
-    echo "===== CURRENT SETUP STAGE ====="
-    grep -E 'Progress:|#### stage:|status:' \
-        /var/log/cm-setup.log | tail -30
-
-    echo "===== BCM WAIT IMPLEMENTATION ====="
-    grep -RinE 'wait.*kube.*api|wait.*api.*ready' \
-        /cm/local/apps/cm-setup/lib/python*/site-packages/cmsetup/plugins/kubernetes/ \
-        2>/dev/null | head -40
-
-    echo "===== HELM RELEASES ====="
-    helm list -A
-
-} 2>&1 | tee "$LOG"
-
-echo "LOG SAVED: $LOG"
+tail -n 40 /var/log/cm-setup.log
