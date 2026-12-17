@@ -1,46 +1,26 @@
-TS=$(date +%Y%m%d-%H%M%S)
-DIR="/root/k8s-recovery-$TS"
-BASE=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/plugins/kubernetes
+source /etc/profile.d/proxy.sh
 
-mkdir -m 700 "$DIR"
+LOG="/root/k8s-recovery-status-$(date +%Y%m%d-%H%M%S).log"
 
 {
-    echo "===== BACKUP ====="
-    cp -a /root/cm-kubernetes-setup.conf "$DIR/"
-    cp -a /var/log/cm-setup.log "$DIR/"
-
-    echo "===== ETCD SNAPSHOT ====="
-    ssh dgx2-k8s-mt01 '
-        PKI=/etc/kubernetes/pki/default
-
-        /cm/local/apps/etcd/current/bin/etcdctl \
-            --endpoints=https://10.64.105.103:2379 \
-            --cacert="$PKI/etcd/ca.crt" \
-            --cert="$PKI/apiserver-etcd-client.crt" \
-            --key="$PKI/apiserver-etcd-client.key" \
-            --command-timeout=60s \
-            snapshot save /root/etcd-before-recovery.db
-    ' && scp dgx2-k8s-mt01:/root/etcd-before-recovery.db "$DIR/"
-
-    echo "===== CURRENT STAGE IMPLEMENTATION ====="
-    grep -Rin -A 65 -E '^class .*Delete.*Exclude' \
-        "$BASE/stages/" 2>/dev/null
-
-    echo "===== REMAINING SETUP STAGES ====="
-    grep -in -B 10 -A 100 'DeleteExclude' \
-        "$BASE/plugin.py"
-
-    echo "===== RECOVERY OPTIONS ====="
-    cm-kubernetes-setup --help |
-        grep -Ei -A 3 'resume|retry|add-operators|on-error-action|abort'
-
-    echo "===== SCREEN SESSION ====="
-    screen -ls
-
     echo "===== SETUP PROCESS ====="
-    ps -p 511457 -o pid,ppid,tty,etime,stat,wchan:32
+    pgrep -af cm-kubernetes-setup
 
-    echo "===== BACKUP FILES ====="
-    ls -lh "$DIR"
+    echo "===== BACKUP STATUS ====="
+    ls -lh /root/k8s-recovery-*/*
 
-} 2>&1 | tee "$DIR/recovery.log"
+    echo "===== NO_PROXY ====="
+    env | grep -i no_proxy
+
+    echo "===== SETUP OPTIONS ====="
+    cm-kubernetes-setup --help
+
+    echo "===== KUBERNETES STATUS ====="
+    kubectl get nodes
+    kubectl get ns
+    helm list -A
+
+    echo "===== LAST SETUP LOG ====="
+    tail -30 /var/log/cm-setup.log
+
+} 2>&1 | tee "$LOG"
