@@ -1,0 +1,109 @@
+root@dgx2-bcm-hn01a:~# bash log1.txt
+===== VERIFY SETUP STOPPED =====
+===== ETCD HEALTH AND SNAPSHOT =====
+https://10.64.105.103:2379 is healthy: successfully committed proposal: took = 6.30482ms
+{"level":"info","ts":"2026-12-17T16:31:36.047641+0700","caller":"snapshot/v3_snapshot.go:65","msg":"created temporary db file","path":"/root/etcd-repair-20261217-163135.db.part"}
+{"level":"info","ts":"2026-12-17T16:31:36.053512+0700","logger":"client","caller":"v3@v3.5.25/maintenance.go:212","msg":"opened snapshot stream; downloading"}
+{"level":"info","ts":"2026-12-17T16:31:36.053565+0700","caller":"snapshot/v3_snapshot.go:73","msg":"fetching snapshot","endpoint":"https://10.64.105.103:2379"}
+{"level":"info","ts":"2026-12-17T16:31:36.073401+0700","logger":"client","caller":"v3@v3.5.25/maintenance.go:220","msg":"completed snapshot read; closing"}
+{"level":"info","ts":"2026-12-17T16:31:36.099167+0700","caller":"snapshot/v3_snapshot.go:88","msg":"fetched snapshot","endpoint":"https://10.64.105.103:2379","size":"3.0 MB","took":"now"}
+{"level":"info","ts":"2026-12-17T16:31:36.099241+0700","caller":"snapshot/v3_snapshot.go:97","msg":"saved","path":"/root/etcd-repair-20261217-163135.db"}
+Snapshot saved at /root/etcd-repair-20261217-163135.db
+===== COPY VALID CERTIFICATE PAIR =====
+========== REPAIR dgx2-k8s-mt02 ==========
+===== VERIFY CERTIFICATE =====
+/root/etcd-cert-backup-20261217-163135/new/apiserver-etcd-client.crt: OK
+/root/etcd-cert-backup-20261217-163135/new/apiserver-etcd-client.crt: OK
+===== BACKUP ORIGINAL CERTIFICATE =====
+===== INSTALL VALID CERTIFICATE =====
+active
+subject=C = VN, ST = VN, L = Ha Noi, O = MISA, OU = IT, CN = etcd
+X509v3 Subject Alternative Name:
+    DNS:dgx2-k8s-mt01.cm.cluster, DNS:dgx2-k8s-mt01.internal.local, DNS:dgx2-k8s-mt01.pxeboot.local, DNS:etcd, DNS:etcd.cm.cluster, DNS:etcd.internal.local, DNS:etcd.pxeboot.local, IP Address:10.64.105.103, IP Address:10.64.105.104, IP Address:10.64.105.105, IP Address:10.64.106.103, DNS:dgx2-k8s-mt01
+sha256 Fingerprint=30:2C:7D:60:06:29:6A:39:56:A1:5C:8D:65:C0:CE:85:B9:55:E7:AD:7C:0B:12:BA:CF:A7:04:5F:B8:41:90:37
+===== VERIFY ENDPOINT 10.64.105.104 =====
+https://10.64.105.104:2379 is healthy: successfully committed proposal: took = 7.853716ms
+========== REPAIR dgx2-k8s-mt03 ==========
+===== VERIFY CERTIFICATE =====
+/root/etcd-cert-backup-20261217-163135/new/apiserver-etcd-client.crt: OK
+/root/etcd-cert-backup-20261217-163135/new/apiserver-etcd-client.crt: OK
+===== BACKUP ORIGINAL CERTIFICATE =====
+===== INSTALL VALID CERTIFICATE =====
+active
+subject=C = VN, ST = VN, L = Ha Noi, O = MISA, OU = IT, CN = etcd
+X509v3 Subject Alternative Name:
+    DNS:dgx2-k8s-mt01.cm.cluster, DNS:dgx2-k8s-mt01.internal.local, DNS:dgx2-k8s-mt01.pxeboot.local, DNS:etcd, DNS:etcd.cm.cluster, DNS:etcd.internal.local, DNS:etcd.pxeboot.local, IP Address:10.64.105.103, IP Address:10.64.105.104, IP Address:10.64.105.105, IP Address:10.64.106.103, DNS:dgx2-k8s-mt01
+sha256 Fingerprint=30:2C:7D:60:06:29:6A:39:56:A1:5C:8D:65:C0:CE:85:B9:55:E7:AD:7C:0B:12:BA:CF:A7:04:5F:B8:41:90:37
+===== VERIFY ENDPOINT 10.64.105.105 =====
+https://10.64.105.105:2379 is healthy: successfully committed proposal: took = 12.685969ms
+===== FINAL ETCD CLUSTER HEALTH =====
+https://10.64.105.103:2379 is healthy: successfully committed proposal: took = 6.460082ms
+https://10.64.105.104:2379 is healthy: successfully committed proposal: took = 6.492541ms
+https://10.64.105.105:2379 is healthy: successfully committed proposal: took = 10.46254ms
++----------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|          ENDPOINT          |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| https://10.64.105.103:2379 | ea335f6e8f25a665 |  3.5.25 |  3.0 MB |      true |      false |         2 |      13900 |              13900 |        |
+| https://10.64.105.104:2379 | cfab4fd9db2bb113 |  3.5.25 |  3.0 MB |     false |      false |         2 |      13900 |              13900 |        |
+| https://10.64.105.105:2379 | 5b5fe12112278841 |  3.5.25 |  3.0 MB |     false |      false |         2 |      13901 |              13901 |        |
++----------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+===== KUBERNETES API =====
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+===== SETUP RECOVERY OPTIONS =====
+                                            [--add-operators | --remove-operators]
+                                            [--patch-kube-prometheus-stack]
+                                            [--configure-gateway-proxy]
+                                            [--remove]
+--
+                                            [--on-error-action {debug,remotedebug,undo,abort}]
+                                            [--skip-reboot] [--skip-packages]
+                                            [--min-reboot-timeout <reboot_timeout_seconds>]
+                                            [--allow-running-from-secondary]
+--
+  --add-operators       Add operators to an existing Kubernetes cluster. Requires a config file (-c); only operators it explicitly marks install_helm: true are added
+  --remove-operators    Remove operators from an existing Kubernetes cluster. Requires a config file (-c); only operators it explicitly marks install_helm: false are removed
+
+update kubernetes addons:
+--
+  --on-error-action {debug,remotedebug,undo,abort}
+                        Upon encountering a critical error, instead of asking the user for choice, setup will do selected action.
+  --skip-reboot         Skip any stages which reboot compute nodes.
+  --skip-packages       Skip any stages which install packages. Requires packages to be already installed.
+===== COMPLETED =====
