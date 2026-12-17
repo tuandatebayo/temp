@@ -1,13 +1,29 @@
-export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
-export no_proxy="$NO_PROXY"
+NP="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
 
-LOG="/root/k8s-proxy-check-$(date +%Y%m%d-%H%M%S).log"
+TS=$(date +%Y%m%d-%H%M%S)
+LOG="/root/k8s-proxy-fix-${TS}.log"
 
 {
-    echo "========== NO_PROXY =========="
-    env | grep -i no_proxy
+    echo "===== BACKUP PROXY CONFIG ====="
 
-    echo "========== API HOSTNAME TEST =========="
+    for FILE in /etc/profile.d/proxy.sh /root/.bashrc
+    do
+        [ -f "$FILE" ] || continue
+
+        cp -a "$FILE" "${FILE}.bak.${TS}" || continue
+
+        sed -i -E \
+            "s|^[[:space:]]*export (NO_PROXY\|no_proxy)=.*|export \1=\"$NP\"|" \
+            "$FILE"
+
+        grep -in 'no_proxy' "$FILE"
+    done
+
+    export NO_PROXY="$NP"
+    export no_proxy="$NP"
+
+    echo "===== API CONNECTIVITY ====="
+
     for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
     do
         echo "===== $NODE ====="
@@ -18,32 +34,35 @@ LOG="/root/k8s-proxy-check-$(date +%Y%m%d-%H%M%S).log"
             --request-timeout=10s
     done
 
-    echo "========== SETUP PROCESS =========="
+    echo "===== SETUP PROCESS ====="
     pgrep -af cm-kubernetes-setup
 
-    echo "========== SETUP PROCESS NO_PROXY =========="
-    for PID in $(pgrep -f '^/.*python3 .*cm-kubernetes-setup')
-    do
-        echo "===== PID $PID ====="
-        tr '\0' '\n' < /proc/$PID/environ | grep -i no_proxy
-    done
+    echo "===== SETUP PROCESS TREE ====="
+    pstree -ap 511457
 
-    echo "========== PERSISTENT PROXY CONFIG =========="
-    grep -in no_proxy /etc/environment /etc/profile \
-        /etc/profile.d/*.sh /root/.bashrc /root/.profile \
-        2>/dev/null
+    echo "===== PROCESS STATUS ====="
+    ps -p 511457 -o pid,ppid,etime,stat,%cpu,%mem,wchan:32
+    ps --ppid 511457 -o pid,ppid,etime,stat,args
 
-    echo "========== SETUP PROGRESS =========="
-    grep -Ei 'Progress:|#### stage:|ERROR|Forbidden|timeout|Could not confirm' \
-        /var/log/cm-setup.log | tail -50
+    echo "===== ACTUAL SETUP STAGES ====="
 
-    echo "========== KUBERNETES STATUS =========="
+    grep -E 'cmsetup.engine.cmlog.*(Progress:|#### stage:)|Finished execution' \
+        /var/log/cm-setup.log | tail -25
+
+    echo "===== LAST LOG UPDATE ====="
+    date
+    stat /var/log/cm-setup.log
+
+    echo "===== LAST 30 LOG LINES ====="
+    tail -30 /var/log/cm-setup.log
+
+    echo "===== KUBERNETES STATUS ====="
     kubectl get nodes -o wide
     kubectl get ns
-    kubectl get pods -A
     helm list -A
 
-    echo "========== END =========="
+    echo "===== END ====="
+
 } 2>&1 | tee "$LOG"
 
 echo "LOG SAVED: $LOG"
