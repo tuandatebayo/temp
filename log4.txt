@@ -1,0 +1,73 @@
+root@hl3-dgx-b300-02g:~# grep -Ei 'management IP|session|register|cmdaemonUrl|Device is UP'  /var/log/cmdaemon   | tail -n 100
+Dec 17 10:11:04 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [EntityChangedHandler::register_managers], entities: 49, managers: 46
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Not setting cmdaemonUrl, management IP is 0.0.0.0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Session for hl3-dgx-b300-02g: 325df3ae-031e-4064-8b21-b57ce4d440c6 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 00000000-0000-0000-0000-000000000000 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:28 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [SessionManager::stop], sent 0 / 0
+Dec 17 10:24:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [EntityChangedHandler::register_managers], entities: 49, managers: 46
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Set cmdaemonUrl: https://10.64.106.25:8081, existing:
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]Warning: Register node session with a bad node key: 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Session for hl3-dgx-b300-02g: 4c722e62-1261-4efc-8573-c4d93d04512c on https://master:8081, forward:
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 68440a19-46b8-4e91-9965-fcb2b192e7a3 on https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+root@hl3-dgx-b300-02g:~# grep -Ei 'management IP|session|register|cmdaemonUrl|Device is UP'  /var/log/cmdaemon   | tail -n 100
+Dec 17 10:11:04 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [EntityChangedHandler::register_managers], entities: 49, managers: 46
+Dec 17 10:11:13 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Not setting cmdaemonUrl, management IP is 0.0.0.0
+Dec 17 10:11:14 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Session for hl3-dgx-b300-02g: 325df3ae-031e-4064-8b21-b57ce4d440c6 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 00000000-0000-0000-0000-000000000000 on https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:11:26 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+Dec 17 10:11:27 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:11:57 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:12:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:13:40 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:10 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:14:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:15:41 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:16:11 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: No active head node session found, session = 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:28 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [SessionManager::stop], sent 0 / 0
+Dec 17 10:24:32 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: [EntityChangedHandler::register_managers], entities: 49, managers: 46
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Set cmdaemonUrl: https://10.64.106.25:8081, existing:
+Dec 17 10:24:35 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: WriteCMDaemonUrlFiles, done
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]Warning: Register node session with a bad node key: 00000000-0000-0000-0000-000000000000
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Session for hl3-dgx-b300-02g: 4c722e62-1261-4efc-8573-c4d93d04512c on https://master:8081, forward:
+Dec 17 10:24:47 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Remote session for hl3-dgx-b300-02g: 68440a19-46b8-4e91-9965-fcb2b192e7a3 on https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Device is UP, reported to url: https://master:8081, forward:
+Dec 17 10:24:48 hl3-dgx-b300-02g cmd: [   CMD   ]   Info: Node was restarted failed to register, /var/spool/cmd/node.restarted found, reported to url: https://master:8081, forward:
+root@hl3-dgx-b300-02g:~#
