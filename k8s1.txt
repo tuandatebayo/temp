@@ -1,108 +1,205 @@
-===== BACKUP PROXY CONFIG =====
-7:export no_proxy="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
-13:export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
-141:export no_proxy="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g"
-===== API CONNECTIVITY =====
-===== dgx2-k8s-mt01 =====
-NAME      DATA   AGE
-coredns   1      53m
-===== dgx2-k8s-mt02 =====
-NAME      DATA   AGE
-coredns   1      53m
-===== dgx2-k8s-mt03 =====
-NAME      DATA   AGE
-coredns   1      53m
-===== SETUP PROCESS =====
-511457 /cm/local/apps/python312/bin/python3 /cm/local/apps/cm-setup/bin/cm-kubernetes-setup -c cm-kubernetes-setup.conf -v
-===== SETUP PROCESS TREE =====
-cm-kubernetes-s,511457 /cm/local/apps/cm-setup/bin/cm-kubernetes-setup -c cm-kubernetes-setup.conf -v
-  |-{cm-kubernetes-s},511594
-  |-{cm-kubernetes-s},511643
-  |-{cm-kubernetes-s},511682
-  |-{cm-kubernetes-s},513142
-  |-{cm-kubernetes-s},513682
-  `-{cm-kubernetes-s},514132
-===== PROCESS STATUS =====
-    PID    PPID     ELAPSED STAT %CPU %MEM WCHAN
- 511457  373685    01:08:31 Sl+   0.8  1.2 wait_woken
-    PID    PPID     ELAPSED STAT COMMAND
-===== ACTUAL SETUP STAGES =====
-I 17-Dec-2026 15:26:41 | cmsetup.engine.cmlog | ## Progress: 50
-I 17-Dec-2026 15:26:41 | cmsetup.engine.cmlog | #### stage: kubernetes: Collection Data Node Enable
-I 17-Dec-2026 15:26:43 | cmsetup.engine.cmlog | #### stage: kubernetes: IP Ports Open Handler
-I 17-Dec-2026 15:26:47 | cmsetup.engine.cmlog | ## Progress: 52
-I 17-Dec-2026 15:26:47 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Etcd
-I 17-Dec-2026 15:27:11 | cmsetup.engine.cmlog | ## Progress: 53
-I 17-Dec-2026 15:27:11 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Containerd Runtime Ready State
-I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | ## Progress: 54
-I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | #### stage: kubernetes: Cleanup Left Over Containerd Processes
-I 17-Dec-2026 15:27:12 | cmsetup.engine.cmlog | #### stage: kubernetes: Merge Assign Role
-I 17-Dec-2026 15:27:17 | cmsetup.engine.cmlog | ## Progress: 55
-I 17-Dec-2026 15:27:17 | cmsetup.engine.cmlog | #### stage: kubernetes: Kubeadm Initialize First Node
-I 17-Dec-2026 15:27:51 | cmsetup.engine.cmlog | ## Progress: 56
-I 17-Dec-2026 15:27:51 | cmsetup.engine.cmlog | #### stage: kubernetes: Add Nodes To Configuration Overlays
-I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | ## Progress: 57
-I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | #### stage: kubernetes: Add Categories To Kube Overlay
-I 17-Dec-2026 15:27:56 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait For Containerd Runtime Ready State
-I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | ## Progress: 59
-I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | #### stage: kubernetes: Merge Add Kube Label Set
-I 17-Dec-2026 15:28:01 | cmsetup.engine.cmlog | #### stage: kubernetes: Cleanup Left Over Containerd Processes
-I 17-Dec-2026 15:28:02 | cmsetup.engine.cmlog | ## Progress: 60
-I 17-Dec-2026 15:28:02 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait Until All Kubelets Have Started
-I 17-Dec-2026 15:43:06 | cmsetup.engine.cmlog | #### stage: kubernetes: Wait Until All Control Planes Kube Api Ready
-I 17-Dec-2026 15:58:07 | cmsetup.engine.cmlog | ## Progress: 61
-I 17-Dec-2026 15:58:07 | cmsetup.engine.cmlog | #### stage: kubernetes: Delete Exclude LB Label From Control Plane Nodes
-===== LAST LOG UPDATE =====
-Thu Dec 17 04:21:20 PM +07 2026
-  File: /var/log/cm-setup.log
-  Size: 5744734   	Blocks: 11232      IO Block: 4096   regular file
-Device: 8,5	Inode: 268634940   Links: 1
-Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)
-Access: 2026-12-17 15:12:50.083132371 +0700
-Modify: 2026-12-17 16:20:18.628427040 +0700
-Change: 2026-12-17 16:20:18.628427040 +0700
- Birth: 2026-12-14 14:00:12.521991641 +0700
-===== LAST 30 LOG LINES =====
-I 17-Dec-2026 16:05:51 | pythoncm.entity.PhysicalNode | Clone Device dgx2-k8s-mt03
-I 17-Dec-2026 16:05:51 | pythoncm.entity.PhysicalNode | Clone Device dgx2-k8s-mt03
-I 17-Dec-2026 16:05:51 | pythoncm.entity.PhysicalNode | Clone Device dgx2-k8s-mt03
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: length == 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, type: Device
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, type: Device
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, type: Device
-D 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: [UUID('6a317e01-59ad-41d2-9916-9ae0d7ed4d9c')]
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: length == 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: length == 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: length == 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, added: 1, cache size: 2, trimmed: 1
-D 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: [UUID('6a317e01-59ad-41d2-9916-9ae0d7ed4d9c')]
-D 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: [UUID('6a317e01-59ad-41d2-9916-9ae0d7ed4d9c')]
-D 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, uuids: [UUID('6a317e01-59ad-41d2-9916-9ae0d7ed4d9c')]
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, added: 1, cache size: 2, trimmed: 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, added: 1, cache size: 2, trimmed: 1
-I 17-Dec-2026 16:05:51 | pythoncm.entity_change | Notified about change event, added: 1, cache size: 2, trimmed: 1
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:18:02 | pythoncm.cluster | Do not update 1, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-I 17-Dec-2026 16:20:18 | pythoncm.cluster | Do not update 51, remove 0 of type LabeledEntity
-===== KUBERNETES STATUS =====
-NAME               STATUS     ROLES                  AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
-dgx2-k8s-mt01      NotReady   control-plane,master   53m   v1.36.6   10.64.105.103   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
-dgx2-k8s-mt02      NotReady   control-plane,master   51m   v1.36.6   10.64.105.104   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
-dgx2-k8s-mt03      NotReady   control-plane,master   51m   v1.36.6   10.64.105.105   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
-hl3-dgx-b300-02g   NotReady   worker                 52m   v1.36.6   10.64.105.37    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
-NAME              STATUS   AGE
-default           Active   53m
-kube-node-lease   Active   53m
-kube-public       Active   53m
-kube-system       Active   53m
-NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
-===== END =====
+mkdir -p /root/runai-precheck
+cd /root/runai-precheck
+
+bash <<'EOF' 2>&1 | tee /root/runai-precheck/runai-cert-dns-precheck.log
+
+echo "===== 01. SYSTEM ====="
+hostname -f
+date
+timedatectl
+openssl version
+
+echo "===== 02. CERTIFICATE INVENTORY ====="
+find /root/cert -type f -exec ls -lh {} \;
+
+echo "===== 03. CERTIFICATE DETAILS ====="
+
+find /root/cert -type f \
+  \( -name "*.crt" -o -name "*.cer" -o -name "*.pem" \) \
+  ! -name "dhparam.pem" |
+while read -r f; do
+
+    echo
+    echo "========== $f =========="
+    file "$f"
+
+    FORMAT=PEM
+
+    if ! openssl x509 -in "$f" -noout 2>/dev/null; then
+        FORMAT=DER
+    fi
+
+    if ! openssl x509 -inform "$FORMAT" -in "$f" \
+        -noout 2>/dev/null; then
+        echo "Cannot parse as X509 certificate"
+        continue
+    fi
+
+    echo "Format: $FORMAT"
+
+    openssl x509 -inform "$FORMAT" -in "$f" \
+        -noout -subject -issuer -dates -serial \
+        -fingerprint -sha256
+
+    openssl x509 -inform "$FORMAT" -in "$f" \
+        -noout -ext subjectAltName,basicConstraints,keyUsage,extendedKeyUsage
+
+    openssl x509 -inform "$FORMAT" -in "$f" \
+        -checkend 2592000 -noout
+
+    if [ "$FORMAT" = PEM ]; then
+        echo "Certificate count:"
+        grep -c 'BEGIN CERTIFICATE' "$f"
+        openssl crl2pkcs7 -nocrl -certfile "$f" 2>/dev/null |
+            openssl pkcs7 -print_certs -noout 2>/dev/null
+    fi
+done
+
+echo
+echo "===== 04. CERTIFICATE AND PRIVATE KEY MATCH ====="
+
+for DIR in /root/cert /root/cert/h200cert/cert; do
+
+    echo "Directory: $DIR"
+
+    for CRT in "$DIR"/*.crt; do
+
+        KEY="${CRT%.crt}.key"
+
+        [ -f "$KEY" ] || continue
+
+        echo "Certificate: $CRT"
+        echo "Key: $KEY"
+
+        CERT_PUB=$(openssl x509 -in "$CRT" \
+            -noout -pubkey 2>/dev/null)
+
+        KEY_PUB=$(openssl pkey -in "$KEY" \
+            -passin pass: -pubout 2>/dev/null)
+
+        if [ -n "$CERT_PUB" ] && [ "$CERT_PUB" = "$KEY_PUB" ]; then
+            echo "[PASS] Certificate and private key MATCH"
+        else
+            echo "[CHECK] Mismatch, encrypted key or unreadable file"
+        fi
+
+        echo "Certificate public key SHA256:"
+        printf '%s' "$CERT_PUB" | sha256sum
+
+    done
+done
+
+echo
+echo "===== 05. CA CHAIN VERIFICATION ====="
+
+for CA in /root/cert/h200cert/cert/MISACA256.*; do
+
+    [ -f "$CA" ] || continue
+
+    echo "CA: $CA"
+
+    TMP_CA=$(mktemp)
+
+    if ! openssl x509 -in "$CA" -out "$TMP_CA" 2>/dev/null; then
+        openssl x509 -inform DER -in "$CA" \
+            -out "$TMP_CA" 2>/dev/null || {
+                rm -f "$TMP_CA"
+                continue
+            }
+    else
+        cp "$CA" "$TMP_CA"
+    fi
+
+    for CRT in /root/cert/*.crt /root/cert/h200cert/cert/misa*.crt; do
+        [ -f "$CRT" ] || continue
+
+        openssl verify -purpose sslserver \
+            -CAfile "$TMP_CA" -untrusted "$CRT" "$CRT"
+    done
+
+    rm -f "$TMP_CA"
+done
+
+echo
+echo "===== 06. DNS CONFIGURATION ====="
+cat /etc/resolv.conf
+cat /etc/hosts
+resolvectl status 2>/dev/null | head -100
+
+echo
+echo "===== 07. BCM NETWORK ====="
+cmsh -c "network; list"
+cmsh -c "device; list"
+
+echo
+echo "===== 08. KUBERNETES ====="
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl get ns
+
+echo
+echo "===== 09. INGRESS CONTROLLER ====="
+kubectl get ingressclass -o wide
+kubectl get ingress -A -o wide
+
+kubectl get svc -A -o wide |
+    grep -Ei 'ingress|nginx|loadbalancer|traefik|gateway|envoy'
+
+kubectl get pods -A -o wide |
+    grep -Ei 'ingress|nginx|metallb|gateway|envoy'
+
+echo
+echo "===== 10. LOADBALANCER ====="
+kubectl get svc -A \
+    --field-selector spec.type=LoadBalancer -o wide 2>/dev/null ||
+    kubectl get svc -A -o wide | grep LoadBalancer
+
+kubectl get ipaddresspools.metallb.io -A 2>/dev/null
+kubectl get l2advertisements.metallb.io -A 2>/dev/null
+
+echo
+echo "===== 11. COREDNS ====="
+kubectl -n kube-system get cm coredns -o yaml
+kubectl -n kube-system get svc kube-dns -o wide
+
+echo
+echo "===== 12. EXISTING TLS SECRETS ====="
+kubectl get secrets -A \
+    -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,TYPE:.type' |
+    grep -Ei 'runai|tls|ca-cert'
+
+echo
+echo "===== 13. HELM RELEASES ====="
+helm list -A
+
+echo
+echo "===== 14. RUNAI COMMAND ====="
+command -v cm-runai-setup
+cm-runai-setup --help 2>&1 | head -120
+
+echo
+echo "===== 15. RUNAI HELM CHARTS ====="
+
+find /root /cm /opt -type f \
+    \( -iname "*runai*.tgz" -o -iname "*control-plane*2.26*.tgz" \) \
+    2>/dev/null |
+while read -r chart; do
+    echo "Chart: $chart"
+    helm show chart "$chart" 2>/dev/null |
+        grep -E '^(name|version|appVersion):'
+    helm show values "$chart" 2>/dev/null |
+        grep -Ei -A5 'customCA:|subdomainSupport:|tlsSecretName:|ingressClass:|domain:'
+done
+
+echo
+echo "===== 16. NO_PROXY ====="
+printenv | grep -i '^no_proxy='
+
+echo
+echo "===== 17. STORAGE CLASS ====="
+kubectl get storageclass
+
+echo
+echo "===== END ====="
+
+EOF
