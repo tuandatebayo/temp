@@ -1,113 +1,56 @@
-mkdir -p /root/runai-precheck
+{
+echo "===== 01. HOSTNAME ====="
+hostname
+date
 
-bash <<'EOF' 2>&1 | tee /root/runai-precheck/runai-v2-cert.log
+echo "===== 02. SHARED FILESYSTEM ====="
+findmnt -T /cm/shared
+findmnt -T /cm/shared/apps
+df -hT /cm/shared
+df -i /cm/shared
+mount | grep '/cm/shared'
 
-set -euo pipefail
-umask 077
+echo "===== 03. JUPYTER DIRECTORY ====="
+ls -lah /cm/shared/apps/jupyter/
+ls -lah /cm/shared/apps/jupyter/16.0.14/
+ls -lah /cm/shared/apps/jupyter/16.0.14/bin/
 
-DOMAIN=runai-v2.misaonline.vpnlocal
-VIP=10.64.105.49
-SRC=/root/cert
-DST=/root/cert/runai-v2
+echo "===== 04. CHECK SYMLINK ====="
+P=/cm/shared/apps/jupyter/16.0.14/bin/configurable-http-proxy
+ls -lah "$P"
+stat "$P"
+readlink "$P"
+readlink -f "$P"
+namei -l "$P"
 
-echo "===== 01. PREPARE FILES ====="
+echo "===== 05. PACKAGE STATUS ====="
+dpkg -l | grep cm-jupyter
+dpkg --audit
+dpkg -S "$P"
+apt-cache policy cm-jupyter
 
-install -d -m 700 "$DST"
-
-install -m 644 \
-    "$SRC/misaonline.vpnlocal.crt" \
-    "$DST/fullchain.crt"
-
-install -m 600 \
-    "$SRC/misaonline.vpnlocal.key" \
-    "$DST/tls.key"
-
-openssl x509 \
-    -in "$SRC/h200cert/cert/MISACA256.pem" \
-    -outform PEM \
-    -out "$DST/MISACA256.crt"
-
-chmod 644 "$DST/MISACA256.crt"
-chmod 600 "$SRC/misaonline.vpnlocal.key"
-chmod 600 "$SRC/h200cert/cert/misaonline.vpnlocal.key"
-
-ls -lh "$DST"
-
-echo "===== 02. VERIFY CERTIFICATE ====="
-
-openssl x509 -in "$DST/fullchain.crt" \
-    -noout -subject -issuer -dates -ext subjectAltName
-
-echo "===== 03. VERIFY DOMAIN AND CA ====="
-
-openssl verify \
-    -CAfile "$DST/MISACA256.crt" \
-    -verify_hostname "$DOMAIN" \
-    -purpose sslserver \
-    "$DST/fullchain.crt"
-
-echo "===== 04. VERIFY PRIVATE KEY ====="
-
-CERT_HASH=$(openssl x509 -in "$DST/fullchain.crt" \
-    -pubkey -noout | openssl sha256)
-
-KEY_HASH=$(openssl pkey -in "$DST/tls.key" \
-    -passin pass: -pubout | openssl sha256)
-
-if [ "$CERT_HASH" = "$KEY_HASH" ]; then
-    echo "[PASS] Certificate and private key match"
-else
-    echo "[FAIL] Private key mismatch"
-    exit 1
-fi
-
-echo "===== 05. VERIFY FULLCHAIN ====="
-
-grep -c 'BEGIN CERTIFICATE' "$DST/fullchain.crt"
-
-openssl crl2pkcs7 -nocrl \
-    -certfile "$DST/fullchain.crt" |
-    openssl pkcs7 -print_certs -noout
-
-echo "===== 06. VERIFY KUBERNETES TLS FORMAT ====="
-
-kubectl create secret tls runai-backend-tls \
-    --cert="$DST/fullchain.crt" \
-    --key="$DST/tls.key" \
-    --dry-run=client -o name
-
-echo "===== 07. INSTALL CA ON HEADNODE ====="
-
-install -m 644 "$DST/MISACA256.crt" \
-    /usr/local/share/ca-certificates/MISACA256.crt
-
-update-ca-certificates
-
-openssl verify \
-    -verify_hostname "$DOMAIN" \
-    -purpose sslserver \
-    "$DST/fullchain.crt"
-
-echo "===== 08. DNS CHECK ====="
-
-for DNS in 127.0.0.1 10.64.105.100 172.16.200.8 172.16.200.9; do
-    echo "--- DNS $DNS ---"
-    timeout 5 nslookup "$DOMAIN" "$DNS" || true
+echo "===== 06. PACKAGE CONTENT ====="
+for DEB in /var/cache/apt/archives/cm-jupyter_*.deb; do
+    [ -f "$DEB" ] || continue
+    dpkg-deb -c "$DEB" | grep configurable-http-proxy | head -20
 done
 
-echo "===== 09. GATEWAY CHECK ====="
+echo "===== 07. TEST SYMLINK ON SHARED STORAGE ====="
+D=$(mktemp -d /cm/shared/apps/.symlink-test.XXXXXX)
+if [ -n "$D" ]; then
+    ln -s ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy "$D/test"
+    stat -c 'Reported size: %s' "$D/test"
+    printf 'Actual size: '
+    readlink -n "$D/test" | wc -c
+    ls -lah "$D/test"
+    unlink "$D/test"
+    rmdir "$D"
+fi
 
-kubectl get gateway -A
-kubectl get svc -n bcm-gateway
+echo "===== 08. RUNNING PACKAGE MANAGERS ====="
+ps -ef | grep -E '[a]pt-get|[d]pkg|[c]m-jupyter'
 
-echo "===== 10. FINAL PARAMETERS ====="
+echo "===== 09. FILESYSTEM ERRORS ====="
+dmesg -T | grep -Ei 'nfs|lustre|stale|I/O error|filesystem error' | tail -40
 
-echo "Domain      : $DOMAIN"
-echo "VIP         : $VIP"
-echo "CA          : $DST/MISACA256.crt"
-echo "Certificate : $DST/fullchain.crt"
-echo "Private Key : $DST/tls.key"
-
-echo "[PASS] CERTIFICATE PREPARATION COMPLETED"
-
-EOF
+} 2>&1 | tee /root/bcm-jupyter-debug.log
