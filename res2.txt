@@ -1,0 +1,246 @@
+root@dgx2-bcm-hn01a:~/scripts# bash k8s1.txt
+===== 01. HOSTNAME =====
+dgx2-bcm-hn01a
+Fri Dec 18 04:02:04 PM +07 2026
+===== 02. SHARED FILESYSTEM =====
+TARGET     SOURCE                  FSTYPE OPTIONS
+/cm/shared gpu-share:/dgx/cmshared nfs    rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+TARGET     SOURCE                  FSTYPE OPTIONS
+/cm/shared gpu-share:/dgx/cmshared nfs    rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Filesystem              Type  Size  Used Avail Use% Mounted on
+gpu-share:/dgx/cmshared nfs    10T  7.4T  2.7T  74% /cm/shared
+Filesystem                  Inodes      IUsed     IFree IUse% Mounted on
+gpu-share:/dgx/cmshared 2684349951 1979208622 705141329   74% /cm/shared
+gpu-share:/dgx/cmshared on /cm/shared type nfs (rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72)
+===== 03. JUPYTER DIRECTORY =====
+total 5.0K
+drwxr-xr-x 2 root root   64 Dec 18 15:16 .
+drwxr-xr-x 2 root root 4.0K Dec 18 15:01 ..
+drwxr-xr-x 2 root root   64 Dec 18 15:11 16.0.14
+lrwxrwxrwx 1 root root    0 Nov 12  2019 current -> 16.0.14
+total 35K
+drwxr-xr-x 2 root root   64 Dec 18 15:11 .
+drwxr-xr-x 2 root root   64 Dec 18 15:16 ..
+drwxr-xr-x 2 root root  28K Dec 18 15:54 bin
+drwxr-xr-x 2 root root   64 Dec 18 15:01 etc
+drwxr-xr-x 2 root root   64 Dec 18 15:01 include
+drwxr-xr-x 2 root root   64 Dec 18 15:04 lib
+drwxr-xr-x 2 root root 4.0K Dec 18 15:14 share
+total 297M
+drwxr-xr-x 2 root root  28K Dec 18 15:54 .
+drwxr-xr-x 2 root root   64 Dec 18 15:11 ..
+-rwxr-xr-x 2 root root  181 Nov 12  2019 alembic
+-rwxr-xr-x 1 root root  181 Nov 12  2019 alembic.dpkg-new
+-rwxr-xr-x 2 root root  181 Nov 12  2019 alembic.dpkg-tmp
+-rwxr-xr-x 2 root root  187 Nov 12  2019 certipy
+-rwxr-xr-x 1 root root  187 Nov 12  2019 certipy.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 certipy.dpkg-tmp
+lrwxrwxrwx 1 root root    0 Nov 12  2019 configurable-http-proxy -> ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+lrwxrwxrwx 1 root root    0 Nov 12  2019 corepack -> ../lib/node_modules/corepack/dist/corepack.js
+-rwxr-xr-x 2 root root  185 Nov 12  2019 debugpy
+-rwxr-xr-x 2 root root  191 Nov 12  2019 debugpy-adapter
+-rwxr-xr-x 1 root root  191 Nov 12  2019 debugpy-adapter.dpkg-new
+-rwxr-xr-x 2 root root  191 Nov 12  2019 debugpy-adapter.dpkg-tmp
+-rwxr-xr-x 1 root root  185 Nov 12  2019 debugpy.dpkg-new
+-rwxr-xr-x 2 root root  185 Nov 12  2019 debugpy.dpkg-tmp
+-rwxr-xr-x 2 root root  184 Nov 12  2019 f2py
+-rwxr-xr-x 1 root root  184 Nov 12  2019 f2py.dpkg-new
+-rwxr-xr-x 2 root root  184 Nov 12  2019 f2py.dpkg-tmp
+-rwxr-xr-x 2 root root  184 Nov 12  2019 filetype
+-rwxr-xr-x 1 root root  184 Nov 12  2019 filetype.dpkg-new
+-rwxr-xr-x 2 root root  184 Nov 12  2019 filetype.dpkg-tmp
+-rwxr-xr-x 2 root root  172 Nov 12  2019 httpx
+-rwxr-xr-x 1 root root  172 Nov 12  2019 httpx.dpkg-new
+-rwxr-xr-x 2 root root  172 Nov 12  2019 httpx.dpkg-tmp
+-rwxr-xr-x 2 root root  192 Nov 12  2019 ipython
+-rwxr-xr-x 2 root root  192 Nov 12  2019 ipython3
+-rwxr-xr-x 1 root root  192 Nov 12  2019 ipython3.dpkg-new
+-rwxr-xr-x 2 root root  192 Nov 12  2019 ipython3.dpkg-tmp
+-rwxr-xr-x 1 root root  192 Nov 12  2019 ipython.dpkg-new
+-rwxr-xr-x 2 root root  192 Nov 12  2019 ipython.dpkg-tmp
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jlpm
+-rwxr-xr-x 1 root root  187 Nov 12  2019 jlpm.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jlpm.dpkg-tmp
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-builder
+-rwxr-xr-x 1 root root  187 Nov 12  2019 jupyter-builder.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-builder.dpkg-tmp
+-rwxr-xr-x 2 root root  203 Nov 12  2019 jupyter-dejavu
+-rwxr-xr-x 1 root root  203 Nov 12  2019 jupyter-dejavu.dpkg-new
+-rwxr-xr-x 2 root root  203 Nov 12  2019 jupyter-dejavu.dpkg-tmp
+-rwxr-xr-x 1 root root  187 Nov 12  2019 jupyter.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter.dpkg-tmp
+-rwxr-xr-x 2 root root 2.7K Nov 12  2019 jupyter-enroot-import
+-rwxr-xr-x 1 root root 2.7K Nov 12  2019 jupyter-enroot-import.dpkg-new
+-rwxr-xr-x 2 root root 2.7K Nov 12  2019 jupyter-enroot-import.dpkg-tmp
+-rwxr-xr-x 2 root root  185 Nov 12  2019 jupyter-events
+-rwxr-xr-x 1 root root  185 Nov 12  2019 jupyter-events.dpkg-new
+-rwxr-xr-x 2 root root  185 Nov 12  2019 jupyter-events.dpkg-tmp
+-rwxr-xr-x 2 root root  179 Nov 12  2019 jupyter-execute
+-rwxr-xr-x 1 root root  179 Nov 12  2019 jupyter-execute.dpkg-new
+-rwxr-xr-x 2 root root  179 Nov 12  2019 jupyter-execute.dpkg-tmp
+-rwxr-xr-x 2 root root  181 Nov 12  2019 jupyterhub
+-rwxr-xr-x 1 root root  181 Nov 12  2019 jupyterhub.dpkg-new
+-rwxr-xr-x 2 root root  181 Nov 12  2019 jupyterhub.dpkg-tmp
+-rwxr-xr-x 2 root root  188 Nov 12  2019 jupyterhub-singleuser
+-rwxr-xr-x 1 root root  188 Nov 12  2019 jupyterhub-singleuser.dpkg-new
+-rwxr-xr-x 2 root root  188 Nov 12  2019 jupyterhub-singleuser.dpkg-tmp
+-rwxr-xr-x 2 root root 2.0K Nov 12  2019 jupyterhub-singleuser-gw
+-rwxr-xr-x 1 root root 2.0K Nov 12  2019 jupyterhub-singleuser-gw.dpkg-new
+-rwxr-xr-x 2 root root 2.0K Nov 12  2019 jupyterhub-singleuser-gw.dpkg-tmp
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-kernel
+-rwxr-xr-x 1 root root  191 Nov 12  2019 jupyter-kernel.dpkg-new
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-kernel.dpkg-tmp
+-rwxr-xr-x 2 root root  229 Nov 12  2019 jupyter-kernelspec
+-rwxr-xr-x 1 root root  229 Nov 12  2019 jupyter-kernelspec.dpkg-new
+-rwxr-xr-x 2 root root  229 Nov 12  2019 jupyter-kernelspec.dpkg-tmp
+-rwxr-xr-x 2 root root  184 Nov 12  2019 jupyter-lab
+-rwxr-xr-x 1 root root  184 Nov 12  2019 jupyter-lab.dpkg-new
+-rwxr-xr-x 2 root root  184 Nov 12  2019 jupyter-lab.dpkg-tmp
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-labextension
+-rwxr-xr-x 1 root root  191 Nov 12  2019 jupyter-labextension.dpkg-new
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-labextension.dpkg-tmp
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-labhub
+-rwxr-xr-x 1 root root  187 Nov 12  2019 jupyter-labhub.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-labhub.dpkg-tmp
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-migrate
+-rwxr-xr-x 1 root root  187 Nov 12  2019 jupyter-migrate.dpkg-new
+-rwxr-xr-x 2 root root  187 Nov 12  2019 jupyter-migrate.dpkg-tmp
+-rwxr-xr-x 2 root root  189 Nov 12  2019 jupyter-nbconvert
+-rwxr-xr-x 1 root root  189 Nov 12  2019 jupyter-nbconvert.dpkg-new
+-rwxr-xr-x 2 root root  189 Nov 12  2019 jupyter-nbconvert.dpkg-tmp
+-rwxr-xr-x 2 root root  208 Nov 12  2019 jupyter-run
+-rwxr-xr-x 1 root root  208 Nov 12  2019 jupyter-run.dpkg-new
+-rwxr-xr-x 2 root root  208 Nov 12  2019 jupyter-run.dpkg-tmp
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-server
+-rwxr-xr-x 1 root root  191 Nov 12  2019 jupyter-server.dpkg-new
+-rwxr-xr-x 2 root root  191 Nov 12  2019 jupyter-server.dpkg-tmp
+-rwxr-xr-x 2 root root  198 Nov 12  2019 jupyter-standaloneproxy
+-rwxr-xr-x 1 root root  198 Nov 12  2019 jupyter-standaloneproxy.dpkg-new
+-rwxr-xr-x 2 root root  198 Nov 12  2019 jupyter-standaloneproxy.dpkg-tmp
+-rwxr-xr-x 2 root root  192 Nov 12  2019 jupyter-troubleshoot
+-rwxr-xr-x 1 root root  192 Nov 12  2019 jupyter-troubleshoot.dpkg-new
+-rwxr-xr-x 2 root root  192 Nov 12  2019 jupyter-troubleshoot.dpkg-tmp
+-rwxr-xr-x 2 root root  220 Nov 12  2019 jupyter-trust
+-rwxr-xr-x 1 root root  220 Nov 12  2019 jupyter-trust.dpkg-new
+-rwxr-xr-x 2 root root  220 Nov 12  2019 jupyter-trust.dpkg-tmp
+-rwxr-xr-x 2 root root  182 Nov 12  2019 markdown_py
+-rwxr-xr-x 1 root root  182 Nov 12  2019 markdown_py.dpkg-new
+-rwxr-xr-x 2 root root  182 Nov 12  2019 markdown_py.dpkg-tmp
+-rwxr-xr-x 2 root root  181 Nov 12  2019 mistune
+-rwxr-xr-x 1 root root  181 Nov 12  2019 mistune.dpkg-new
+-rwxr-xr-x 2 root root  181 Nov 12  2019 mistune.dpkg-tmp
+-rwxr-xr-x 2 root root  99M Nov 12  2019 node
+-rwxr-xr-x 1 root root  99M Nov 12  2019 node.dpkg-new
+-rwxr-xr-x 2 root root  99M Nov 12  2019 node.dpkg-tmp
+lrwxrwxrwx 1 root root    0 Nov 12  2019 npm -> ../lib/node_modules/npm/bin/npm-cli.js
+lrwxrwxrwx 1 root root    0 Nov 12  2019 npx -> ../lib/node_modules/npm/bin/npx-cli.js
+-rwxr-xr-x 2 root root  184 Nov 12  2019 numpy-config
+-rwxr-xr-x 1 root root  184 Nov 12  2019 numpy-config.dpkg-new
+-rwxr-xr-x 2 root root  184 Nov 12  2019 numpy-config.dpkg-tmp
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip3
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip3.12
+-rwxr-xr-x 1 root root  189 Nov 12  2019 pip3.12.dpkg-new
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip3.12.dpkg-tmp
+-rwxr-xr-x 1 root root  189 Nov 12  2019 pip3.dpkg-new
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip3.dpkg-tmp
+-rwxr-xr-x 1 root root  189 Nov 12  2019 pip.dpkg-new
+-rwxr-xr-x 2 root root  189 Nov 12  2019 pip.dpkg-tmp
+-rwxr-xr-x 2 root root  190 Nov 12  2019 pybabel
+-rwxr-xr-x 1 root root  190 Nov 12  2019 pybabel.dpkg-new
+-rwxr-xr-x 2 root root  190 Nov 12  2019 pybabel.dpkg-tmp
+-rwxr-xr-x 2 root root  177 Nov 12  2019 pyjson5
+-rwxr-xr-x 1 root root  177 Nov 12  2019 pyjson5.dpkg-new
+-rwxr-xr-x 2 root root  177 Nov 12  2019 pyjson5.dpkg-tmp
+-rwxr-xr-x 2 root root  668 Nov 12  2019 run.sh
+-rwxr-xr-x 1 root root  668 Nov 12  2019 run.sh.dpkg-new
+-rwxr-xr-x 2 root root  668 Nov 12  2019 run.sh.dpkg-tmp
+-rwxr-xr-x 2 root root  186 Nov 12  2019 send2trash
+-rwxr-xr-x 1 root root  186 Nov 12  2019 send2trash.dpkg-new
+-rwxr-xr-x 2 root root  186 Nov 12  2019 send2trash.dpkg-tmp
+-rwxr-xr-x 2 root root  349 Nov 12  2019 tensorboard
+-rwxr-xr-x 1 root root  349 Nov 12  2019 tensorboard.dpkg-new
+-rwxr-xr-x 2 root root  349 Nov 12  2019 tensorboard.dpkg-tmp
+lrwxrwxrwx 1 root root    0 Nov 12  2019 yarn -> ../lib/node_modules/yarn/bin/yarn.js
+lrwxrwxrwx 1 root root    0 Nov 12  2019 yarnpkg -> ../lib/node_modules/yarn/bin/yarn.js
+===== 04. CHECK SYMLINK =====
+lrwxrwxrwx 1 root root 0 Nov 12  2019 /cm/shared/apps/jupyter/16.0.14/bin/configurable-http-proxy -> ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+  File: /cm/shared/apps/jupyter/16.0.14/bin/configurable-http-proxy -> ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+  Size: 0               Blocks: 0          IO Block: 32768  symbolic link
+Device: 0,42    Inode: 281474980131154  Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-18 14:57:37.000000000 +0700
+Modify: 2019-11-12 19:00:00.000000000 +0700
+Change: 2026-12-18 15:16:56.264440800 +0700
+ Birth: -
+../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+/cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+f: /cm/shared/apps/jupyter/16.0.14/bin/configurable-http-proxy
+drwxr-xr-x root root /
+drwxr-xr-x root root cm
+drwxr-xr-x root root shared
+drwxr-xr-x root root apps
+drwxr-xr-x root root jupyter
+drwxr-xr-x root root 16.0.14
+drwxr-xr-x root root bin
+lrwxrwxrwx root root configurable-http-proxy -> ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+drwxr-xr-x root root   ..
+drwxr-xr-x root root   lib
+drwxr-xr-x root root   node_modules
+drwxr-xr-x root root   configurable-http-proxy
+drwxr-xr-x root root   bin
+-rwxr-xr-x root root   configurable-http-proxy
+===== 05. PACKAGE STATUS =====
+ii  cm-jupyter                            16.0.14-100870-cm11.0-be30a8afe6           amd64        cm-jupyter
+ii  cm-jupyter-eg-kernel-wlm-py312        4.0.1-100870-cm11.0-be30a8afe6             amd64        cm-jupyter-eg-kernel-wlm-py312
+ii  cm-jupyter-kernel-operator            0.7.1-100285-cm11.0-4121d7c24e             amd64        cm-jupyter-kernel-operator
+ii  cm-jupyter-local                      16.0.14-100870-cm11.0-be30a8afe6           amd64        cm-jupyter-local
+cm-jupyter: /cm/shared/apps/jupyter/16.0.14/bin/configurable-http-proxy
+cm-jupyter:
+  Installed: 16.0.14-100870-cm11.0-be30a8afe6
+  Candidate: 16.0.14-100870-cm11.0-be30a8afe6
+  Version table:
+ *** 16.0.14-100870-cm11.0-be30a8afe6 500
+        500 http://updates-us-east.brightcomputing.com/deb/cm/11.0/amd64/ubuntu noble/main amd64 Packages
+        100 /var/lib/dpkg/status
+     16.0.12-100868-cm11.0-a79ced97c5 500
+        500 http://updates-us-east.brightcomputing.com/deb/cm/11.0/amd64/ubuntu noble/main amd64 Packages
+     16.0.10-100854-cm11.0-0e8b087065 500
+        500 http://updates-us-east.brightcomputing.com/deb/cm/11.0/amd64/ubuntu noble/main amd64 Packages
+===== 06. PACKAGE CONTENT =====
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/
+-rw-r--r-- root/root      1528 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/LICENSE
+-rw-r--r-- root/root     14626 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/README.md
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/bin/
+-rwxr-xr-x root/root     14093 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+-rw-r--r-- root/root        50 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/index.js
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/
+-rw-r--r-- root/root     20837 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/configproxy.js
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/error/
+-rw-r--r-- root/root       255 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/error/404.html
+-rw-r--r-- root/root       276 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/error/503.html
+-rw-r--r-- root/root       201 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/error/error.html
+-rw-r--r-- root/root       718 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/log.js
+-rw-r--r-- root/root      2727 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/metrics.js
+-rw-r--r-- root/root      1644 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/store.js
+-rw-r--r-- root/root      4269 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/testutil.js
+-rw-r--r-- root/root      3402 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/lib/trie.js
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/node_modules/
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/node_modules/@colors/
+drwxr-xr-x root/root         0 2019-11-12 19:00 ./cm/shared/apps/jupyter/16.0.14/lib/node_modules/configurable-http-proxy/node_modules/@colors/colors/
+dpkg-deb: error: tar subprocess was killed by signal (Broken pipe)
+===== 07. TEST SYMLINK ON SHARED STORAGE =====
+Reported size: 0
+Actual size: 71
+lrwxrwxrwx 1 root root 0 Dec 18 16:02 /cm/shared/apps/.symlink-test.rr9Dtf/test -> ../lib/node_modules/configurable-http-proxy/bin/configurable-http-proxy
+===== 08. RUNNING PACKAGE MANAGERS =====
+root      800255  787796  0 14:55 pts/6    00:00:12 /cm/local/apps/python312/bin/python3 /cm/local/apps/cm-setup/bin/cm-jupyter-setup
+root      818227  818225  0 16:02 pts/4    00:00:00 tee /root/bcm-jupyter-debug.log
+===== 09. FILESYSTEM ERRORS =====
+[Tue Dec 15 14:58:09 2026] MMIO Stale Data: Unknown: No mitigations
+[Tue Dec 15 14:58:12 2026] systemd[1]: Mounting proc-fs-nfsd.mount - NFSD configuration filesystem...
+[Tue Dec 15 14:58:12 2026] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[Tue Dec 15 14:58:15 2026] NFSD: Using nfsdcld client tracking operations.
+[Tue Dec 15 14:58:15 2026] NFSD: no clients to reclaim, skipping NFSv4 grace period (net f0000000)
+root@dgx2-bcm-hn01a:~/scripts#
