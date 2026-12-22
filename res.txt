@@ -1,77 +1,107 @@
 (
+set -eo pipefail
 umask 077
 
-BACKUP="/root/etcd-emergency-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$BACKUP" || exit 1
+DIR=/root/etcd-emergency-20261222-164046
+SNAP="$DIR/mt03-etcd.db"
+BIN=/cm/local/apps/etcd/current/bin
 
 module load kubernetes/default
 
-ETCDCTL=$(command -v etcdctl)
-ETCDUTL=$(command -v etcdutl)
-PKI=/etc/kubernetes/pki/default
-EP=https://10.64.105.105:2379
-
-etcd_mt03() {
-    env -i PATH="$PATH" ETCDCTL_API=3 \
-    "$ETCDCTL" \
-    --endpoints="$EP" \
-    --cacert="$PKI/etcd/ca.crt" \
-    --cert="$PKI/apiserver-etcd-client.crt" \
-    --key="$PKI/apiserver-etcd-client.key" \
-    --dial-timeout=5s \
-    --command-timeout=120s \
-    "$@"
-}
-
 {
-echo "========== 01. HEADNODE DISK =========="
-df -h /root
-
-echo "========== 02. ETCD VERSION =========="
-"$ETCDCTL" version
-
-echo "========== 03. MASTER 03 DATA =========="
-ssh -o ConnectTimeout=5 root@dgx2-k8s-mt03 '
+echo "========== 01. SNAPSHOT FILE =========="
 hostname
-systemctl is-active etcd
-df -hT /var/lib/etcd
-du -sh /var/lib/etcd/
-ls -lah /var/lib/etcd/member/snap/
-ls -lah /var/lib/etcd/member/wal/ | tail -10
-ss -lntp | grep -E ":2379|:2380"
-'
+date
+df -h "$DIR"
+ls -lh "$SNAP"
 
-echo "========== 04. ENDPOINT STATUS =========="
-etcd_mt03 endpoint status -w table
+echo "========== 02. VERIFY SHA256 =========="
+awk -v file="$SNAP" '
+    $2 == file && length($1) == 64 {
+        print $1 "  " file
+        exit
+    }
+' "$DIR/diagnosis.log" | sha256sum -c -
 
-echo "========== 05. ENDPOINT DETAILS =========="
-etcd_mt03 endpoint status -w json
+echo "========== 03. ETCD BINARIES =========="
+ls -lah "$BIN/" || true
+command -v etcdctl || true
+command -v etcdutl || true
+etcdctl version
 
-echo "========== 06. EMERGENCY SNAPSHOT =========="
-if etcd_mt03 snapshot save "$BACKUP/mt03-etcd.db"; then
-
-    echo "SNAPSHOT SAVE SUCCESS"
-    ls -lh "$BACKUP/mt03-etcd.db"
-    sha256sum "$BACKUP/mt03-etcd.db"
-
-    if [ -n "$ETCDUTL" ]; then
-        "$ETCDUTL" snapshot status \
-          "$BACKUP/mt03-etcd.db" -w table
-    else
-        "$ETCDCTL" snapshot status \
-          "$BACKUP/mt03-etcd.db" -w table
-    fi
-
+if [ -x "$BIN/etcdutl" ]; then
+    TOOL="$BIN/etcdutl"
+elif command -v etcdutl >/dev/null 2>&1; then
+    TOOL=$(command -v etcdutl)
 else
-    echo "SNAPSHOT SAVE FAILED - DO NOT RESTART ETCD"
+    TOOL=$(command -v etcdctl)
 fi
 
-echo "========== 07. MASTER 03 LOG =========="
-ssh -o ConnectTimeout=5 root@dgx2-k8s-mt03 \
-    'journalctl -u etcd -n 30 --no-pager'
+echo "Selected tool: $TOOL"
 
-echo "========== BACKUP DIRECTORY =========="
-echo "$BACKUP"
+echo "========== 04. SNAPSHOT STATUS =========="
+env -i PATH="$PATH" ETCDCTL_API=3 \
+    "$TOOL" snapshot status "$SNAP" -w table
 
-} 2>&1 | tee "$BACKUP/diagnosis.log"
+echo "========== 05. RESTORE OPTIONS =========="
+env -i PATH="$PATH" ETCDCTL_API=3 \
+    "$TOOL" snapshot restore --help |
+    grep -E 'bump-revision|mark-compacted|data-dir|skip-hash' || true
+
+echo "========== 06. MASTER CHECK =========="
+
+for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+do
+    echo "========== $NODE =========="
+
+    timeout 20 ssh \
+      -o ConnectTimeout=5 \
+      -o BatchMode=yes \
+      root@"$NODE" '
+        hostname
+        uptime
+        df -h /var
+        systemctl is-active etcd
+        systemctl is-active kubelet
+        systemctl is-active containerd
+        du -sh /var/lib/etcd/ 2>/dev/null
+        ls -lh /var/lib/etcd/member/snap/db 2>/dev/null
+        ls -lah /etc/kubernetes/manifests/
+        ls -lah /cm/local/apps/etcd/current/bin/
+        grep -E "initial-cluster|advertise-peer|data-dir" \
+          /cm/local/apps/etcd/var/etc/etcd.conf
+    ' || echo "$NODE CHECK FAILED OR INCOMPLETE"
+
+done
+
+echo "========== 07. OFFLINE TEST RESTORE =========="
+
+TESTROOT=$(mktemp -d "$DIR/restore-test-XXXXXX")
+TESTDIR="$TESTROOT/data"
+
+echo "Test directory: $TESTDIR"
+
+env -i PATH="$PATH" ETCDCTL_API=3 \
+    "$TOOL" snapshot restore "$SNAP" \
+    --name=restore-test \
+    --data-dir="$TESTDIR" \
+    --initial-cluster=restore-test=http://127.0.0.1:12380 \
+    --initial-advertise-peer-urls=http://127.0.0.1:12380 \
+    --initial-cluster-token=offline-restore-test
+
+echo "========== 08. VERIFY RESTORED FILES =========="
+
+ls -lah "$TESTDIR/member/"
+ls -lah "$TESTDIR/member/snap/"
+ls -lah "$TESTDIR/member/wal/"
+du -sh "$TESTDIR"
+
+test -s "$TESTDIR/member/snap/db"
+test -d "$TESTDIR/member/wal"
+
+echo "========================================"
+echo "    OFFLINE RESTORE TEST PASSED"
+echo "========================================"
+
+} 2>&1 | tee "$DIR/restore-test-$(date +%H%M%S).log"
 )
