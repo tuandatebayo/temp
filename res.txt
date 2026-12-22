@@ -4,26 +4,26 @@ umask 077
 
 cd /root/etcd-emergency-20261222-164046
 
-log="mt02-$(date +%Y%m%d-%H%M%S).log"
+work=$(mktemp -d "$PWD/mt03-stage-XXXXXXXX")
 
-exec > >(tee "$log") 2>&1
+exec > >(tee "$work/check.log") 2>&1
+
 trap 'echo "STOP line $LINENO"' ERR
 
-echo "LOG: $PWD/$log"
+echo "LOG: $work/check.log"
 
-S=(ssh -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=yes)
-
-ctl=/cm/local/apps/etcd/current/bin/etcdctl
 p=/etc/kubernetes/pki/default
-db="$PWD/mt03-etcd.db"
+ctl=/cm/local/apps/etcd/current/bin/etcdctl
+
+S=(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=7)
 
 echo "========== 01. VERIFY SNAPSHOT =========="
 
-sum=$(awk -v f="$db" '$2==f && length($1)==64 {print $1;exit}' diagnosis.log)
+db="$PWD/mt03-etcd.db"
 
-[[ $sum =~ ^[a-fA-F0-9]{64}$ ]]
-
-printf '%s  %s\n' "$sum" "$db" | sha256sum -c -
+awk -v f="$db" \
+  '$2==f && length($1)==64 {print $1 "  " f;exit}' \
+  diagnosis.log | sha256sum -c -
 
 echo "========== 02. MT03 LIVE STATUS =========="
 
@@ -37,143 +37,126 @@ env -i PATH=/usr/bin:/bin "$ctl" \
 import json,sys
 s=json.load(sys.stdin)[0]["Status"]
 r=s["header"]["revision"]
+l=s.get("leader",0)
 print("revision:",r)
-print("leader:",s.get("leader",0))
-print("errors:",s.get("errors",[]))
-
-if r!=7171183 or s.get("leader",0)!=0:
-    sys.exit("STOP: MT03 changed or has leader")
+print("leader:",l)
+if (r,l)!=(7171183,0):
+    sys.exit("STOP: MT03 state changed")
 '
 
-echo "========== 03. CHECK ALL MASTERS =========="
+echo "========== 03. BACKUP MT01 CERT =========="
+
+mt=root@dgx2-k8s-mt01
+
+command -v cm-component-certificate
+
+"${S[@]}" "$mt" bash -s <<'CERT'
+set -eu
+
+test "$(hostname -s)" = dgx2-k8s-mt01
+
+cd /etc/kubernetes/pki/default
+
+grep -F -- \
+  '--cert-file=/etc/kubernetes/pki/default/apiserver-etcd-client.crt' \
+  /cm/local/apps/etcd/var/etc/etcd.conf
+
+d=$(mktemp -d /root/mt01-cert-XXXXXXXX)
+
+cp -L apiserver-etcd-client.{crt,key} "$d/"
+
+echo "Certificate backup: $d"
+CERT
+
+echo "========== 04. REGENERATE MT01 CERT =========="
+
+if ! "${S[@]}" "$mt" \
+  "openssl verify -CAfile $p/etcd/ca.crt \
+  -verify_ip 10.64.105.103 \
+  $p/apiserver-etcd-client.crt" </dev/null
+then
+    cm-component-certificate \
+      -n dgx2-k8s-mt01 \
+      --component "$p/apiserver-etcd-client.crt"
+fi
+
+echo "========== 05. VERIFY ALL CERTIFICATES =========="
 
 for i in 1 2 3; do
 
-  node=dgx2-k8s-mt0$i
+  echo "========== MT0$i =========="
 
-  echo "========== $node =========="
-
-  "${S[@]}" root@"$node" bash -s -- \
-    "$node" "10.64.105.$((102+i))" <<'NODE'
-
-set -eu
-
-test "$(hostname -s)" = "$1"
-
-hostname
-uptime
-
-ip -o -4 addr | grep -F " $2/"
-
-echo "----- DISK -----"
-df -h /var
-
-echo "----- SERVICES -----"
-systemctl is-active etcd kubelet containerd || true
-
-echo "----- MANIFESTS -----"
-ls -lah /etc/kubernetes/manifests/
-
-echo "----- ETCD DATA -----"
-du -sh /var/lib/etcd/ || true
-
-if [[ $1 != dgx2-k8s-mt03 ]] && pgrep -x etcd; then
-  echo "STOP: etcd running on $1"
-  exit 1
-fi
-
-echo "----- CERTIFICATES -----"
-
-p=/etc/kubernetes/pki/default
-
-sha256sum "$p/etcd/ca.crt"
-
-for cert in \
-    "$p/etcd/etcd-member.crt" \
-    "$p/apiserver-etcd-client.crt"
-do
-    echo "$cert"
-
-    openssl verify \
-        -CAfile "$p/etcd/ca.crt" "$cert" ||
-        echo "CHECK CERT $1"
-
-    openssl x509 -in "$cert" \
-        -noout -dates -ext subjectAltName || true
-done
-
-echo "----- ETCD CONFIG -----"
-
-grep -E 'initial-cluster|advertise-peer|data-dir' \
-    /cm/local/apps/etcd/var/etc/etcd.conf
-
-NODE
-
-done
-
-echo "========== 04. VERIFY MT01 STAGING =========="
-
-"${S[@]}" root@dgx2-k8s-mt01 '
-cd /var/lib/etcd-stage-20261222-165233 &&
-test -s data/member/snap/db &&
-ls -lh data/member/wal/*.wal &&
-du -sh data &&
-sha256sum mt03.db
-' </dev/null
-
-echo "========== 05. PREPARE MT02 =========="
-
-dest=root@dgx2-k8s-mt02
-
-dir=$("${S[@]}" "$dest" \
-    'mktemp -d /var/lib/etcd-stage-XXXXXXXX' </dev/null)
-
-[[ $dir =~ ^/var/lib/etcd-stage-[a-zA-Z0-9]+$ ]]
-
-echo "MT02 staging directory: $dir"
-
-echo "========== 06. COPY SNAPSHOT =========="
-
-"${S[@]}" "$dest" \
-    "umask 077; cat > '$dir/mt03.db'" < "$db"
-
-echo "========== 07. RESTORE MT02 =========="
-
-"${S[@]}" "$dest" bash -s -- "$dir" "$sum" <<'RESTORE'
+  "${S[@]}" root@dgx2-k8s-mt0$i \
+    bash -s -- "10.64.105.$((102+i))" <<'TLS'
 
 set -euo pipefail
-umask 077
 
-cd "$1"
+cd /etc/kubernetes/pki/default
 
-printf '%s  mt03.db\n' "$2" | sha256sum -c -
+for f in apiserver-etcd-client etcd/etcd-member; do
+
+  echo "----- $f -----"
+
+  openssl x509 -in "$f.crt" \
+    -noout -ext subjectAltName
+
+  openssl verify \
+    -CAfile etcd/ca.crt \
+    -verify_ip "$1" \
+    -purpose sslserver "$f.crt"
+
+  openssl verify \
+    -CAfile etcd/ca.crt \
+    -purpose sslclient "$f.crt"
+
+  a=$(openssl x509 -in "$f.crt" -pubkey -noout)
+
+  b=$(openssl pkey -in "$f.key" -pubout -passin pass:)
+
+  [[ $a == "$b" ]] || {
+    echo "KEY MISMATCH $f"
+    exit 1
+  }
+
+  echo "CERTIFICATE AND KEY MATCH: PASS"
+
+done
+
+df -h /var
+
+TLS
+
+done
+
+echo "========== 06. RESTORE MT03 ON HEADNODE =========="
+
+df -h "$work"
 
 peers='dgx2-k8s-mt01=https://10.64.105.103:2380,dgx2-k8s-mt02=https://10.64.105.104:2380,dgx2-k8s-mt03=https://10.64.105.105:2380'
 
-env -i PATH=/usr/bin:/bin \
-  /cm/local/apps/etcd/current/bin/etcdctl \
-  snapshot restore mt03.db \
-  --data-dir="$PWD/data" \
-  --name=dgx2-k8s-mt02 \
-  --initial-advertise-peer-urls=https://10.64.105.104:2380 \
+env -i PATH=/usr/bin:/bin "$ctl" \
+  snapshot restore "$db" \
+  --name=dgx2-k8s-mt03 \
+  --data-dir="$work/data" \
+  --initial-advertise-peer-urls=https://10.64.105.105:2380 \
   --initial-cluster="$peers" \
   --initial-cluster-token=kube-default \
   --bump-revision=1000000000 \
   --mark-compacted
 
-echo "========== 08. VERIFY RESTORE =========="
+echo "========== 07. VERIFY MT03 RESTORE =========="
 
-test -s data/member/snap/db
+test -s "$work/data/member/snap/db"
 
-ls -lh data/member/snap/
-ls -lh data/member/wal/*.wal
-du -sh data/
+ls -lh "$work/data/member/snap/"
+ls -lh "$work/data/member/wal/"*.wal
+
+du -sh "$work/data"
 
 echo "========================================"
-echo "           MT02 STAGE PASS"
+echo "     TLS + MT03 OFFLINE PASS"
 echo "========================================"
-echo "Restore directory: $PWD/data"
 
-RESTORE
+echo "MT03 RESTORE DIRECTORY: $work/data"
 
 HEAD
