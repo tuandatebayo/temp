@@ -1,107 +1,138 @@
-(
-set -eo pipefail
+bash <<'BCM_CHECK'
+set -Eeuo pipefail
 umask 077
 
-DIR=/root/etcd-emergency-20261222-164046
-SNAP="$DIR/mt03-etcd.db"
-BIN=/cm/local/apps/etcd/current/bin
+cd /root/etcd-emergency-20261222-164046
 
-module load kubernetes/default
+run=$(date +%Y%m%d-%H%M%S)
 
-{
-echo "========== 01. SNAPSHOT FILE =========="
-hostname
-date
-df -h "$DIR"
-ls -lh "$SNAP"
+exec > >(tee "mt01-$run.log") 2>&1
 
-echo "========== 02. VERIFY SHA256 =========="
-awk -v file="$SNAP" '
-    $2 == file && length($1) == 64 {
-        print $1 "  " file
-        exit
-    }
-' "$DIR/diagnosis.log" | sha256sum -c -
+trap 'echo "STOP at line $LINENO"' ERR
 
-echo "========== 03. ETCD BINARIES =========="
-ls -lah "$BIN/" || true
-command -v etcdctl || true
-command -v etcdutl || true
-etcdctl version
+echo "========== 01. BCM OVERLAY =========="
 
-if [ -x "$BIN/etcdutl" ]; then
-    TOOL="$BIN/etcdutl"
-elif command -v etcdutl >/dev/null 2>&1; then
-    TOOL=$(command -v etcdutl)
-else
-    TOOL=$(command -v etcdctl)
-fi
+cmsh -c 'configurationoverlay; list' |
+    grep kube-default || true
 
-echo "Selected tool: $TOOL"
+echo "========== 02. BCM MASTER ROLE =========="
 
-echo "========== 04. SNAPSHOT STATUS =========="
-env -i PATH="$PATH" ETCDCTL_API=3 \
-    "$TOOL" snapshot status "$SNAP" -w table
+cmsh -c 'configurationoverlay; use kube-default-master; get nodes' || true
 
-echo "========== 05. RESTORE OPTIONS =========="
-env -i PATH="$PATH" ETCDCTL_API=3 \
-    "$TOOL" snapshot restore --help |
-    grep -E 'bump-revision|mark-compacted|data-dir|skip-hash' || true
+echo "========== 03. BCM ETCD ROLE =========="
 
-echo "========== 06. MASTER CHECK =========="
+cmsh -c 'configurationoverlay; use kube-default-etcd; get nodes' || true
 
-for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+echo "========== 04. CMSH JOIN SUPPORT =========="
+
+for mode in \
+  'kubernetes; use default' \
+  'etcd; use kube-default' \
+  'device; use dgx2-k8s-mt02'
 do
-    echo "========== $NODE =========="
+    echo "----- $mode -----"
 
-    timeout 20 ssh \
-      -o ConnectTimeout=5 \
-      -o BatchMode=yes \
-      root@"$NODE" '
-        hostname
-        uptime
-        df -h /var
-        systemctl is-active etcd
-        systemctl is-active kubelet
-        systemctl is-active containerd
-        du -sh /var/lib/etcd/ 2>/dev/null
-        ls -lh /var/lib/etcd/member/snap/db 2>/dev/null
-        ls -lah /etc/kubernetes/manifests/
-        ls -lah /cm/local/apps/etcd/current/bin/
-        grep -E "initial-cluster|advertise-peer|data-dir" \
-          /cm/local/apps/etcd/var/etc/etcd.conf
-    ' || echo "$NODE CHECK FAILED OR INCOMPLETE"
-
+    cmsh -c "$mode; help" |
+      grep -Ei 'join|rejoin|kube|etcd|provision' || true
 done
 
-echo "========== 07. OFFLINE TEST RESTORE =========="
+echo "========== 05. BCM KUBERNETES COMMAND =========="
 
-TESTROOT=$(mktemp -d "$DIR/restore-test-XXXXXX")
-TESTDIR="$TESTROOT/data"
+cm-kubernetes-setup --help |
+    grep -Ei 'join|provision|restore|master|control-plane' || true
 
-echo "Test directory: $TESTDIR"
+echo "========== 06. BCM ETCD MANAGE =========="
 
-env -i PATH="$PATH" ETCDCTL_API=3 \
-    "$TOOL" snapshot restore "$SNAP" \
-    --name=restore-test \
-    --data-dir="$TESTDIR" \
-    --initial-cluster=restore-test=http://127.0.0.1:12380 \
-    --initial-advertise-peer-urls=http://127.0.0.1:12380 \
-    --initial-cluster-token=offline-restore-test
+command -v cm-etcd-manage || true
+cm-etcd-manage --help | head -60 || true
 
-echo "========== 08. VERIFY RESTORED FILES =========="
+echo "========== 07. SNAPSHOT CHECK =========="
 
-ls -lah "$TESTDIR/member/"
-ls -lah "$TESTDIR/member/snap/"
-ls -lah "$TESTDIR/member/wal/"
-du -sh "$TESTDIR"
+db="$PWD/mt03-etcd.db"
 
-test -s "$TESTDIR/member/snap/db"
-test -d "$TESTDIR/member/wal"
+ls -lh "$db"
+
+sum=$(awk -v f="$db" \
+  '$2==f && length($1)==64 {print $1; exit}' diagnosis.log)
+
+[[ $sum =~ ^[a-fA-F0-9]{64}$ ]]
+
+printf '%s  %s\n' "$sum" "$db" | sha256sum -c -
+
+env -i PATH=/usr/bin:/bin \
+    /cm/local/apps/etcd/current/bin/etcdctl \
+    snapshot status "$db" -w table
+
+echo "========== 08. PREPARE MT01 =========="
+
+remote=(ssh -o BatchMode=yes \
+    -o ConnectTimeout=8 \
+    -o StrictHostKeyChecking=yes \
+    root@dgx2-k8s-mt01)
+
+dir="/var/lib/etcd-stage-$run"
+
+"${remote[@]}" bash -s -- "$dir" <<'PREPARE'
+set -Eeuo pipefail
+umask 077
+
+test "$(hostname -s)" = dgx2-k8s-mt01
+
+hostname
+ip -4 -o addr | grep -F ' 10.64.105.103/'
+df -h /var/lib
+
+test "$(df -Pk /var/lib | tail -1 | awk '{print $4}')" \
+    -gt 1048576
+
+mkdir -m 700 "$1"
+
+echo "Staging directory: $1"
+PREPARE
+
+echo "========== 09. COPY SNAPSHOT =========="
+
+"${remote[@]}" \
+    "umask 077; cat > '$dir/mt03.db'" < "$db"
+
+echo "========== 10. RESTORE MT01 =========="
+
+"${remote[@]}" bash -s -- "$dir" "$sum" <<'MT01'
+set -Eeuo pipefail
+umask 077
+
+cd "$1"
+
+printf '%s  mt03.db\n' "$2" | sha256sum -c -
+
+ETCDCTL=/cm/local/apps/etcd/current/bin/etcdctl
+
+PEERS='dgx2-k8s-mt01=https://10.64.105.103:2380,dgx2-k8s-mt02=https://10.64.105.104:2380,dgx2-k8s-mt03=https://10.64.105.105:2380'
+
+env -i PATH=/usr/bin:/bin \
+    "$ETCDCTL" snapshot restore mt03.db \
+    --name=dgx2-k8s-mt01 \
+    --data-dir="$PWD/data" \
+    --initial-advertise-peer-urls=https://10.64.105.103:2380 \
+    --initial-cluster="$PEERS" \
+    --initial-cluster-token=kube-default \
+    --bump-revision=1000000000 \
+    --mark-compacted
+
+echo "========== 11. VERIFY DATABASE =========="
+
+test -s data/member/snap/db
+
+ls -lah data/member/snap/
+ls -lh data/member/wal/*.wal
+
+du -sh data/
 
 echo "========================================"
-echo "    OFFLINE RESTORE TEST PASSED"
+echo "         MT01 STAGE PASS"
 echo "========================================"
+echo "Restore directory: $PWD/data"
 
-} 2>&1 | tee "$DIR/restore-test-$(date +%H%M%S).log"
-)
+MT01
+
+BCM_CHECK
