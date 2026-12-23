@@ -3,17 +3,16 @@ NS=runai-backend
 
 kubectl get pod runai-backend-postgresql-0 -n "$NS" -o json |
 python3 -c '
-import json,sys
+import json,sys,secrets
 
 src=json.load(sys.stdin)["spec"]
-image=next(c["image"] for c in src["containers"]
-           if c["name"]=="postgresql")
+c=next(x for x in src["containers"] if x["name"]=="postgresql")
 
 pod={
  "apiVersion":"v1",
  "kind":"Pod",
  "metadata":{
-   "name":"pg-local-test-v2",
+   "name":"pg-local-test-v3",
    "namespace":"runai-backend"
  },
  "spec":{
@@ -28,20 +27,28 @@ pod={
    "securityContext":{"fsGroup":1001},
    "containers":[{
      "name":"postgresql",
-     "image":image,
+     "image":c["image"],
      "imagePullPolicy":"IfNotPresent",
-     "securityContext":{
-       "runAsUser":1001,
-       "runAsGroup":0,
-       "runAsNonRoot":True,
-       "allowPrivilegeEscalation":False,
-       "capabilities":{"drop":["ALL"]},
-       "seccompProfile":{"type":"RuntimeDefault"}
-     },
-     "command":["/bin/bash","-ec",
-       "id; df -hT /pgtest; /opt/bitnami/postgresql/bin/initdb -D /pgtest/data --locale=en_US.UTF-8 --encoding=UTF8; echo LOCAL_INITDB_PASS"
+     "securityContext":c["securityContext"],
+     "env":[
+       {"name":"BITNAMI_DEBUG","value":"true"},
+       {"name":"POSTGRESQL_USERNAME","value":"user"},
+       {"name":"POSTGRESQL_PASSWORD","value":secrets.token_hex(24)},
+       {"name":"POSTGRESQL_POSTGRES_PASSWORD","value":secrets.token_hex(24)},
+       {"name":"POSTGRESQL_DATABASE","value":"backend"},
+       {"name":"POSTGRESQL_VOLUME_DIR","value":"/bitnami/postgresql"},
+       {"name":"PGDATA","value":"/bitnami/postgresql/data"}
      ],
-     "volumeMounts":[{"name":"pgdata","mountPath":"/pgtest"}]
+     "readinessProbe":{
+       "exec":{"command":["pg_isready","-U","user","-d","backend","-h","127.0.0.1"]},
+       "initialDelaySeconds":10,
+       "periodSeconds":5,
+       "timeoutSeconds":3,
+       "successThreshold":2
+     },
+     "volumeMounts":[
+       {"name":"pgdata","mountPath":"/bitnami/postgresql"}
+     ]
    }],
    "volumes":[{"name":"pgdata","emptyDir":{}}]
  }
@@ -50,13 +57,28 @@ pod={
 print(json.dumps(pod))
 ' | kubectl create -f -
 
-sleep 5
+echo "========== WAIT POSTGRES =========="
 
-kubectl get pod pg-local-test-v2 -n "$NS" -o wide
+kubectl wait -n "$NS" \
+--for=condition=Ready pod/pg-local-test-v3 \
+--timeout=90s
 
-kubectl logs -n "$NS" pg-local-test-v2 \
--f --pod-running-timeout=60s
+echo "========== POSTGRES LOG =========="
 
-kubectl describe pod pg-local-test-v2 -n "$NS" | tail -20
+kubectl logs -n "$NS" pg-local-test-v3 --tail=100
 
-} 2>&1 | tee /root/pg-local-test-v2.log
+echo "========== POD STATUS =========="
+
+kubectl get pod -n "$NS" pg-local-test-v3 -o wide
+
+echo "========== DATABASE CHECK =========="
+
+kubectl exec -n "$NS" pg-local-test-v3 -- \
+pg_isready -U user -d backend -h 127.0.0.1
+
+echo "========== FILESYSTEM =========="
+
+kubectl exec -n "$NS" pg-local-test-v3 -- \
+df -hT /bitnami/postgresql
+
+} 2>&1 | tee /root/pg-local-test-v3.log
