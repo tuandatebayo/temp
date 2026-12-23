@@ -1,38 +1,92 @@
-À, **không cần biết Client Secret để nhập thủ công**. Lần trước mình lấy trực tiếp từ Keycloak bằng `kcadm.sh`. Giờ làm tương tự.
+Thấy lỗi rồi anh. Nhìn dòng này:
 
-Nếu đang đứng ở `Client Secret:` thì nhấn Enter để quay lại `ipdb>`.
+```text
+Logging into http://127.0.0.1:8080/auth as user  of realm master
+```
 
-## 1. Đăng nhập Keycloak tự động
+Sau `as user` đang bị **trống username**. Lệnh trước lấy biến `KEYCLOAK_ADMIN` trực tiếp trong container nhưng biến này không có giá trị.
 
-Mở một SSH khác trên BCM Headnode, chạy:
+Lần trước chúng ta lấy thông tin đăng nhập từ Kubernetes Secret. Làm lại theo cách đó.
+
+## 1. Kiểm tra tên các key trong Secret
+
+Chạy trên Headnode:
 
 ```bash
-kubectl exec -n runai-backend keycloak-0 -c keycloak -- \
-sh -ec '
-export KC_CLI_PASSWORD="$KEYCLOAK_ADMIN_PASSWORD"
+for S in runai-backend-keycloakx runai-backend-gen-keycloakx
+do
+    echo "========== $S =========="
+    kubectl get secret "$S" -n runai-backend \
+    -o go-template='{{range $k,$v := .data}}{{printf "%s\n" $k}}{{end}}'
+done
+```
 
+Lệnh này chỉ hiển thị tên key, không hiển thị password.
+
+## 2. Đăng nhập trực tiếp bằng Kubernetes Secret
+
+Nếu giống lần trước, chạy luôn block sau:
+
+```bash
+(
+set -eo pipefail
+set +x
+
+NS=runai-backend
+
+KC_USER=$(kubectl get secret runai-backend-keycloakx \
+-n "$NS" -o jsonpath='{.data.KEYCLOAK_ADMIN}' | base64 -d)
+
+KC_PASS=$(kubectl get secret runai-backend-gen-keycloakx \
+-n "$NS" -o jsonpath='{.data.KEYCLOAK_ADMIN_PASSWORD}' | base64 -d)
+
+echo "Username length: ${#KC_USER}"
+echo "Password length: ${#KC_PASS}"
+
+if [[ -z "$KC_USER" || -z "$KC_PASS" ]]; then
+    echo "ERROR: Missing Keycloak credentials"
+    exit 1
+fi
+
+printf '%s\n' "$KC_PASS" |
+kubectl exec -i -n "$NS" keycloak-0 -c keycloak -- \
+sh -ec '
+IFS= read -r KC_CLI_PASSWORD
+export KC_CLI_PASSWORD
 /opt/keycloak/bin/kcadm.sh config credentials \
 --server http://127.0.0.1:8080/auth \
 --realm master \
---user "$KEYCLOAK_ADMIN"
-'
-```
+--user "$1"
+' sh "$KC_USER"
 
-Kiểm tra:
+echo "========== CHECK RUNAI CLIENT =========="
 
-```bash
-kubectl exec -n runai-backend keycloak-0 -c keycloak -- \
+kubectl exec -n "$NS" keycloak-0 -c keycloak -- \
 /opt/keycloak/bin/kcadm.sh get clients \
--r runai -q clientId=runai --fields id,clientId,publicClient
+-r runai -q clientId=runai \
+--fields id,clientId,publicClient
+)
 ```
 
-Nếu trả về `clientId: runai` và `publicClient: false` thì OK.
+Kết quả mong đợi:
 
-## 2. Nạp tự động Client Secret vào ipdb
+```text
+Logging into http://127.0.0.1:8080/auth as user admin of realm master
+```
 
-Quay lại screen đang chạy `cm-runai-setup`.
+```json
+[
+  {
+    "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "clientId": "runai",
+    "publicClient": false
+  }
+]
+```
 
-Tại `ipdb>` nhập **từng dòng** sau:
+## 3. Sau khi login thành công
+
+Quay lại `ipdb>` và nhập từng dòng:
 
 ```python
 !import os,json,subprocess
@@ -50,24 +104,10 @@ Tại `ipdb>` nhập **từng dòng** sau:
 !os.environ["RUNAI_OIDC_CLIENT_SECRET"] = json.loads(subprocess.check_output(kc+["clients/"+cid+"/client-secret","-r","runai"],text=True))["value"]
 ```
 
-## 3. Kiểm tra đã nhận biến
-
 ```python
 p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
 ```
 
-Kết quả phải là:
+Nếu trả về `True` thì `exit` và chọn `r` để Retry.
 
-```text
-True
-```
-
-Sau đó:
-
-```python
-exit
-```
-
-Khi trở về menu setup, nhấn **`r`** để Retry.
-
-**Cách này tự động lấy Client Secret hiện tại từ Keycloak, không cần nhập tay, không cần hiển thị secret và không cần chạy lại setup từ đầu.** Phần đăng nhập sử dụng cấu hình của lần triển khai trước, nên nếu bước 1 báo lỗi thì gửi mình thông báo lỗi đó.
+**Anh chạy bước 1 và 2 trước.** Nếu vẫn lỗi thì gửi mình output, không cần gửi bất kỳ giá trị password hoặc client secret nào. Giữ nguyên screen đang chạy setup.
