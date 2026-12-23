@@ -1,0 +1,176 @@
+ File "/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/shared/functions/kubernetes/helm.py", line 1482, in _install
+    return self.subprocess.check_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cm/local/apps/python312/lib/python3.12/site-packages/exec_helpers/subprocess.py", line 713, in check_call
+    return super().check_call(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/cm/local/apps/python312/lib/python3.12/site-packages/exec_helpers/api.py", line 737, in check_call
+    result: exec_result.ExecResult = self.execute(
+                                     ^^^^^^^^^^^^^
+  File "/cm/local/apps/python312/lib/python3.12/site-packages/exec_helpers/subprocess.py", line 551, in execute
+    return super().execute(
+           ^^^^^^^^^^^^^^^^
+  File "/cm/local/apps/python312/lib/python3.12/site-packages/exec_helpers/api.py", line 600, in execute
+    result: exec_result.ExecResult = self._exec_command(
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/cm/local/apps/python312/lib/python3.12/site-packages/exec_helpers/subprocess.py", line 431, in _exec_command
+    raise exceptions.ExecHelperTimeoutError(result=result, timeout=timeout)  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+exec_helpers.exceptions.ExecHelperTimeoutError: Wait for "helm --kubeconfig /root/.kube/config-default install --debug --create-namespace --wait --version=2.26.81 --username '$oauthtoken' --password <*masked*> -f /tmp/runai-backend_config_zdm_bpog.yml --timeout 40m0s --namespace runai-backend runai-backend runai-backend/control-plane" during 2400s: no return code!
+        STDOUT:
+Release runai-backend has been cancelled.
+        STDERR:
+level=DEBUG msg="Original chart version" version=2.26.81
+level=DEBUG msg="set up default downloader cache"
+level=DEBUG msg="found chart in cache" id=e256106f5f3c7d0903e53714c62aacf2a4b706f234a51b96a8e0bc3d3ca49267
+...
+level=DEBUG msg="waiting for resource" namespace=runai-backend name=keycloak kind=StatefulSet expectedStatus=Current actualStatus=InProgress
+level=DEBUG msg="updating release" key=sh.helm.release.v1.runai-backend.v1
+Error: INSTALLATION FAILED: context canceled
+D 26-12-23 12:37:29 |
+D 26-12-23 12:37:29 | ==================== ERROR ==========================
+D 26-12-23 12:37:29 |
+Undo/Abort/Skip/Retry/Info/Debug/Remote debug: u/a/s/r/i/d/D:r
+W 26-12-23 13:36:47 |
+W 26-12-23 13:36:47 | Retrying the stage 'Install Run Ai Operators With Defaults'.
+I 26-12-23 13:36:47 |
+I 26-12-23 13:36:47 | #### stage: runai: Install Run Ai Operators With Defaults
+I 26-12-23 13:36:47 | Installing Run:ai (self-hosted)...
+D 26-12-23 13:36:47 | Helm repository runai-backend found, not changing
+W 26-12-23 13:36:49 | Helm release 'runai-backend' already exists with status 'failed'; automatic cleanup is disabled, so upgrading the existing release instead.
+
+root@dgx2-bcm-hn01a:~/temp# kubectl describe pod -n runai-backend runai-backend-postgresql-0
+Name:                 runai-backend-postgresql-0
+Namespace:            runai-backend
+Priority:             2000000000
+Priority Class Name:  system-cluster-critical
+Service Account:      runai-backend-postgresql
+Node:                 dgx2-k8s-mt03/10.64.105.105
+Start Time:           Wed, 23 Dec 2026 13:39:39 +0700
+Labels:               app.kubernetes.io/component=primary
+                      app.kubernetes.io/instance=runai-backend
+                      app.kubernetes.io/managed-by=Helm
+                      app.kubernetes.io/name=postgresql
+                      app.kubernetes.io/version=16.4.0
+                      apps.kubernetes.io/pod-index=0
+                      controller-revision-hash=runai-backend-postgresql-59768d4648
+                      helm.sh/chart=postgresql-15.5.38
+                      statefulset.kubernetes.io/pod-name=runai-backend-postgresql-0
+Annotations:          checksum/extended-configuration: a9917764c0e17cbd4b3e4adc36f4373c7278bd8f545e048c3fad5107a6e56f0f
+                      cni.projectcalico.org/containerID: 44a4fcfdc9e5320cba360e53e493636bab6b05bf922f7e2ca29de9825bd1adc3
+                      cni.projectcalico.org/podIP: 10.126.208.145/32
+                      cni.projectcalico.org/podIPs: 10.126.208.145/32
+Status:               Running
+IP:                   10.126.208.145
+IPs:
+  IP:           10.126.208.145
+Controlled By:  StatefulSet/runai-backend-postgresql
+Containers:
+  postgresql:
+    Container ID:    containerd://f68c779191672b29ecb0373063bb73b6762ddf622e6517344e20e57f5d1a8e48
+    Image:           nvcr.io/nvidia/runai/postgresql:2.26.81
+    Image ID:        nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
+    Port:            5432/TCP (tcp-postgresql)
+    Host Port:       0/TCP (tcp-postgresql)
+    SeccompProfile:  RuntimeDefault
+    State:           Waiting
+      Reason:        CrashLoopBackOff
+    Last State:      Terminated
+      Reason:        Error
+      Exit Code:     1
+      Started:       Wed, 23 Dec 2026 13:40:36 +0700
+      Finished:      Wed, 23 Dec 2026 13:40:42 +0700
+    Ready:           False
+    Restart Count:   3
+    Limits:
+      cpu:     1
+      memory:  2Gi
+    Requests:
+      cpu:      1
+      memory:   2Gi
+    Liveness:   exec [/bin/sh -c exec pg_isready -U "user" -d "dbname=backend" -h 127.0.0.1 -p 5432] delay=30s timeout=5s period=10s #success=1 #failure=6
+    Readiness:  exec [/bin/sh -c -e exec pg_isready -U "user" -d "dbname=backend" -h 127.0.0.1 -p 5432
+] delay=5s timeout=5s period=10s #success=1 #failure=6
+    Environment:
+      BITNAMI_DEBUG:                        false
+      POSTGRESQL_PORT_NUMBER:               5432
+      POSTGRESQL_VOLUME_DIR:                /bitnami/postgresql
+      PGDATA:                               /bitnami/postgresql/data
+      POSTGRES_USER:                        user
+      POSTGRES_PASSWORD_FILE:               /opt/bitnami/postgresql/secrets/password
+      POSTGRES_POSTGRES_PASSWORD_FILE:      /opt/bitnami/postgresql/secrets/postgres-password
+      POSTGRES_DATABASE:                    backend
+      POSTGRES_INITSCRIPTS_USERNAME:        postgres
+      POSTGRESQL_ENABLE_LDAP:               no
+      POSTGRESQL_ENABLE_TLS:                no
+      POSTGRESQL_LOG_HOSTNAME:              false
+      POSTGRESQL_LOG_CONNECTIONS:           false
+      POSTGRESQL_LOG_DISCONNECTIONS:        false
+      POSTGRESQL_PGAUDIT_LOG_CATALOG:       off
+      POSTGRESQL_CLIENT_MIN_MESSAGES:       error
+      POSTGRESQL_SHARED_PRELOAD_LIBRARIES:  pgaudit
+    Mounts:
+      /bitnami/postgresql from data (rw,path="data/16")
+      /bitnami/postgresql/conf/conf.d/ from postgresql-extended-config (rw)
+      /dev/shm from dshm (rw)
+      /docker-entrypoint-initdb.d/secret from custom-init-scripts-secret (rw)
+      /opt/bitnami/postgresql/conf from empty-dir (rw,path="app-conf-dir")
+      /opt/bitnami/postgresql/secrets/ from postgresql-password (rw)
+      /opt/bitnami/postgresql/tmp from empty-dir (rw,path="app-tmp-dir")
+      /tmp from empty-dir (rw,path="tmp-dir")
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:
+  data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  data-runai-backend-postgresql-0
+    ReadOnly:   false
+  empty-dir:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:
+    SizeLimit:  <unset>
+  postgresql-extended-config:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      runai-backend-postgresql-extended-configuration
+    Optional:  false
+  postgresql-password:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  runai-backend-gen-postgresql
+    Optional:    false
+  custom-init-scripts-secret:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  runai-backend-postgres-init
+    Optional:    false
+  dshm:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      Memory
+    SizeLimit:   <unset>
+QoS Class:       Guaranteed
+Node-Selectors:  <none>
+Tolerations:     node-role.kubernetes.io/control-plane:NoSchedule op=Exists
+                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  82s                default-scheduler  Successfully assigned runai-backend/runai-backend-postgresql-0 to dgx2-k8s-mt03
+  Normal   Pulled     26s (x4 over 82s)  kubelet            spec.containers{postgresql}: Container image "nvcr.io/nvidia/runai/postgresql:2.26.81" already present on machine and can be accessed by the pod
+  Normal   Created    26s (x4 over 82s)  kubelet            spec.containers{postgresql}: Container created
+  Normal   Started    26s (x4 over 82s)  kubelet            spec.containers{postgresql}: Container started
+  Warning  BackOff    12s (x6 over 67s)  kubelet            spec.containers{postgresql}: Back-off restarting failed container postgresql in pod runai-backend-postgresql-0_runai-backend(2bbd301e-8b99-4c46-a8d6-3a79bd2c44bd)
+root@dgx2-bcm-hn01a:~/temp# kubectl logs -n runai-backend runai-backend-postgresql-0
+postgresql 06:40:36.14 INFO  ==>
+postgresql 06:40:36.14 INFO  ==> Welcome to the Bitnami postgresql container
+postgresql 06:40:36.15 INFO  ==>
+postgresql 06:40:36.19 INFO  ==> ** Starting PostgreSQL setup **
+postgresql 06:40:36.22 INFO  ==> Validating settings in POSTGRESQL_* env vars..
+postgresql 06:40:36.22 WARN  ==> POSTGRESQL_AUTH_METHOD is 'md5': md5 format is vulnerable to pass-the-hash attacks. Please consider using 'scram-sha-256' instead.
+postgresql 06:40:36.24 INFO  ==> Loading custom pre-init scripts...
+postgresql 06:40:36.25 INFO  ==> Initializing PostgreSQL database...
+postgresql 06:40:36.28 INFO  ==> pg_hba.conf file not detected. Generating it...
+postgresql 06:40:36.29 INFO  ==> Generating local authentication configuration
