@@ -1,113 +1,99 @@
-Thấy lỗi rồi anh. Nhìn dòng này:
+**Được, có thể xử lý trực tiếp trong Debug mà không cần chạy lại từ đầu.**
+
+Mình vừa kiểm tra lại log và source code BCM lần trước. Sau khi gõ `exit`, BCM đã ghi nhận:
 
 ```text
-Logging into http://127.0.0.1:8080/auth as user  of realm master
+Skipping stage: runai: Setup Runai Cluster, ran is true
 ```
 
-Sau `as user` đang bị **trống username**. Lệnh trước lấy biến `KEYCLOAK_ADMIN` trực tiếp trong container nhưng biến này không có giá trị.
+Vì vậy phải **chạy lại stage bị lỗi ngay trong Debug trước khi thoát**.
 
-Lần trước chúng ta lấy thông tin đăng nhập từ Kubernetes Secret. Làm lại theo cách đó.
+### Bước 1. Vào Debug
 
-## 1. Kiểm tra tên các key trong Secret
+Tại menu wizard, chọn `d` để vào `ipdb>`.
 
-Chạy trên Headnode:
+### Bước 2. Gắn lại Client Secret
 
-```bash
-for S in runai-backend-keycloakx runai-backend-gen-keycloakx
-do
-    echo "========== $S =========="
-    kubectl get secret "$S" -n runai-backend \
-    -o go-template='{{range $k,$v := .data}}{{printf "%s\n" $k}}{{end}}'
-done
-```
+Nếu anh đã copy runai_oidc_start.py[runai_oidc_start.py](sandbox:/mnt/data/runai_oidc_start.py) vào `/root/temp/runai/` thì tận dụng luôn hàm lấy secret của script, không cần chạy script riêng.
 
-Lệnh này chỉ hiển thị tên key, không hiển thị password.
-
-## 2. Đăng nhập trực tiếp bằng Kubernetes Secret
-
-Nếu giống lần trước, chạy luôn block sau:
-
-```bash
-(
-set -eo pipefail
-set +x
-
-NS=runai-backend
-
-KC_USER=$(kubectl get secret runai-backend-keycloakx \
--n "$NS" -o jsonpath='{.data.KEYCLOAK_ADMIN}' | base64 -d)
-
-KC_PASS=$(kubectl get secret runai-backend-gen-keycloakx \
--n "$NS" -o jsonpath='{.data.KEYCLOAK_ADMIN_PASSWORD}' | base64 -d)
-
-echo "Username length: ${#KC_USER}"
-echo "Password length: ${#KC_PASS}"
-
-if [[ -z "$KC_USER" || -z "$KC_PASS" ]]; then
-    echo "ERROR: Missing Keycloak credentials"
-    exit 1
-fi
-
-printf '%s\n' "$KC_PASS" |
-kubectl exec -i -n "$NS" keycloak-0 -c keycloak -- \
-sh -ec '
-IFS= read -r KC_CLI_PASSWORD
-export KC_CLI_PASSWORD
-/opt/keycloak/bin/kcadm.sh config credentials \
---server http://127.0.0.1:8080/auth \
---realm master \
---user "$1"
-' sh "$KC_USER"
-
-echo "========== CHECK RUNAI CLIENT =========="
-
-kubectl exec -n "$NS" keycloak-0 -c keycloak -- \
-/opt/keycloak/bin/kcadm.sh get clients \
--r runai -q clientId=runai \
---fields id,clientId,publicClient
-)
-```
-
-Kết quả mong đợi:
-
-```text
-Logging into http://127.0.0.1:8080/auth as user admin of realm master
-```
-
-```json
-[
-  {
-    "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    "clientId": "runai",
-    "publicClient": false
-  }
-]
-```
-
-## 3. Sau khi login thành công
-
-Quay lại `ipdb>` và nhập từng dòng:
+Nhập lần lượt từng dòng tại `ipdb>`:
 
 ```python
-!import os,json,subprocess
+!import os, runpy
 ```
 
 ```python
-!kc = ["kubectl","--kubeconfig","/root/.kube/config-default","exec","-n","runai-backend","keycloak-0","-c","keycloak","--","/opt/keycloak/bin/kcadm.sh","get"]
+!helper = runpy.run_path("/root/temp/runai/runai_oidc_start.py")
 ```
 
 ```python
-!cid = json.loads(subprocess.check_output(kc+["clients","-r","runai","-q","clientId=runai","--fields","id,clientId"],text=True))[0]["id"]
+!exec("try:\n    os.environ['RUNAI_OIDC_CLIENT_SECRET'] = helper['lookup']()\nexcept SystemExit as e:\n    print(e)")
 ```
 
-```python
-!os.environ["RUNAI_OIDC_CLIENT_SECRET"] = json.loads(subprocess.check_output(kc+["clients/"+cid+"/client-secret","-r","runai"],text=True))["value"]
-```
+Kiểm tra:
 
 ```python
 p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
 ```
 
-Nếu trả về `True` thì `exit` và chọn `r` để Retry.
+Phải trả về `True`.
 
-**Anh chạy bước 1 và 2 trước.** Nếu vẫn lỗi thì gửi mình output, không cần gửi bất kỳ giá trị password hoặc client secret nào. Giữ nguyên screen đang chạy setup.
+### Bước 3. Kiểm tra đúng stage
+
+```python
+p type(self).__name__
+```
+
+```python
+p install_type
+```
+
+```python
+p hasattr(self, "_create_cluster")
+```
+
+Cần xác nhận đang ở stage tạo cluster, `install_type` là `self-hosted` và dòng cuối là `True`.
+
+### Bước 4. Chạy lại stage ngay trong Debug
+
+Nếu đúng các điều kiện trên và lần chạy hiện tại chưa tạo cluster thành công, nhập **một lần**:
+
+```python
+!self.run()
+```
+
+Lệnh này sẽ thực sự gọi lại quá trình lấy token và tạo cluster.
+
+Sau đó kiểm tra:
+
+```python
+p bool(self.state["runai_user_token"])
+```
+
+```python
+p bool(self.state["runai_cluster_id"])
+```
+
+```python
+p self.state["runai_version"]
+```
+
+Kết quả mong đợi:
+
+```text
+True
+True
+'2.26.81'
+```
+
+### Bước 5. Thoát Debug
+
+**Chỉ khi cả ba giá trị trên đã có**, nhập:
+
+```python
+continue
+```
+
+Nếu quay lại menu wizard, chưa chọn Retry ngay vì vừa chạy tạo cluster thủ công thành công.
+
+**Lưu ý:** Mình đã đối chiếu source của stage tạo cluster, nhưng chưa xác minh được chính xác cách phiên bản `stagerunner.py` hiện tại xử lý `continue`. Vì vậy, để chắc chắn nhất, anh chạy đến hết bước 4 rồi gửi mình ảnh kết quả trước khi thoát Debug. Đừng in trực tiếp giá trị token hoặc client secret.
