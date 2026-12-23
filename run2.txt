@@ -1,0 +1,112 @@
+root@dgx2-bcm-hn01a:~/temp# python3 runai_nfs_check.py
+Context: kubernetes-admin@kubernetes Node: dgx2-k8s-mt03 Test: pg-fscheck-a9093db4aa
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Original volume: pvc-3d817aec-55d7-4b34-91fc-15b5504be15d NFS: ['nfs', 'gpu-share:/dgx/cmshared']
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-e2735973-cadb-4e14-a908-bda9efad6cfb_runai-backend_pg-fscheck-a9093db4aa-scratch 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Verified temporary PV: pvc-e2735973-cadb-4e14-a908-bda9efad6cfb
+2026-12-23T14:12:30.408076477+07:00 running bootstrap script ... ok
+2026-12-23T14:12:31.266936496+07:00 2026-12-23 07:12:31.266 UTC [55] FATAL:  unexpected data beyond EOF in block 8 of relation base/1/1247
+2026-12-23T14:12:31.266995799+07:00 2026-12-23 07:12:31.266 UTC [55] HINT:  This has been seen to occur with buggy kernels; consider updating your system.
+2026-12-23T14:12:31.580229226+07:00 initdb: removing contents of data directory "/bitnami/postgresql/data"
+2026-12-23T14:12:32.534717371+07:00 performing post-bootstrap initialization ...
+RESULT: EOF reproduced on the test volume. Check the PV mapping above.
+TYPE      REASON             MESSAGE
+Warning   FailedScheduling   0/9 nodes are available: waiting for ephemeral volume controller to create the persistentvolumeclaim "pg-fscheck-a9093db4aa-scratch". not found
+Normal    Scheduled          Successfully assigned runai-backend/pg-fscheck-a9093db4aa to dgx2-k8s-mt03
+Normal    Pulled             Container image "nvcr.io/nvidia/runai/postgresql:2.26.81" already present on machine and can be accessed by the pod
+Normal    Created            Container created
+Normal    Started            Container started
+pod "pg-fscheck-a9093db4aa" deleted from runai-backend namespace
+Ephemeral PVC absent: pg-fscheck-a9093db4aa-scratch
+STOP: PostgreSQL exited before readiness
+root@dgx2-bcm-hn01a:~/temp# python3 runai_nfs_check.py --subpath
+Context: kubernetes-admin@kubernetes Node: dgx2-k8s-mt03 Test: pg-fscheck-a26c98eb2a
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Original volume: pvc-3d817aec-55d7-4b34-91fc-15b5504be15d NFS: ['nfs', 'gpu-share:/dgx/cmshared']
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-c510f0c6-1e67-4815-bf06-57b0ef8dea83_runai-backend_pg-fscheck-a26c98eb2a-scratch 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Verified temporary PV: pvc-c510f0c6-1e67-4815-bf06-57b0ef8dea83
+2026-12-23T14:13:03.874460854+07:00 running bootstrap script ... ok
+2026-12-23T14:13:04.746753943+07:00 2026-12-23 07:13:04.746 UTC [55] FATAL:  unexpected data beyond EOF in block 8 of relation base/1/1247
+2026-12-23T14:13:04.746823215+07:00 2026-12-23 07:13:04.746 UTC [55] HINT:  This has been seen to occur with buggy kernels; consider updating your system.
+2026-12-23T14:13:05.036350368+07:00 initdb: removing contents of data directory "/bitnami/postgresql/data"
+2026-12-23T14:13:05.893121686+07:00 performing post-bootstrap initialization ...
+RESULT: EOF reproduced on the test volume. Check the PV mapping above.
+TYPE      REASON             MESSAGE
+Warning   FailedScheduling   0/9 nodes are available: waiting for ephemeral volume controller to create the persistentvolumeclaim "pg-fscheck-a26c98eb2a-scratch". not found
+Normal    Scheduled          Successfully assigned runai-backend/pg-fscheck-a26c98eb2a to dgx2-k8s-mt03
+Normal    Pulled             Container image "nvcr.io/nvidia/runai/postgresql:2.26.81" already present on machine and can be accessed by the pod
+Normal    Created            Container created
+Normal    Started            Container started
+pod "pg-fscheck-a26c98eb2a" deleted from runai-backend namespace
+Ephemeral PVC absent: pg-fscheck-a26c98eb2a-scratch
+STOP: PostgreSQL exited before readiness
+root@dgx2-bcm-hn01a:~/temp# python3 runai_nfs_check.py --node dgx2-k8s-mt01
+Context: kubernetes-admin@kubernetes Node: dgx2-k8s-mt01 Test: pg-fscheck-630951cbb6
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+HOST dgx2-k8s-mt01 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Original volume: pvc-3d817aec-55d7-4b34-91fc-15b5504be15d NFS: ['nfs', 'gpu-share:/dgx/cmshared']
+HOST dgx2-k8s-mt01 /cm/shared/apps/kubernetes/default/var/volumes/pvc-ded8b019-9eba-49b0-ad03-8e12dccc0132_runai-backend_pg-fscheck-630951cbb6-scratch 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Verified temporary PV: pvc-ded8b019-9eba-49b0-ad03-8e12dccc0132
+2026-12-23T14:15:43.439791099+07:00 running bootstrap script ... ok
+2026-12-23T14:15:44.188867162+07:00 2026-12-23 07:15:44.188 UTC [55] FATAL:  unexpected data beyond EOF in block 8 of relation base/1/1247
+2026-12-23T14:15:44.188916627+07:00 2026-12-23 07:15:44.188 UTC [55] HINT:  This has been seen to occur with buggy kernels; consider updating your system.
+2026-12-23T14:15:44.478688215+07:00 initdb: removing contents of data directory "/bitnami/postgresql/data"
+2026-12-23T14:15:45.282537033+07:00 performing post-bootstrap initialization ...
+RESULT: EOF reproduced on the test volume. Check the PV mapping above.
+TYPE      REASON             MESSAGE
+Warning   FailedScheduling   0/9 nodes are available: waiting for ephemeral volume controller to create the persistentvolumeclaim "pg-fscheck-630951cbb6-scratch". not found
+Normal    Scheduled          Successfully assigned runai-backend/pg-fscheck-630951cbb6 to dgx2-k8s-mt01
+Normal    Pulling            Pulling image "nvcr.io/nvidia/runai/postgresql:2.26.81"
+Normal    Pulled             Successfully pulled image "nvcr.io/nvidia/runai/postgresql:2.26.81" in 10.641s (10.641s including waiting). Image size: 137024000 bytes.
+Normal    Created            Container created
+Normal    Started            Container started
+pod "pg-fscheck-630951cbb6" deleted from runai-backend namespace
+Ephemeral PVC absent: pg-fscheck-630951cbb6-scratch
+STOP: PostgreSQL exited before readiness
+root@dgx2-bcm-hn01a:~/temp#
+root@dgx2-bcm-hn01a:~/temp# python3 runai_nfs_check.py --node dgx2-k8s-mt02
+Context: kubernetes-admin@kubernetes Node: dgx2-k8s-mt02 Test: pg-fscheck-0c879c1663
+HOST dgx2-k8s-mt03 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+HOST dgx2-k8s-mt02 /cm/shared/apps/kubernetes/default/var/volumes/pvc-3d817aec-55d7-4b34-91fc-15b5504be15d_runai-backend_data-runai-backend-postgresql-0 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Original volume: pvc-3d817aec-55d7-4b34-91fc-15b5504be15d NFS: ['nfs', 'gpu-share:/dgx/cmshared']
+HOST dgx2-k8s-mt02 /cm/shared/apps/kubernetes/default/var/volumes/pvc-bdf52217-1560-4f23-bfe3-f0b0d73e12e1_runai-backend_pg-fscheck-0c879c1663-scratch 6.8.0-149-generic
+nfs    gpu-share:/dgx/cmshared rw,relatime,vers=3,rsize=32768,wsize=32768,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=10.64.105.72,mountvers=3,mountport=2049,mountproto=udp,local_lock=none,addr=10.64.105.72
+Verified temporary PV: pvc-bdf52217-1560-4f23-bfe3-f0b0d73e12e1
+2026-12-23T14:15:30.999230263+07:00 running bootstrap script ... ok
+2026-12-23T14:15:31.770644335+07:00 2026-12-23 07:15:31.770 UTC [55] FATAL:  unexpected data beyond EOF in block 8 of relation base/1/1247
+2026-12-23T14:15:31.770693159+07:00 2026-12-23 07:15:31.770 UTC [55] HINT:  This has been seen to occur with buggy kernels; consider updating your system.
+2026-12-23T14:15:32.075774468+07:00 initdb: removing contents of data directory "/bitnami/postgresql/data"
+2026-12-23T14:15:32.966375875+07:00 performing post-bootstrap initialization ...
+RESULT: EOF reproduced on the test volume. Check the PV mapping above.
+TYPE      REASON             MESSAGE
+Warning   FailedScheduling   0/9 nodes are available: waiting for ephemeral volume controller to create the persistentvolumeclaim "pg-fscheck-0c879c1663-scratch". not found
+Normal    Scheduled          Successfully assigned runai-backend/pg-fscheck-0c879c1663 to dgx2-k8s-mt02
+Normal    Pulling            Pulling image "nvcr.io/nvidia/runai/postgresql:2.26.81"
+Normal    Pulled             Successfully pulled image "nvcr.io/nvidia/runai/postgresql:2.26.81" in 10.654s (10.655s including waiting). Image size: 137024000 bytes.
+Normal    Created            Container created
+Normal    Started            Container started
+pod "pg-fscheck-0c879c1663" deleted from runai-backend namespace
+Ephemeral PVC absent: pg-fscheck-0c879c1663-scratch
+STOP: PostgreSQL exited before readiness
+root@dgx2-bcm-hn01a:~/temp# python3 runai_nfs_check.py --local
+Context: kubernetes-admin@kubernetes Node: dgx2-k8s-mt03 Test: pg-fscheck-d8e124d317
+Image ID: nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
+Filesystem     Type 1024-blocks     Used Available Capacity Mounted on
+/dev/sda2      xfs    209506356 22848492 186657864      11% /bitnami/postgresql
+PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.5.0, 64-bit
+on
+on
+SELECT 20000
+20000|200010000
+RESULT: PASS LOCAL dgx2-k8s-mt03 volume root initdb + SQL write/read
+pod "pg-fscheck-d8e124d317" deleted from runai-backend namespace
+root@dgx2-bcm-hn01a:~/temp#
