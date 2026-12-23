@@ -1,41 +1,50 @@
 {
-ssh dgx2-k8s-mt03 'unshare --mount --propagation private bash -s' <<'EOF'
+HOST=runai-v2.misaonline.vpnlocal
+URL="https://${HOST}/auth/realms/runai"
+NS=runai-backend
 
-echo "========== HOST =========="
-hostname
-uname -r
+echo "========== 01. DNS =========="
+getent ahostsv4 "$HOST"
 
-echo "========== CURRENT CONFIG =========="
-findmnt -T /cm/shared
-grep -Ev '^[[:space:]]*(#|$)' /etc/nfsmount.conf
+echo "========== 02. PROXY =========="
+env | grep -iE '^no_proxy='
+env | grep -iE '^(http|https|all)_proxy=' | cut -d= -f1
 
-T=$(mktemp -d /mnt/nfs-test-XXXXXX) || exit 1
+echo "========== 03. OIDC DEFAULT =========="
+curl -ksS --max-time 10 \
+  -o /dev/null \
+  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
+  "$URL/.well-known/openid-configuration"
 
-trap 'umount "$T" 2>/dev/null; rmdir "$T" 2>/dev/null' EXIT
+echo "========== 04. OIDC NO PROXY =========="
+curl -ksS --noproxy '*' --max-time 10 \
+  -o /dev/null \
+  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
+  "$URL/.well-known/openid-configuration"
 
-for VER in 4.1 4.2 4.0
-do
-    echo "========== TEST NFS $VER =========="
+echo "========== 05. TOKEN DEFAULT =========="
+curl -ksS --max-time 10 -i \
+  -d '' \
+  "$URL/protocol/openid-connect/token" |
+  grep -vi '^set-cookie:' | head -c 1200
 
-    if timeout 30 mount -v -t nfs \
-        -o ro,nfsvers=$VER,hard,proto=tcp,retry=0 \
-        10.64.105.72:/dgx/cmshared "$T"
-    then
-        echo "MOUNT NFS $VER PASS"
+echo
+echo "========== 06. TOKEN NO PROXY =========="
+curl -ksS --noproxy '*' --max-time 10 -i \
+  -d '' \
+  "$URL/protocol/openid-connect/token" |
+  grep -vi '^set-cookie:' | head -c 1200
 
-        findmnt -T "$T" -o TARGET,SOURCE,FSTYPE,OPTIONS
-        timeout 10 df -hT "$T"
-        timeout 10 ls -ldn "$T" "$T/apps" "$T/apps/kubernetes"
+echo
+echo "========== 07. KEYCLOAK ERROR =========="
+kubectl logs -n "$NS" keycloak-0 -c keycloak \
+  --since=15m |
+  grep -Ei 'LOGIN_ERROR|invalid_client|invalid_grant|forbidden|https required|ssl_required|client_not_found' |
+  tail -20
 
-        umount "$T" || exit 1
-    else
-        echo "MOUNT NFS $VER FAILED"
-        mountpoint -q "$T" && exit 1
-    fi
-done
+echo "========== 08. GATEWAY =========="
+kubectl get gateway -A
+kubectl get httproute -A | grep -Ei 'runai|keycloak'
+kubectl get ingress -A | grep -Ei 'runai|keycloak'
 
-echo "========== ORIGINAL MOUNT =========="
-findmnt -T /cm/shared
-
-EOF
-} 2>&1 | tee /root/nfs-version-test.log
+} 2>&1 | tee /root/runai-403-check.log
