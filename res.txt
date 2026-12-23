@@ -1,41 +1,48 @@
 {
-for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+echo "========== 01. START ETCD =========="
+
+for n in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
 do
-
-echo "========== $NODE =========="
-
-ssh "$NODE" '
-echo "----- ETCD ERROR -----"
-
-journalctl -u etcd -b --no-pager -o cat |
-grep -E "discovery failed|creating peer listener failed|failed to start etcd|fatal" |
-tail -8
-
-echo "----- ETCD CERTIFICATE -----"
-
-ls -lah /etc/kubernetes/pki/default/etcd/
-
-echo "----- CLIENT CERTIFICATE -----"
-
-ls -lah /etc/kubernetes/pki/default/apiserver-etcd*
-
-echo "----- ETCD CONFIG -----"
-
-grep -E "cert-file|key-file|ca-file|initial-cluster" \
-/cm/local/apps/etcd/var/etc/etcd.conf
-
-echo "----- SERVICE USER -----"
-
-systemctl show etcd -p User -p Group
-
-echo "----- ETCD STATUS -----"
-
-systemctl is-active etcd
-
-echo "----- ETCD PORT -----"
-
-ss -lntp | grep -E "2379|2380"
-'
-
+    cmsh -c "device; use $n; services; start etcd" &
 done
-} 2>&1 | tee /root/etcd-rootcause.log
+wait
+
+echo "========== 02. WAIT 10 SECONDS =========="
+
+sleep 10
+
+echo "========== 03. SERVICE STATUS =========="
+
+for n in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+do
+    echo "========== $n =========="
+
+    ssh "$n" '
+        systemctl is-active etcd
+        ss -lntp | grep -E "2379|2380"
+        journalctl -u etcd --since "2 minutes ago" \
+        --no-pager -o cat |
+        grep -Ei "error|fatal|leader|ready|elected" |
+        tail -10
+    '
+done
+
+echo "========== 04. ETCD MODULE =========="
+
+source /etc/profile.d/modules.sh
+module load etcd/kube-default
+
+echo "========== 05. WIZARD HEALTH CHECK =========="
+
+etcdctl endpoint health -w table
+
+echo "========== 06. ALL ENDPOINTS =========="
+
+export ETCDCTL_ENDPOINTS="https://10.64.105.103:2379,https://10.64.105.104:2379,https://10.64.105.105:2379"
+
+etcdctl endpoint status -w table
+etcdctl endpoint health -w table
+etcdctl member list -w table
+etcdctl alarm list
+
+} 2>&1 | tee /root/etcd-start-check.log
