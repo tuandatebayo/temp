@@ -1,84 +1,64 @@
 {
-NS=runai-backend
+echo "========== 01. HOSTNAME =========="
+hostname
+uname -r
+date
 
-kubectl get pod runai-backend-postgresql-0 -n "$NS" -o json |
-python3 -c '
-import json,sys,secrets
+echo "========== 02. CURRENT NFS MOUNT =========="
+findmnt -T /cm/shared -o TARGET,SOURCE,FSTYPE,OPTIONS
 
-src=json.load(sys.stdin)["spec"]
-c=next(x for x in src["containers"] if x["name"]=="postgresql")
+echo "========== 03. ALL NFS MOUNTS =========="
+findmnt -t nfs,nfs4
 
-pod={
- "apiVersion":"v1",
- "kind":"Pod",
- "metadata":{
-   "name":"pg-local-test-v3",
-   "namespace":"runai-backend"
- },
- "spec":{
-   "nodeSelector":{
-     "kubernetes.io/hostname":"dgx2-k8s-mt03"
-   },
-   "serviceAccountName":src["serviceAccountName"],
-   "imagePullSecrets":src.get("imagePullSecrets",[]),
-   "automountServiceAccountToken":False,
-   "restartPolicy":"Never",
-   "tolerations":src.get("tolerations",[]),
-   "securityContext":{"fsGroup":1001},
-   "containers":[{
-     "name":"postgresql",
-     "image":c["image"],
-     "imagePullPolicy":"IfNotPresent",
-     "securityContext":c["securityContext"],
-     "env":[
-       {"name":"BITNAMI_DEBUG","value":"true"},
-       {"name":"POSTGRESQL_USERNAME","value":"user"},
-       {"name":"POSTGRESQL_PASSWORD","value":secrets.token_hex(24)},
-       {"name":"POSTGRESQL_POSTGRES_PASSWORD","value":secrets.token_hex(24)},
-       {"name":"POSTGRESQL_DATABASE","value":"backend"},
-       {"name":"POSTGRESQL_VOLUME_DIR","value":"/bitnami/postgresql"},
-       {"name":"PGDATA","value":"/bitnami/postgresql/data"}
-     ],
-     "readinessProbe":{
-       "exec":{"command":["pg_isready","-U","user","-d","backend","-h","127.0.0.1"]},
-       "initialDelaySeconds":10,
-       "periodSeconds":5,
-       "timeoutSeconds":3,
-       "successThreshold":2
-     },
-     "volumeMounts":[
-       {"name":"pgdata","mountPath":"/bitnami/postgresql"}
-     ]
-   }],
-   "volumes":[{"name":"pgdata","emptyDir":{}}]
- }
-}
+echo "========== 04. KERNEL MOUNT OPTIONS =========="
+grep ' /cm/shared ' /proc/mounts
 
-print(json.dumps(pod))
-' | kubectl create -f -
+echo "========== 05. NFSSTAT =========="
+nfsstat -m
 
-echo "========== WAIT POSTGRES =========="
+echo "========== 06. FSTAB =========="
+grep -E 'cm/shared|gpu-share|10.64.105.72' /etc/fstab
 
-kubectl wait -n "$NS" \
---for=condition=Ready pod/pg-local-test-v3 \
---timeout=90s
+echo "========== 07. NFS CLIENT CONFIG =========="
+grep -Ev '^[[:space:]]*(#|$)' /etc/nfsmount.conf
 
-echo "========== POSTGRES LOG =========="
+echo "========== 08. SYSTEMD MOUNT =========="
+systemctl cat cm-shared.mount
 
-kubectl logs -n "$NS" pg-local-test-v3 --tail=100
+echo "========== 09. BCM HEADNODE FSMOUNTS =========="
+cmsh -c "device use $(hostname -s); fsmounts; list"
 
-echo "========== POD STATUS =========="
+echo "========== 10. BCM SHARED DETAIL =========="
+cmsh -c "device use $(hostname -s); fsmounts; use /cm/shared; show"
 
-kubectl get pod -n "$NS" pg-local-test-v3 -o wide
+echo "========== 11. BCM CATEGORY =========="
+cmsh -c "category; list"
 
-echo "========== DATABASE CHECK =========="
+echo "========== 12. K8S MASTER FSMOUNTS =========="
+for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+do
+    echo "----- $NODE -----"
+    cmsh -c "device use $NODE; fsmounts; list"
+done
 
-kubectl exec -n "$NS" pg-local-test-v3 -- \
-pg_isready -U user -d backend -h 127.0.0.1
+echo "========== 13. NFS MOUNTSTATS =========="
+mountstats /cm/shared
 
-echo "========== FILESYSTEM =========="
+echo "========== 14. NFS SERVER PROTOCOL =========="
+rpcinfo -p 10.64.105.72
 
-kubectl exec -n "$NS" pg-local-test-v3 -- \
-df -hT /bitnami/postgresql
+echo "========== 15. NFS EXPORT LIST =========="
+showmount -e 10.64.105.72
 
-} 2>&1 | tee /root/pg-local-test-v3.log
+echo "========== 16. DNS RESOLUTION =========="
+getent hosts gpu-share
+
+echo "========== 17. NETWORK ROUTE =========="
+ip route get 10.64.105.72
+
+echo "========== 18. NFS KERNEL ERRORS =========="
+journalctl -k --since "24 hours ago" --no-pager |
+grep -Ei 'nfs|rpc|stale|not responding|I/O error' |
+tail -80
+
+} 2>&1 | tee /root/bcm-nfs-full-check.log
