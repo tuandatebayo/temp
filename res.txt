@@ -1,48 +1,45 @@
 {
-echo "========== 01. START ETCD =========="
+NS=runai-backend
+POD=runai-backend-postgresql-0
+PVC=data-runai-backend-postgresql-0
+PV=$(kubectl get pvc -n "$NS" "$PVC" -o jsonpath='{.spec.volumeName}')
 
-for n in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
-do
-    cmsh -c "device; use $n; services; start etcd" &
-done
-wait
+echo "========== 01. POD STATUS =========="
+kubectl get pods -n "$NS" -o wide
 
-echo "========== 02. WAIT 10 SECONDS =========="
+echo "========== 02. POSTGRES PREVIOUS LOG =========="
+kubectl logs -n "$NS" "$POD" -c postgresql --previous --timestamps
 
-sleep 10
+echo "========== 03. POSTGRES CURRENT LOG =========="
+kubectl logs -n "$NS" "$POD" -c postgresql --timestamps
 
-echo "========== 03. SERVICE STATUS =========="
+echo "========== 04. STORAGE CLASS =========="
+kubectl get sc
 
-for n in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
-do
-    echo "========== $n =========="
+echo "========== 05. PVC =========="
+kubectl get pvc -n "$NS" -o wide
 
-    ssh "$n" '
-        systemctl is-active etcd
-        ss -lntp | grep -E "2379|2380"
-        journalctl -u etcd --since "2 minutes ago" \
-        --no-pager -o cat |
-        grep -Ei "error|fatal|leader|ready|elected" |
-        tail -10
-    '
-done
+echo "========== 06. PV DETAIL =========="
+if [ -n "$PV" ]; then
+    kubectl describe pv "$PV"
+fi
 
-echo "========== 04. ETCD MODULE =========="
+echo "========== 07. SECURITY CONTEXT =========="
+kubectl get pod -n "$NS" "$POD" \
+-o jsonpath='{.spec.securityContext}{"\n"}{.spec.containers[0].securityContext}{"\n"}'
 
-source /etc/profile.d/modules.sh
-module load etcd/kube-default
+echo "========== 08. KEYCLOAK =========="
+kubectl logs -n "$NS" keycloak-0 \
+--all-containers --tail=50
 
-echo "========== 05. WIZARD HEALTH CHECK =========="
+echo "========== 09. EVENTS =========="
+kubectl get events -n "$NS" \
+--sort-by=.metadata.creationTimestamp | tail -40
 
-etcdctl endpoint health -w table
+echo "========== 10. HELM =========="
+helm list -n "$NS" -a
 
-echo "========== 06. ALL ENDPOINTS =========="
+echo "========== 11. NODE STORAGE =========="
+ssh dgx2-k8s-mt03 'df -hT; df -i; findmnt -t lustre,nfs,nfs4'
 
-export ETCDCTL_ENDPOINTS="https://10.64.105.103:2379,https://10.64.105.104:2379,https://10.64.105.105:2379"
-
-etcdctl endpoint status -w table
-etcdctl endpoint health -w table
-etcdctl member list -w table
-etcdctl alarm list
-
-} 2>&1 | tee /root/etcd-start-check.log
+} 2>&1 | tee /root/runai-postgresql-check.log
