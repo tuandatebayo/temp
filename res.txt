@@ -1,18 +1,56 @@
 {
-echo "========== HOSTNAME =========="
-hostname
+for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+do
 
-echo "========== DISK =========="
-lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL,SERIAL
+echo "========== $NODE =========="
 
-echo "========== PCI MAPPING =========="
-ls -l /dev/disk/by-path/ | grep 'nvme' | grep -v part
+ssh "$NODE" 'bash -s' <<'EOF'
 
-echo "========== RAID =========="
-cat /proc/mdstat
+echo "===== 01. ETCD ERROR ====="
 
-echo "========== RAID DETAIL =========="
-for md in md0 md1 md2; do
-    mdadm --detail /dev/$md
+journalctl -u etcd -b -n 100 --no-pager -o cat |
+grep -Ei 'fatal|error|failed' | tail -15
+
+echo "===== 02. ETCD CONFIG ====="
+
+cat /cm/local/apps/etcd/var/etc/etcd.conf
+
+echo "===== 03. CERTIFICATES ====="
+
+ls -lah /etc/kubernetes/pki/default/
+ls -lah /etc/kubernetes/pki/default/etcd/
+
+echo "===== 04. SERVICE USER ====="
+
+systemctl show etcd -p User -p Group
+
+echo "===== 05. PERMISSION ====="
+
+P=/etc/kubernetes/pki/default
+
+for FILE in \
+"$P/etcd/ca.crt" \
+"$P/etcd/etcd-member.crt" \
+"$P/etcd/etcd-member.key" \
+"$P/apiserver-etcd-client.crt" \
+"$P/apiserver-etcd-client.key"
+do
+    if [ ! -e "$FILE" ]; then
+        echo "MISSING: $FILE"
+    elif runuser -u etcd -- test -r "$FILE"; then
+        echo "READABLE: $FILE"
+    else
+        echo "PERMISSION DENIED: $FILE"
+        namei -l "$FILE"
+    fi
 done
-} 2>&1 | tee /tmp/dgx-disk-check.log
+
+echo "===== 06. ETCD DATA ====="
+
+ls -ld /var/lib/etcd
+du -sh /var/lib/etcd
+
+EOF
+
+done
+} 2>&1 | tee /root/etcd-cert-debug.log
