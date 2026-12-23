@@ -1,42 +1,116 @@
-{
-ssh dgx2-k8s-mt03 'bash -s' <<'EOF'
+bash <<'HEAD'
+set -Eeuo pipefail
+umask 077
 
-echo "========== 01. DISK =========="
-df -hT /var
-df -ih /var
+exec > >(tee "/root/mt03-space-$(date +%Y%m%d-%H%M%S).log") 2>&1
 
-echo "========== 02. VAR USAGE =========="
-du -xhd1 /var 2>/dev/null | sort -hr
+ssh -T -o BatchMode=yes -o ConnectTimeout=8 \
+root@dgx2-k8s-mt03 'bash -se' <<'MT03'
 
-echo "========== 03. VAR LIB =========="
-du -xhd1 /var/lib 2>/dev/null | sort -hr | head -20
+set -Eeuo pipefail
+umask 077
 
-echo "========== 04. VAR LOG =========="
-du -xhd1 /var/log 2>/dev/null | sort -hr | head -20
+trap 'echo "STOP MT03 line $LINENO"' ERR
 
-echo "========== 05. JOURNAL =========="
-journalctl --disk-usage
-du -sh /var/log/journal /run/log/journal 2>/dev/null
+test "$(hostname -s)" = dgx2-k8s-mt03
 
-echo "========== 06. LARGE LOG FILES =========="
-find /var/log -xdev -type f -size +20M \
-    -printf "%s %p\n" | sort -rn | head -30 |
-    numfmt --field=1 --to=iec
+echo "========== 01. BEFORE =========="
 
-echo "========== 07. CACHE =========="
-du -xhd1 /var/cache 2>/dev/null | sort -hr
+df -h /var /local
 
-echo "========== 08. ETCD DATABASE =========="
-du -sh /var/lib/etcd
-du -sh /var/lib/etcd/member/*
-ls -lh /var/lib/etcd/member/snap/db
+if (( $(df -Pk /var | awk 'END{print $4}') > 1048576 )); then
+    echo "Already enough space"
+    exit 0
+fi
 
-echo "========== 09. DELETED OPEN FILES =========="
-command -v lsof >/dev/null &&
-    lsof +L1 2>/dev/null | grep /var | head -20
+echo "========== 02. VERIFY STORAGE =========="
 
-echo "========== 10. STORAGE =========="
-lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
+mountpoint -q /local
 
-EOF
-} 2>&1 | tee /root/mt03-disk-check.log
+test "$(stat -c %d /var)" != "$(stat -c %d /local)"
+
+systemctl is-active rsyslog
+
+command -v fuser
+
+cd /var/log
+
+test -f syslog
+test ! -L syslog
+test "$(stat -c %h syslog)" = 1
+
+free=$(df -PB1 /local | awk 'END{print $4}')
+
+test "$free" -gt "$(( $(stat -c %s syslog) + 268435456 ))"
+
+echo "========== 03. ROTATE SYSLOG =========="
+
+dst=$(mktemp -d /local/mt03-syslog-XXXXXXXX)
+
+old="/var/log/syslog.mt03-${dst##*-}"
+
+echo "OLD=$old"
+echo "BACKUP=$dst/syslog"
+
+test ! -e "$old"
+
+cp -a --attributes-only syslog "$old.new"
+
+mv -T syslog "$old"
+mv -nT "$old.new" syslog
+
+systemctl kill -s HUP rsyslog.service
+
+echo "========== 04. VERIFY NEW SYSLOG =========="
+
+tag="mt03-rotate-$(date +%s)-$$"
+
+logger -p user.notice -t recovery "$tag"
+
+for i in {1..15}; do
+    if grep -Fq "$tag" syslog && ! fuser -s "$old"; then
+        break
+    fi
+    sleep 1
+done
+
+grep -Fq "$tag" syslog
+
+if fuser -s "$old"; then
+    echo "Old file still open"
+    exit 1
+fi
+
+echo "========== 05. BACKUP SYSLOG =========="
+
+cp -a "$old" "$dst/syslog"
+
+sync -f "$dst/syslog"
+
+cmp "$old" "$dst/syslog"
+
+echo "BACKUP VERIFIED"
+
+if fuser -s "$old"; then
+    exit 1
+fi
+
+unlink "$old"
+
+echo "========== 06. AFTER =========="
+
+df -h /var /local
+
+ls -lh "$dst/syslog"
+
+test "$(df -Pk /var | awk 'END{print $4}')" -gt 1048576
+
+echo "DISK SPACE PASS"
+
+MT03
+
+echo "========== 07. ETCD RECOVERY CHECK =========="
+
+python3 /root/BCM11_ETCD_DGX2_v2.py --check
+
+HEAD
