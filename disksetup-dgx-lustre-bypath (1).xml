@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<diskSetup>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:a6:00.0-nvme-1</blockdev>
+    <partition id="efi" partitiontype="esp">
+      <size>100M</size>
+      <type>linux</type>
+      <filesystem>fat</filesystem>
+      <mountPoint>/boot/efi</mountPoint>
+      <mountOptions>defaults,noatime,nodiratime</mountOptions>
+    </partition>
+    <partition id="boot1">
+      <size>4G</size>
+      <type>linux raid</type>
+    </partition>
+    <partition id="slash1">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:a7:00.0-nvme-1</blockdev>
+    <partition id="efi2" partitiontype="esp">
+      <size>100M</size>
+      <type>linux</type>
+      <filesystem>fat</filesystem>
+    </partition>
+    <partition id="boot2">
+      <size>4G</size>
+      <type>linux raid</type>
+    </partition>
+    <partition id="slash2">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:4d:00.0-nvme-1</blockdev>
+    <partition id="raid1">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:4e:00.0-nvme-1</blockdev>
+    <partition id="raid2">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:cd:00.0-nvme-1</blockdev>
+    <partition id="raid3">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:4f:00.0-nvme-1</blockdev>
+    <partition id="raid4">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:50:00.0-nvme-1</blockdev>
+    <partition id="raid5">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:ce:00.0-nvme-1</blockdev>
+    <partition id="raid6">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:cf:00.0-nvme-1</blockdev>
+    <partition id="raid7">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <device>
+    <blockdev>/dev/disk/by-path/pci-0000:d0:00.0-nvme-1</blockdev>
+    <partition id="raid8">
+      <size>max</size>
+      <type>linux raid</type>
+    </partition>
+  </device>
+  <raid id="boot">
+    <member>boot1</member>
+    <member>boot2</member>
+    <level>1</level>
+    <filesystem>ext2</filesystem>
+    <mountPoint>/boot</mountPoint>
+    <mountOptions>defaults,noatime,nodiratime</mountOptions>
+  </raid>
+
+  <raid id="slash">
+    <member>slash1</member>
+    <member>slash2</member>
+    <level>1</level>
+    <filesystem>ext4</filesystem>
+    <mountPoint>/</mountPoint>
+    <mountOptions>defaults,noatime,nodiratime</mountOptions>
+  </raid>
+  <raid id="raid">
+    <member>raid1</member>
+    <member>raid2</member>
+    <member>raid3</member>
+    <member>raid4</member>
+    <member>raid5</member>
+    <member>raid6</member>
+    <member>raid7</member>
+    <member>raid8</member>
+    <level>0</level>
+    <filesystem>ext4</filesystem>
+    <mountPoint>/raid</mountPoint>
+    <mountOptions>defaults,noatime,nodiratime</mountOptions>
+  </raid>
+</diskSetup>
