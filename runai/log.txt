@@ -1,83 +1,103 @@
-Đúng rồi anh, terminal cũ vẫn giữ biến môi trường trước khi sửa `proxy.sh`. **Không cần chạy lại từ đầu, có thể cập nhật trực tiếp trong wizard đang chạy.**
+DNS đã phân giải đúng, nhưng **kết nối mạng tới IP MetalLB đang có dấu hiệu bất thường**.
 
-### Bước 1. Vào Debug
-
-Tại menu lỗi 403, chọn `d`.
-
-### Bước 2. Cập nhật NO_PROXY trực tiếp
-
-Tại `ipdb>` nhập lần lượt:
-
-```python
-!import os, requests
-```
-
-```python
-!os.environ["no_proxy"] = os.environ.get("no_proxy","") + ",.misaonline.vpnlocal,10.64.105.106"
-```
-
-```python
-!os.environ["NO_PROXY"] = os.environ.get("NO_PROXY","") + ",.misaonline.vpnlocal,10.64.105.106"
-```
-
-### Bước 3. Kiểm tra
-
-```python
-p not bool(requests.utils.get_environ_proxies("https://runai-v2.misaonline.vpnlocal"))
-```
-
-Phải trả về `True`.
-
-```python
-p requests.get("https://runai-v2.misaonline.vpnlocal/auth/realms/runai/.well-known/openid-configuration",verify=False,timeout=10).status_code
-```
-
-Phải trả về `200`.
-
-```python
-p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
-```
-
-Phải trả về `True`.
-
-### Bước 4. Reset stage để Retry
-
-Nhập:
-
-```python
-where
-```
-
-Sau đó nhập `u` từng lần cho đến khi tới frame:
+Trong ảnh có chi tiết đáng chú ý:
 
 ```text
-stagerunner.py(362)try_execute_stage()
+Pinging 10.64.105.106
+Reply from 10.64.105.105: Destination host unreachable.
 ```
 
-Kiểm tra:
+Đối chiếu với cấu hình cụm của anh:
 
-```python
-p stage.name
+| IP | Thiết bị |
+|---|---|
+| `10.64.105.103` | dgx2-k8s-mt01 |
+| `10.64.105.104` | dgx2-k8s-mt02 |
+| `10.64.105.105` | dgx2-k8s-mt03 |
+| `10.64.105.106` | Run:ai Gateway (MetalLB) |
+| `10.64.105.107` | Knative Gateway |
+
+Đặc biệt, chính **master 03 đang trả về Destination host unreachable**.
+
+Tuy nhiên, MetalLB không đảm bảo phản hồi ICMP Ping, nên cần kiểm tra trực tiếp TCP 443 trước khi kết luận. [metallb.io](https://metallb.io/troubleshooting/?utm_source=chatgpt.com)
+
+## 1. Kiểm tra trên máy Windows
+
+Mở PowerShell chạy:
+
+```powershell
+Test-NetConnection 10.64.105.106 -Port 443
+
+Test-NetConnection 10.64.105.49 -Port 443
+
+tracert -d 10.64.105.106
+
+curl.exe -vk --noproxy "*" --connect-timeout 10 https://runai-v2.misaonline.vpnlocal/
 ```
 
-Nếu đúng `Setup Runai Cluster` thì chạy:
+Đặc biệt chú ý `TcpTestSucceeded` là `True` hay `False`.
 
-```python
-!stage.ran = False
+## 2. Kiểm tra trên BCM Headnode
+
+Chạy nguyên khối:
+
+```bash
+{
+echo "========== 01. GATEWAY =========="
+kubectl get gateway -A
+
+echo "========== 02. LOADBALANCER =========="
+kubectl get svc -A -o wide | grep LoadBalancer
+
+echo "========== 03. METALLB POD =========="
+kubectl get pods -A -o wide | grep -Ei 'speaker|metallb'
+
+echo "========== 04. IP POOL =========="
+kubectl get ipaddresspool -A
+
+echo "========== 05. L2 ADVERTISEMENT =========="
+kubectl get l2advertisement -A -o yaml
+
+echo "========== 06. METALLB L2 STATUS =========="
+kubectl get servicel2statuses.metallb.io -A -o wide
+
+echo "========== 07. RUNAI SERVICE =========="
+kubectl get svc -n runai-backend -o wide
+
+echo "========== 08. HTTPS TEST =========="
+curl -ksS --noproxy '*' --connect-timeout 5 \
+  -o /dev/null \
+  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
+  https://runai-v2.misaonline.vpnlocal/
+
+echo "========== 09. ARP =========="
+ip neigh show 10.64.105.106
+ip route get 10.64.105.106
+
+echo "========== 10. MASTER 03 =========="
+ssh dgx2-k8s-mt03 '
+ip -br addr
+ip route get 10.64.105.106
+ip neigh show 10.64.105.106
+'
+
+echo "========== 11. METALLB EVENTS =========="
+kubectl get events -A --sort-by=.lastTimestamp |
+grep -Ei 'announc|metallb|runai-gateway' | tail -30
+
+} 2>&1 | tee /root/runai-network-check.log
 ```
 
-```python
-p stage.ran
-```
+## 3. Các nguyên nhân mình đang nghi ngờ
 
-Phải trả về `False`.
+| Ưu tiên | Nguyên nhân |
+|---|---|
+| 1 | Firewall giữa mạng máy Windows/VPN và VLAN Kubernetes chưa mở TCP 443 tới `10.64.105.106` |
+| 2 | Proxy Fortinet trên máy Windows vẫn bắt traffic `.misaonline.vpnlocal` |
+| 3 | MetalLB Speaker trên master 03 gặp vấn đề quảng bá ARP |
+| 4 | Routing giữa mạng người dùng và mạng MetalLB |
+| 5 | Cấu hình mạng VMware của các master hạn chế traffic VIP |
 
-### Bước 5. Tiếp tục cài đặt
+Trước đó BCM Headnode đã truy cập thành công `10.64.105.106` với HTTP 200 khi bỏ proxy, nên mình ưu tiên kiểm tra **đường mạng từ máy Windows và Fortinet** trước.
 
-```python
-continue
-```
-
-Theo source `stagerunner.py` anh đã gửi, wizard sẽ quay lại vòng lặp và thử chạy lại stage 85%.
-
-**Quan trọng nhất là phải đặt `stage.ran = False` trước khi thoát Debug**, tránh lặp lại lỗi `Tag runai_user_token is not set` như hai lần trước.
+Anh gửi mình kết quả hai khối trên, đặc biệt là `Test-NetConnection` và `curl.exe --noproxy "*"`. Chưa cần thay đổi cấu hình Run:ai hay MetalLB.
