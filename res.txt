@@ -1,78 +1,100 @@
-(
-set -euo pipefail
-umask 077
+Mình đã kiểm tra lại **đúng sự cố lần trước ngày 16/12**. Triệu chứng rất giống lần này.
 
-export KUBECONFIG=/root/.kube/config-default
+Lần trước đã xác định:
 
-NS=runai
-RELEASE=runai-cluster
-VERSION=2.26.81
-BACKUP="/root/runai-pathbased-$(date +%Y%m%d-%H%M%S)"
+| Kiểm tra | Kết quả |
+|---|---|
+| Jupyter giao diện | OK |
+| Tạo Terminal trong container | OK |
+| WebSocket trực tiếp tới Pod | `101 Switching Protocols` |
+| WebSocket qua Run:ai Gateway | `403 Forbidden` |
+| Nguyên nhân | Thiếu WebSocket Upgrade trên kgateway |
 
-mkdir -p "$BACKUP"
+Khi đó đã xử lý bằng cách tạo `ListenerPolicy` cho `runai-gateway`.
 
-echo "========== 01. CURRENT STATUS =========="
-kubectl config current-context
-helm list -n "$NS"
-helm history "$RELEASE" -n "$NS"
+NVIDIA cũng hướng dẫn bật WebSocket trên kgateway để Jupyter Kernel và Terminal hoạt động, áp dụng cho cả Path-based và Host-based. [NVIDIA Run:ai Documentation](https://docs.nvidia.com/run-ai/self-hosted/documentation/installation-and-configuration/config/networking/kubernetes-gateway-api?utm_source=chatgpt.com)
 
-echo "========== 02. BACKUP =========="
-helm get values "$RELEASE" -n "$NS" -o yaml \
-  > "$BACKUP/values.yaml"
+## 1. Kiểm tra cấu hình hiện tại
 
-helm get values "$RELEASE" -n "$NS" -a -o yaml \
-  > "$BACKUP/values-all.yaml"
+Chạy trên BCM Headnode:
 
-kubectl get runaiconfig runai -n "$NS" -o yaml \
-  > "$BACKUP/runaiconfig.yaml"
+```bash
+{
+echo "========== GATEWAY =========="
+kubectl get gateway -A
 
-helm get manifest "$RELEASE" -n "$NS" \
-  > "$BACKUP/manifest.yaml"
+echo "========== LISTENER POLICY =========="
+kubectl get listenerpolicy -A
 
-echo "Backup saved: $BACKUP"
+echo "========== HTTP LISTENER POLICY =========="
+kubectl get httplistenerpolicy -A
 
-echo "========== 03. DOWNLOAD CHART =========="
-helm pull runai/runai-cluster \
-  --version "$VERSION" \
-  --destination "$BACKUP"
+echo "========== WEBSOCKET CONFIG =========="
+kubectl get listenerpolicy -A -o yaml |
+grep -iE 'name:|namespace:|websocket|upgradeConfig|enabledUpgrades'
 
-CHART="$BACKUP/runai-cluster-${VERSION}.tgz"
+echo "========== CRD =========="
+kubectl explain listenerpolicy.spec.default.httpSettings.upgradeConfig
 
-echo "========== 04. VERIFY CHART =========="
-helm show chart "$CHART" | grep -E '^(name|version|appVersion):'
+} 2>&1 | tee /root/runai-websocket-check.log
+```
 
-echo "========== 05. DRY RUN =========="
-helm upgrade "$RELEASE" "$CHART" \
-  -n "$NS" \
-  --reuse-values \
-  --set clusterConfig.global.subdomainSupport=false \
-  --dry-run=server \
-  --hide-secret > /dev/null
+## 2. Tạo WebSocket Policy giống lần trước
 
-echo "DRY RUN PASS"
+Nếu chưa có policy áp dụng cho `runai-gateway` và CRD hỗ trợ `upgradeConfig`, chạy:
 
-echo "========== 06. APPLY PATH BASED =========="
-helm upgrade "$RELEASE" "$CHART" \
-  -n "$NS" \
-  --reuse-values \
-  --set clusterConfig.global.subdomainSupport=false \
-  --wait \
-  --timeout 15m
+```bash
+cat > /root/runai-websocket.yaml <<'EOF'
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: ListenerPolicy
+metadata:
+  name: runai-websocket-policy
+  namespace: runai-backend
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: runai-gateway
+  default:
+    httpSettings:
+      upgradeConfig:
+        enabledUpgrades:
+          - websocket
+EOF
 
-echo "========== 07. VERIFY HELM =========="
-helm get values "$RELEASE" -n "$NS" |
-  grep -i subdomainSupport
+kubectl create --dry-run=server \
+  -f /root/runai-websocket.yaml && \
+kubectl create -f /root/runai-websocket.yaml
+```
 
-echo "========== 08. VERIFY RUNAI CONFIG =========="
-kubectl get runaiconfig runai -n "$NS" \
-  -o jsonpath='{.spec.global.subdomainSupport}'
-echo
+## 3. Kiểm tra sau khi tạo
 
-echo "========== 09. POD STATUS =========="
-kubectl get pods -n "$NS"
+```bash
+kubectl get listenerpolicy -n runai-backend
 
-echo "========== 10. HELM HISTORY =========="
-helm history "$RELEASE" -n "$NS"
+kubectl describe listenerpolicy \
+  runai-websocket-policy -n runai-backend
+```
 
-echo "Backup directory: $BACKUP"
-)
+Kiểm tra phần `Status` có `Accepted: True` và không có lỗi conflict.
+
+Sau đó đợi khoảng 15–30 giây, nhấn `Ctrl + F5` trên trình duyệt và thử:
+
+- Mở Terminal mới.
+- Mở Python Notebook.
+- Chạy `print("Hello")`.
+
+Thông thường không cần restart Pod hay tạo lại Workspace.
+
+## 4. Xác nhận trên trình duyệt
+
+Nhấn **F12 → Network → WS**, sau đó mở Terminal mới.
+
+| Status | Ý nghĩa |
+|---|---|
+| `101 Switching Protocols` | WebSocket kết nối thành công |
+| `403 Forbidden` | Kiểm tra Gateway, proxy hoặc xác thực |
+| `404 Not Found` | Kiểm tra đường dẫn WebSocket và base_url |
+| `502/503` | Kiểm tra backend Service và Pod |
+
+**Mình nghi ngờ nhất là thiếu `runai-websocket-policy` sau khi cài mới cụm BCM này.** Chưa cần sửa lại Helm, Path-based hay image Jupyter. Kiểm tra bước 1 trước để tránh tạo policy trùng.
