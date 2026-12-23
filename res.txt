@@ -1,162 +1,42 @@
-bash <<'HEAD'
-set -Eeuo pipefail
-umask 077
+{
+ssh dgx2-k8s-mt03 'bash -s' <<'EOF'
 
-cd /root/etcd-emergency-20261222-164046
+echo "========== 01. DISK =========="
+df -hT /var
+df -ih /var
 
-work=$(mktemp -d "$PWD/mt03-stage-XXXXXXXX")
+echo "========== 02. VAR USAGE =========="
+du -xhd1 /var 2>/dev/null | sort -hr
 
-exec > >(tee "$work/check.log") 2>&1
+echo "========== 03. VAR LIB =========="
+du -xhd1 /var/lib 2>/dev/null | sort -hr | head -20
 
-trap 'echo "STOP line $LINENO"' ERR
+echo "========== 04. VAR LOG =========="
+du -xhd1 /var/log 2>/dev/null | sort -hr | head -20
 
-echo "LOG: $work/check.log"
+echo "========== 05. JOURNAL =========="
+journalctl --disk-usage
+du -sh /var/log/journal /run/log/journal 2>/dev/null
 
-p=/etc/kubernetes/pki/default
-ctl=/cm/local/apps/etcd/current/bin/etcdctl
+echo "========== 06. LARGE LOG FILES =========="
+find /var/log -xdev -type f -size +20M \
+    -printf "%s %p\n" | sort -rn | head -30 |
+    numfmt --field=1 --to=iec
 
-S=(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=7)
+echo "========== 07. CACHE =========="
+du -xhd1 /var/cache 2>/dev/null | sort -hr
 
-echo "========== 01. VERIFY SNAPSHOT =========="
+echo "========== 08. ETCD DATABASE =========="
+du -sh /var/lib/etcd
+du -sh /var/lib/etcd/member/*
+ls -lh /var/lib/etcd/member/snap/db
 
-db="$PWD/mt03-etcd.db"
+echo "========== 09. DELETED OPEN FILES =========="
+command -v lsof >/dev/null &&
+    lsof +L1 2>/dev/null | grep /var | head -20
 
-awk -v f="$db" \
-  '$2==f && length($1)==64 {print $1 "  " f;exit}' \
-  diagnosis.log | sha256sum -c -
+echo "========== 10. STORAGE =========="
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
 
-echo "========== 02. MT03 LIVE STATUS =========="
-
-env -i PATH=/usr/bin:/bin "$ctl" \
-  --endpoints=https://10.64.105.105:2379 \
-  --cacert="$p/etcd/ca.crt" \
-  --cert="$p/apiserver-etcd-client.crt" \
-  --key="$p/apiserver-etcd-client.key" \
-  --command-timeout=8s \
-  endpoint status -w json | python3 -c '
-import json,sys
-s=json.load(sys.stdin)[0]["Status"]
-r=s["header"]["revision"]
-l=s.get("leader",0)
-print("revision:",r)
-print("leader:",l)
-if (r,l)!=(7171183,0):
-    sys.exit("STOP: MT03 state changed")
-'
-
-echo "========== 03. BACKUP MT01 CERT =========="
-
-mt=root@dgx2-k8s-mt01
-
-command -v cm-component-certificate
-
-"${S[@]}" "$mt" bash -s <<'CERT'
-set -eu
-
-test "$(hostname -s)" = dgx2-k8s-mt01
-
-cd /etc/kubernetes/pki/default
-
-grep -F -- \
-  '--cert-file=/etc/kubernetes/pki/default/apiserver-etcd-client.crt' \
-  /cm/local/apps/etcd/var/etc/etcd.conf
-
-d=$(mktemp -d /root/mt01-cert-XXXXXXXX)
-
-cp -L apiserver-etcd-client.{crt,key} "$d/"
-
-echo "Certificate backup: $d"
-CERT
-
-echo "========== 04. REGENERATE MT01 CERT =========="
-
-if ! "${S[@]}" "$mt" \
-  "openssl verify -CAfile $p/etcd/ca.crt \
-  -verify_ip 10.64.105.103 \
-  $p/apiserver-etcd-client.crt" </dev/null
-then
-    cm-component-certificate \
-      -n dgx2-k8s-mt01 \
-      --component "$p/apiserver-etcd-client.crt"
-fi
-
-echo "========== 05. VERIFY ALL CERTIFICATES =========="
-
-for i in 1 2 3; do
-
-  echo "========== MT0$i =========="
-
-  "${S[@]}" root@dgx2-k8s-mt0$i \
-    bash -s -- "10.64.105.$((102+i))" <<'TLS'
-
-set -euo pipefail
-
-cd /etc/kubernetes/pki/default
-
-for f in apiserver-etcd-client etcd/etcd-member; do
-
-  echo "----- $f -----"
-
-  openssl x509 -in "$f.crt" \
-    -noout -ext subjectAltName
-
-  openssl verify \
-    -CAfile etcd/ca.crt \
-    -verify_ip "$1" \
-    -purpose sslserver "$f.crt"
-
-  openssl verify \
-    -CAfile etcd/ca.crt \
-    -purpose sslclient "$f.crt"
-
-  a=$(openssl x509 -in "$f.crt" -pubkey -noout)
-
-  b=$(openssl pkey -in "$f.key" -pubout -passin pass:)
-
-  [[ $a == "$b" ]] || {
-    echo "KEY MISMATCH $f"
-    exit 1
-  }
-
-  echo "CERTIFICATE AND KEY MATCH: PASS"
-
-done
-
-df -h /var
-
-TLS
-
-done
-
-echo "========== 06. RESTORE MT03 ON HEADNODE =========="
-
-df -h "$work"
-
-peers='dgx2-k8s-mt01=https://10.64.105.103:2380,dgx2-k8s-mt02=https://10.64.105.104:2380,dgx2-k8s-mt03=https://10.64.105.105:2380'
-
-env -i PATH=/usr/bin:/bin "$ctl" \
-  snapshot restore "$db" \
-  --name=dgx2-k8s-mt03 \
-  --data-dir="$work/data" \
-  --initial-advertise-peer-urls=https://10.64.105.105:2380 \
-  --initial-cluster="$peers" \
-  --initial-cluster-token=kube-default \
-  --bump-revision=1000000000 \
-  --mark-compacted
-
-echo "========== 07. VERIFY MT03 RESTORE =========="
-
-test -s "$work/data/member/snap/db"
-
-ls -lh "$work/data/member/snap/"
-ls -lh "$work/data/member/wal/"*.wal
-
-du -sh "$work/data"
-
-echo "========================================"
-echo "     TLS + MT03 OFFLINE PASS"
-echo "========================================"
-
-echo "MT03 RESTORE DIRECTORY: $work/data"
-
-HEAD
+EOF
+} 2>&1 | tee /root/mt03-disk-check.log
