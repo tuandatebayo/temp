@@ -1,0 +1,206 @@
+root@dgx2-bcm-hn01a:~# F=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/engine/stagerunner.py
+
+{
+echo "========== DEBUG HANDLER =========="
+grep -nEi 'ipdb|post_mortem|debug|retry|\.ran|skip' "$F"
+
+echo "========== STAGE EXECUTION =========="
+sed -n '330,465p' "$F"
+} 2>&1 | tee /root/runai-debug-handler.log
+========== DEBUG HANDLER ==========
+18:- Interactive error handling with user-selectable actions (retry, skip, undo, abort, debug)
+21:- Integration with pdb/ipdb for debugging
+86:    debugging capabilities. It supports both interactive terminal mode and remote execution mode
+91:    - Comprehensive error handling with multiple recovery options (retry, skip, undo, abort, debug)
+95:    - Integration with debuggers (pdb, ipdb, remote_pdb)
+158:                LOGGER.debug("Stage failed during undo, not proceeding")
+166:        if not stage.ran:
+170:            LOGGER.debug(f"Skipping stage: {stage.plugin.name}: {stage.name}, ran is true")
+186:        """Start the pdb/ipdb debugger for post-mortem debugging.
+188:        Attempts to use ipdb if available, falls back to standard pdb if not.
+189:        Provides helpful instructions to the user before starting the debugger.
+192:        LOGGER.info("Starting pdb debugger")
+203:            # Import ipdb locally to protect from ipython expose
+205:            import ipdb  # noqa: T100
+207:            ipdb.post_mortem(trace_back)
+210:            LOGGER.info(f"Exiting the debugger: {e}")
+214:        """Start a remote pdb debugger session accessible via telnet.
+216:        Starts a remote debugger on localhost:54321 that can be accessed via telnet.
+217:        This is useful for debugging in environments where direct terminal access is limited.
+222:        LOGGER.info("Starting remote debugger on localhost:54321")
+231:            remote_pdb.RemotePdb("127.0.0.1", 54321).post_mortem(trace_back)  # pylint: disable=no-member
+241:        LOGGER.debug("")
+242:        LOGGER.debug("==================== ERROR ==========================")
+243:        LOGGER.debug("")
+248:            LOGGER.debug(e, exc_info=self.verbose)
+249:        LOGGER.debug("")
+250:        LOGGER.debug("==================== ERROR ==========================")
+251:        LOGGER.debug("")
+280:            LOGGER.debug(f"Going back {len(self.history)}")
+281:            if stage.ran_counter:
+285:                    stage.ran = False
+337:        4. Taking action: retry, skip, abort, undo, or debug
+350:                if self.on_error_action == OnErrorAction.debug:
+352:                if self.on_error_action == OnErrorAction.remotedebug:
+390:                    LOGGER.warning(f"Retrying the stage {stage.name!r}.")
+391:                    SpecialMessages.log_stage_end("retrying", stage.name)
+392:                    stage.ran = False  # otherwise, it will be skipped
+395:                    LOGGER.warning("Skipping stage (this may cause issues later on)")
+396:                    SpecialMessages.log_stage_end("skipping", stage.name)
+398:                        stage.on_user_skip()
+400:                        LOGGER.error("Error in stage skip:")
+443:                LOGGER.debug("== Error while handling an error ==")
+445:                LOGGER.debug("== Error while handling an error ==")
+452:                    LOGGER.debug(f"Installed additional error loggers: {key}")
+455:                    LOGGER.debug(f"Installed additional error logger: {key}")
+461:                LOGGER.debug(f"Removed logger helpers: {remove_key}")
+463:        LOGGER.debug("Running the stages")
+550:        :param display_name: Human-readable name for the choice (e.g., 'Retry', 'Skip').
+581:        if stage.allow_skip:
+585:                "Skip",
+586:                "to skip the current stage, and proceed with the next one (not recommended)",
+589:        if stage.allow_retry:
+593:                "Retry",
+594:                "to retry the current step and continue if possible (not recommended)",
+607:            "Debug",
+608:            "to debug with pdb debugger",
+613:            "Remote debug",
+696:        LOGGER.debug(f"Valid choice: {choice}")
+========== STAGE EXECUTION ==========
+    def try_execute_stage(self, stage: StageRunnable) -> None:
+        """Execute a stage with comprehensive error handling and recovery options.
+
+        Wraps stage execution in a try-except loop that handles errors by:
+        1. Logging the exception
+        2. Calling registered error loggers
+        3. Prompting for user action (or using predefined action)
+        4. Taking action: retry, skip, abort, undo, or debug
+
+        :param stage: The stage to execute.
+        :raises StopIteration: If iteration should stop.
+        :raises exceptions.AbortException: If user chooses to abort.
+        :raises exceptions.StagesCancelled: If stages are cancelled.
+        :raises Exception: If user chooses to undo or abort without undo.
+        """
+
+        def get_choice(exc: Exception) -> str:
+            if self.on_error_action is not None:
+                if self.on_error_action == OnErrorAction.abort:
+                    return "a"
+                if self.on_error_action == OnErrorAction.debug:
+                    return "d"
+                if self.on_error_action == OnErrorAction.remotedebug:
+                    return "D"
+                if self.on_error_action == OnErrorAction.undo:
+                    return "u" if self.stage_sequence.allow_undo else "a"  # No undo possible -> abort
+                raise ValueError(f"Unsupported action on error: {self.on_error_action!r}")
+
+            return self._ask_on_error_choice(stage, exc)
+
+        while True:
+            try:
+                return self.run_stage_check(stage)
+            except (StopIteration, exceptions.AbortException, exceptions.StagesCancelled):
+                raise
+            except KeyboardInterrupt:
+                # gets emitted upon ctrl+c by the dialog tool OR upon receiving SIGINT
+                if self.output_remote_execution_runner:
+                    sys.exit(1)
+                else:
+                    self.ask_exit()
+                continue
+            except Exception as e:
+                self.log_exception(e)
+
+                for logger_group in self.error_loggers.values():
+                    for logger_helper in logger_group:
+                        try:
+                            logger_helper(e, stage.name)
+                        except Exception:
+                            LOGGER.exception(
+                                "Exception raised during exception advanced logger call",
+                                stack_info=True,
+                            )
+                            continue
+
+                choice = get_choice(e)
+
+                if choice == "r":
+                    LOGGER.warning("")
+                    LOGGER.warning(f"Retrying the stage {stage.name!r}.")
+                    SpecialMessages.log_stage_end("retrying", stage.name)
+                    stage.ran = False  # otherwise, it will be skipped
+                    continue
+                if choice == "s":
+                    LOGGER.warning("Skipping stage (this may cause issues later on)")
+                    SpecialMessages.log_stage_end("skipping", stage.name)
+                    try:
+                        stage.on_user_skip()
+                    except Exception as inner_e:
+                        LOGGER.error("Error in stage skip:")
+                        LOGGER.error(str(inner_e), exc_info=True)  # noqa: G201  # we want separate line
+                    break
+                if choice == "a":
+                    SpecialMessages.log_stage_end("aborting", stage.name)
+                    self.undo_on_error = False
+                    raise
+                if choice == "u":
+                    SpecialMessages.log_stage_end("undoing", stage.name)
+                    raise
+                if choice == "d":
+                    self.call_pdb()
+                elif choice == "D":
+                    self.call_remote_pdb()
+                else:
+                    raise ValueError(f"Unknown choice made: {choice!r}") from e
+
+    def run_stages(self) -> bool:
+        """Execute all stages in the sequence with full error handling and rollback support.
+
+        This is the main entry point for stage execution. It:
+        1. Iterates through the stage sequence
+        2. Executes each stage with error handling via `try_execute_stage`
+        3. Handles special stages like `StageErrorLoggers`
+        4. Performs rollback on errors if `undo_on_error` is True
+        5. Tracks execution history and completion status
+
+        :returns: `True` if all stages completed successfully or were cancelled gracefully,
+            `False` if execution stopped prematurely.
+        :raises exceptions.AbortException: If user chooses to abort.
+        :raises Exception: If an error occurs and user doesn't choose to handle it.
+        :raises KeyboardInterrupt: If user interrupts execution.
+        :raises SystemExit: If system exit is requested.
+        """
+
+        def handle_error(exc: BaseException) -> None:
+            try:
+                if self.undo_on_error:
+                    LOGGER.info(f"# Going to undo (rollback) {len(self.history)} stages")
+                    self.revert_stages()
+                    LOGGER.info("# Undo (rollback) of stages successful")
+                self.error = str(exc)
+            except Exception as exc2:
+                LOGGER.debug("== Error while handling an error ==")
+                LOGGER.exception(exc2)  # noqa: TRY401  # can not log without `msg`
+                LOGGER.debug("== Error while handling an error ==")
+                LOGGER.error(f"Error encountered while printing some other error: {exc2}")
+
+        def set_extra_error_loggers(source: StageErrorLoggers) -> None:
+            for key, loggers in source.set_loggers.items():
+                if isinstance(loggers, Iterable):
+                    self.error_loggers.setdefault(key, []).extend(loggers)
+                    LOGGER.debug(f"Installed additional error loggers: {key}")
+                elif callable(loggers):
+                    self.error_loggers.setdefault(key, []).append(loggers)
+                    LOGGER.debug(f"Installed additional error logger: {key}")
+                else:
+                    LOGGER.warning(f"Error logging helper {key}: {loggers!r} has incorrect type and was ignored")
+
+            for remove_key in source.remove_loggers - frozenset(self.error_loggers):
+                del self.error_loggers[remove_key]
+                LOGGER.debug(f"Removed logger helpers: {remove_key}")
+
+        LOGGER.debug("Running the stages")
+
+        try:
+root@dgx2-bcm-hn01a:~#
