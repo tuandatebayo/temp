@@ -1,24 +1,37 @@
 {
-echo "========== 01. RUNAI CONFIG =========="
-kubectl get runaiconfig -A
+echo "========== 01. HELM RELEASE =========="
+helm list -A | grep -i runai
 
-echo "========== 02. SUBDOMAIN CONFIG =========="
-kubectl get runaiconfig -A -o yaml |
-grep -iE 'subdomain|routing|domain|ingress|gateway'
+echo "========== 02. HELM HISTORY =========="
+helm history runai-cluster -n runai
 
-echo "========== 03. HELM CONFIG =========="
-helm get values cluster-installer -n runai -a |
-grep -iE 'subdomain|routing|wildcard'
+echo "========== 03. HELM USER VALUES =========="
+helm get values runai-cluster -n runai |
+grep -iE 'subdomain|routing|gateway|ingress|wildcard'
 
-echo "========== 04. GATEWAY LISTENER =========="
-kubectl get gateway runai-gateway -n runai-backend \
--o jsonpath='{range .spec.listeners[*]}{.name}{"\t"}{.hostname}{"\t"}{.port}{"\n"}{end}'
+echo "========== 04. HELM ALL VALUES =========="
+helm get values runai-cluster -n runai -a |
+grep -iE 'subdomain|routing|gateway|ingress|wildcard'
 
-echo "========== 05. HTTPROUTE =========="
-kubectl get httproute -A \
--o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,HOST:.spec.hostnames,PATH:.spec.rules[*].matches[*].path.value'
+echo "========== 05. RUNAI CONFIG =========="
+kubectl get runaiconfig runai -n runai \
+-o jsonpath='{.spec.global.subdomainSupport}'
+echo
 
-echo "========== 06. INGRESS =========="
-kubectl get ingress -A
+echo "========== 06. HELM OWNER =========="
+kubectl get runaiconfig runai -n runai \
+-o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-name}'
+echo
 
-} 2>&1 | tee /root/runai-workspace-routing.log
+echo "========== 07. CRD SUPPORT =========="
+kubectl explain runaiconfig.spec.global.subdomainSupport
+
+echo "========== 08. HELM REPOSITORY =========="
+helm repo list
+helm search repo runai-cluster
+
+echo "========== 09. LOCAL CHART =========="
+find /root /cm/local/apps /opt /tmp \
+-type f -iname '*runai-cluster*.tgz' 2>/dev/null
+
+} 2>&1 | tee /root/runai-helm-routing-check.log
