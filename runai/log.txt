@@ -1,103 +1,623 @@
-DNS đã phân giải đúng, nhưng **kết nối mạng tới IP MetalLB đang có dấu hiệu bất thường**.
+Tôi đã chuẩn bị bộ cài đặt **SR-IOV RDMA Multi-Rail cho DGX B300**, dựa trên hệ thống BCM 11.34.1, Kubernetes 1.36.6, Network Operator 26.1.2 và Run:ai 2.26.81 của anh.
 
-Trong ảnh có chi tiết đáng chú ý:
+**:chatgpt-content-reference{index="8"}[B300-SRIOV-RDMA-MultiRail.zip](sandbox:/mnt/data/B300-SRIOV-RDMA-MultiRail.zip)**
+
+Bộ này bao gồm script kiểm tra, tự sinh YAML theo cấu hình thực tế, kiểm thử NCCL 16 GPU, hướng dẫn rollback và tài liệu NVIDIA để đối chiếu. Không chứa image hoặc Helm chart.
+
+Tôi đề xuất triển khai thử trên **DGX14 và DGX15 trước**, sau khi benchmark đạt yêu cầu mới mở rộng sang 13 node còn lại.
+
+# 1. Kiến trúc mục tiêu
+
+| Thành phần | Cấu hình |
+|---|---|
+| Compute NIC | 8 × ConnectX-8 800Gb/s |
+| Fabric | InfiniBand XDR |
+| Physical Function | 8 PF/node |
+| Virtual Function | 8 VF/PF đề xuất |
+| Tổng VF/node | 64 |
+| Tổng VF/15 node | 960 |
+| Network Operator | 26.1.2 |
+| SR-IOV Network Operator | Enabled |
+| Multus CNI | Enabled |
+| IPAM | NVIDIA nvIPAM |
+| IP Pool | 8 |
+| SriovNetworkNodePolicy | 8 |
+| SriovIBNetwork | 8 |
+| GPUDirect RDMA | Enabled |
+| BCM ibnet MTU | Giữ nguyên 4000 |
+| IB Fabric MTU | 4096 |
+| Run:ai workload | 8 GPU + 8 VF/worker |
+
+NVIDIA hướng dẫn sử dụng một IP Pool và một SR-IOV Network Node Policy cho từng GPU rail. Ví dụ của hãng sử dụng 8 VF/NIC, nhưng đây chưa phải giá trị bắt buộc riêng cho B300. [docs.nvidia.com](https://docs.nvidia.com/dgx-superpod/dgx-explained/network-operator/latest/network-operator-installation.html?utm_source=chatgpt.com)
+
+# 2. Nội dung bộ cài đặt
+
+| File | Chức năng |
+|---|---|
+| `README.md` | Hướng dẫn chi tiết toàn bộ quá trình cài đặt và rollback |
+| `01-precheck.sh` | Kiểm tra BCM, firmware, NIC, Kubernetes, Lustre |
+| `site.example.json` | Khai báo thông số thực tế của hệ thống |
+| `02-render.py` | Tự động tạo các file YAML cho 8 rail |
+| `03-check.py` | Kiểm tra điều kiện trước và sau triển khai |
+| `04-nccl.sh` | Kiểm thử NCCL AllReduce 2 node, 16 GPU |
+| `SHA256SUMS` | Kiểm tra tính toàn vẹn bộ script |
+
+Các script sử dụng Bash và Python standard library, không cần cài thêm package Python trên Head Node.
+
+# 3. Bước 1 – Precheck hệ thống hiện tại
+
+Copy file ZIP lên BCM Head Node, sau đó chạy:
+
+```bash
+mkdir -p /root/b300-sriov
+cd /root/b300-sriov
+
+unzip /root/B300-SRIOV-RDMA-MultiRail.zip
+
+cd B300-IB
+
+sha256sum -c SHA256SUMS
+
+kubectl config current-context
+kubectl get nodes -o wide
+helm list -A
+
+bash 01-precheck.sh dgx14 dgx15
+```
+
+Thay đường dẫn ZIP và hostname nếu khác thực tế.
+
+Script sẽ thu thập:
+
+- BCM network và ibnet.
+- Cấu hình interface trên DGX14, DGX15.
+- PCI address và tên các card ConnectX-8.
+- GPU–NIC topology.
+- Firmware SR-IOV và số lượng VF.
+- Trạng thái InfiniBand.
+- IP, MTU và routing.
+- Cấu hình Lustre LNet.
+- Network Operator và NicClusterPolicy.
+- RDMA Shared Device Plugin hiện tại.
+- Kubernetes IP Pool và SR-IOV resource.
+
+Kết quả ghi vào một file:
 
 ```text
-Pinging 10.64.105.106
-Reply from 10.64.105.105: Destination host unreachable.
+precheck-YYYYMMDD-HHMMSS.log
 ```
 
-Đối chiếu với cấu hình cụm của anh:
+**Bước này chỉ đọc thông tin, không thay đổi cấu hình hệ thống.**
 
-| IP | Thiết bị |
+# 4. Bước 2 – Kiểm tra UFM và firmware
+
+## 4.1. Kiểm tra UFM
+
+Nếu UFM CLI của anh hỗ trợ, kiểm tra:
+
+```bash
+enable
+show ib sm virtualization
+```
+
+Cần xác nhận:
+
+| Thông số | Yêu cầu |
 |---|---|
-| `10.64.105.103` | dgx2-k8s-mt01 |
-| `10.64.105.104` | dgx2-k8s-mt02 |
-| `10.64.105.105` | dgx2-k8s-mt03 |
-| `10.64.105.106` | Run:ai Gateway (MetalLB) |
-| `10.64.105.107` | Knative Gateway |
+| Subnet Manager | Active |
+| Virtualization | Enabled |
+| VF GUID | Được quản lý |
+| P_Key | Cho phép VF giao tiếp |
+| IB Port | Active |
+| Physical State | LinkUp |
 
-Đặc biệt, chính **master 03 đang trả về Destination host unreachable**.
+NVIDIA có hướng dẫn kiểm tra Virtualization độc lập trên UFM trong tài liệu Network Operator Validation. [NVIDIA DGX Explained: Network Operator](https://docs.nvidia.com/dgx-superpod/dgx-explained/network-operator/latest/validation.html?utm_source=chatgpt.com)
 
-Tuy nhiên, MetalLB không đảm bảo phản hồi ICMP Ping, nên cần kiểm tra trực tiếp TCP 443 trước khi kết luận. [metallb.io](https://metallb.io/troubleshooting/?utm_source=chatgpt.com)
+## 4.2. Kiểm tra firmware ConnectX-8
 
-## 1. Kiểm tra trên máy Windows
+Trên DGX:
 
-Mở PowerShell chạy:
+```bash
+lspci -Dnn | grep -Ei 'ConnectX|Mellanox'
 
-```powershell
-Test-NetConnection 10.64.105.106 -Port 443
+ibdev2netdev
 
-Test-NetConnection 10.64.105.49 -Port 443
-
-tracert -d 10.64.105.106
-
-curl.exe -vk --noproxy "*" --connect-timeout 10 https://runai-v2.misaonline.vpnlocal/
+nvidia-smi topo -m
 ```
 
-Đặc biệt chú ý `TcpTestSucceeded` là `True` hay `False`.
+Kiểm tra từng PCI address của NIC compute:
 
-## 2. Kiểm tra trên BCM Headnode
+```bash
+mlxconfig -d <PCI_ADDRESS> -e q |
+grep -E 'Current|Next Boot|SRIOV_EN|NUM_OF_VFS|LINK_TYPE'
+```
 
-Chạy nguyên khối:
+Mục tiêu nếu triển khai 8 VF:
+
+```text
+SRIOV_EN        True(1)
+NUM_OF_VFS      8
+LINK_TYPE_P1    IB(1)
+```
+
+### Lưu ý đặc biệt với B300
+
+NVIDIA có cảnh báo riêng đối với DGX B200/B300 sử dụng external BMC. Khi thay đổi firmware parameter bằng `mlxconfig`, reboot OS có thể chưa đủ để nạp cấu hình mới vì BMC vẫn duy trì nguồn cho NIC. Điều này có thể gây vòng lặp reboot khi Operator cố đồng bộ cấu hình. [NVIDIA Network Operator](https://docs.nvidia.com/networking/network-operator/latest/nic-conf-operator/nic-fw-configuration?utm_source=chatgpt.com)
+
+Do đó, bộ script của tôi không tự động chạy lệnh thay đổi hoặc reset firmware.
+
+Tài liệu: [NVIDIA NIC Firmware Configuration – Platforms with external BMC](https://docs.nvidia.com/networking/network-operator/latest/nic-conf-operator/nic-fw-configuration)
+
+# 5. Bước 3 – Kiểm tra Network Operator đã cài
+
+Trên Head Node:
 
 ```bash
 {
-echo "========== 01. GATEWAY =========="
-kubectl get gateway -A
+echo "===== HELM ====="
+helm list -A | grep -Ei 'network-operator|sriov'
 
-echo "========== 02. LOADBALANCER =========="
-kubectl get svc -A -o wide | grep LoadBalancer
+echo "===== HELM VALUES ====="
+helm get values network-operator \
+  -n network-operator -a
 
-echo "========== 03. METALLB POD =========="
-kubectl get pods -A -o wide | grep -Ei 'speaker|metallb'
+echo "===== NIC CLUSTER POLICY ====="
+kubectl get nicclusterpolicy -o yaml
 
-echo "========== 04. IP POOL =========="
-kubectl get ipaddresspool -A
+echo "===== NETWORK PODS ====="
+kubectl get pods -n network-operator -o wide
 
-echo "========== 05. L2 ADVERTISEMENT =========="
-kubectl get l2advertisement -A -o yaml
+echo "===== NETWORK CRD ====="
+kubectl get crd | grep -Ei 'sriov|nv-ipam|network-attachment'
 
-echo "========== 06. METALLB L2 STATUS =========="
-kubectl get servicel2statuses.metallb.io -A -o wide
-
-echo "========== 07. RUNAI SERVICE =========="
-kubectl get svc -n runai-backend -o wide
-
-echo "========== 08. HTTPS TEST =========="
-curl -ksS --noproxy '*' --connect-timeout 5 \
-  -o /dev/null \
-  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
-  https://runai-v2.misaonline.vpnlocal/
-
-echo "========== 09. ARP =========="
-ip neigh show 10.64.105.106
-ip route get 10.64.105.106
-
-echo "========== 10. MASTER 03 =========="
-ssh dgx2-k8s-mt03 '
-ip -br addr
-ip route get 10.64.105.106
-ip neigh show 10.64.105.106
-'
-
-echo "========== 11. METALLB EVENTS =========="
-kubectl get events -A --sort-by=.lastTimestamp |
-grep -Ei 'announc|metallb|runai-gateway' | tail -30
-
-} 2>&1 | tee /root/runai-network-check.log
+} 2>&1 | tee network-operator-before.log
 ```
 
-## 3. Các nguyên nhân mình đang nghi ngờ
+Các thành phần cần có:
 
-| Ưu tiên | Nguyên nhân |
+| Component | Trạng thái |
 |---|---|
-| 1 | Firewall giữa mạng máy Windows/VPN và VLAN Kubernetes chưa mở TCP 443 tới `10.64.105.106` |
-| 2 | Proxy Fortinet trên máy Windows vẫn bắt traffic `.misaonline.vpnlocal` |
-| 3 | MetalLB Speaker trên master 03 gặp vấn đề quảng bá ARP |
-| 4 | Routing giữa mạng người dùng và mạng MetalLB |
-| 5 | Cấu hình mạng VMware của các master hạn chế traffic VIP |
+| Network Operator | Running |
+| Node Feature Discovery | Running |
+| SR-IOV Network Operator | Running |
+| SR-IOV Config Daemon | Running |
+| SR-IOV Device Plugin | Running sau khi có policy |
+| Multus CNI | Running |
+| NVIDIA IPAM | Running |
+| DOCA-OFED | Sử dụng driver host do BCM quản lý nếu tương thích |
 
-Trước đó BCM Headnode đã truy cập thành công `10.64.105.106` với HTTP 200 khi bỏ proxy, nên mình ưu tiên kiểm tra **đường mạng từ máy Windows và Fortinet** trước.
+### Nếu đang sử dụng `rdma/ib_compute`
 
-Anh gửi mình kết quả hai khối trên, đặc biệt là `Test-NetConnection` và `curl.exe --noproxy "*"`. Chưa cần thay đổi cấu hình Run:ai hay MetalLB.
+Cần xử lý cấu hình Shared trước khi áp dụng SR-IOV trên cùng NIC.
+
+NVIDIA hướng dẫn các phương thức networking khác nhau phải sử dụng các NIC riêng khi triển khai kết hợp. [NVIDIA Network Operator](https://docs.nvidia.com/networking/network-operator/v26.1.2/deployment-guide-kubernetes?utm_source=chatgpt.com)
+
+Không xóa ngay `rdmaSharedDevicePlugin` trong NicClusterPolicy toàn cụm nếu 13 DGX còn lại vẫn đang sử dụng.
+
+Script kiểm tra sẽ dừng nếu phát hiện xung đột này.
+
+# 6. Bước 4 – Khai báo thông số để tự động tạo YAML
+
+```bash
+cd /root/b300-sriov/B300-IB
+
+cp site.example.json site.json
+
+vi site.json
+```
+
+Các thông số cần điền:
+
+| Parameter | Giá trị dự kiến |
+|---|---|
+| `context` | Kubernetes context thực tế |
+| `nodes` | dgx14, dgx15 |
+| `operatorNamespace` | network-operator |
+| `projectNamespace` | runai-test |
+| `resourcePrefix` | nvidia.com |
+| `vfPerPF` | 8 |
+| `blockSize` | 32 |
+| `repo` | Registry NVIDIA hoặc registry nội bộ |
+| `testImage` | PyTorch image đã chuẩn bị offline |
+| `reservedCIDRs` | Các subnet đang sử dụng |
+| `rails` | Mapping NIC và IP Pool cho 8 rail |
+
+### Quy hoạch IP Pool đề xuất
+
+| Rail | Interface | Subnet minh họa |
+|---|---|---|
+| A | Xác định từ precheck | 10.160.0.0/22 |
+| B | Xác định từ precheck | 10.160.4.0/22 |
+| C | Xác định từ precheck | 10.160.8.0/22 |
+| D | Xác định từ precheck | 10.160.12.0/22 |
+| E | Xác định từ precheck | 10.160.16.0/22 |
+| F | Xác định từ precheck | 10.160.20.0/22 |
+| G | Xác định từ precheck | 10.160.24.0/22 |
+| H | Xác định từ precheck | 10.160.28.0/22 |
+
+Các subnet trên cần được xác nhận không trùng mạng hiện tại trước khi sử dụng.
+
+Sử dụng tên interface Linux như `ibp24s0` trong `pfNames`, không sử dụng tên RDMA device như `mlx5_0`.
+
+Sau khi khai báo xong:
+
+```bash
+python3 02-render.py site.json out
+
+ls -lh out/
+```
+
+Script sẽ tạo:
+
+```text
+10-enable-sriov.yaml
+11-new-nic-policy.yaml
+11-merge.json
+20-rollout.yaml
+21-pools.yaml
+30-policies.yaml
+31-networks.yaml
+40-test-0.yaml
+40-test-1.yaml
+50-mpi-optional.yaml
+runai.txt
+site.json
+```
+
+Script tự kiểm tra trùng PF, subnet chồng lấn với các dải đã khai báo, gateway không hợp lệ và dung lượng IP Pool.
+
+# 7. Bước 5 – Bật SR-IOV Network Operator
+
+Nếu Network Operator hiện tại chưa bật SR-IOV, sử dụng Helm chart offline cùng phiên bản.
+
+```bash
+export OP=network-operator
+export REL=network-operator
+
+export CHART=/path/to/network-operator-26.1.2.tgz
+```
+
+Backup:
+
+```bash
+helm get values "$REL" -n "$OP" \
+  -o yaml > network-operator-backup.yaml
+
+helm history "$REL" -n "$OP"
+
+kubectl get nicclusterpolicy -o yaml \
+  > nicclusterpolicy-backup.yaml
+```
+
+Kiểm tra trước:
+
+```bash
+helm upgrade "$REL" "$CHART" \
+  -n "$OP" \
+  --reuse-values \
+  -f out/10-enable-sriov.yaml \
+  --dry-run
+```
+
+Sau khi xác nhận Helm values, image mirror, CRD và phạm vi ảnh hưởng:
+
+```bash
+helm upgrade "$REL" "$CHART" \
+  -n "$OP" \
+  --reuse-values \
+  -f out/10-enable-sriov.yaml \
+  --wait --timeout 15m
+```
+
+Nếu đã bật SR-IOV thì bỏ qua bước nâng cấp Helm.
+
+**Lưu ý:** Thay đổi Helm và NicClusterPolicy có thể ảnh hưởng toàn cluster. Cơ chế pilot hai node chủ yếu giới hạn phạm vi policy cấu hình VF.
+
+# 8. Bước 6 – Cấu hình Multus và NVIDIA IPAM
+
+Nếu chưa có NicClusterPolicy:
+
+```bash
+kubectl create --dry-run=server \
+  -f out/11-new-nic-policy.yaml
+
+kubectl create -f out/11-new-nic-policy.yaml
+```
+
+Nếu đã có NicClusterPolicy và thiếu Multus hoặc nvIPAM, kiểm tra patch trước:
+
+```bash
+kubectl patch nicclusterpolicy nic-cluster-policy \
+  --type=merge \
+  --patch-file out/11-merge.json \
+  --dry-run=server -o yaml
+```
+
+Sau khi xác nhận không ghi đè thành phần đang hoạt động:
+
+```bash
+kubectl patch nicclusterpolicy nic-cluster-policy \
+  --type=merge \
+  --patch-file out/11-merge.json
+```
+
+Chỉ chọn một trong hai phương án. Nếu BCM hoặc Helm quản lý NicClusterPolicy thì cập nhật nguồn cấu hình tương ứng để tránh bị ghi đè sau này.
+
+Kiểm tra:
+
+```bash
+kubectl get nicclusterpolicy
+
+kubectl get pods -n network-operator -o wide
+
+kubectl get sriovoperatorconfigs -A
+
+kubectl get sriovnetworknodestates -A
+```
+
+NVIDIA Network Operator 26.1.2 có hướng dẫn trực tiếp cấu hình Multus, CNI Plugins và nvIPAM cho SR-IOV InfiniBand. [NVIDIA Network Operator](https://docs.nvidia.com/networking/network-operator/v26.1.2/deployment-guide-kubernetes?utm_source=chatgpt.com)
+
+# 9. Bước 7 – Tạo 8 IP Pool và 8 SR-IOV Network Policy
+
+Bộ YAML tôi chuẩn bị sử dụng selector riêng:
+
+```yaml
+nodeSelector:
+  b300-ib-pilot: enabled
+```
+
+Như vậy, chỉ node được gắn label này mới nhận các policy VF của bộ cài.
+
+### 9.1. Kiểm tra điều kiện
+
+```bash
+python3 03-check.py out before dgx14
+python3 03-check.py out before dgx15
+
+kubectl get nodes -l b300-ib-pilot=enabled
+```
+
+### 9.2. Kiểm tra YAML trên Kubernetes API
+
+```bash
+kubectl create --dry-run=server -f out/20-rollout.yaml
+kubectl create --dry-run=server -f out/21-pools.yaml
+kubectl create --dry-run=server -f out/30-policies.yaml
+kubectl create --dry-run=server -f out/31-networks.yaml
+```
+
+### 9.3. Tạo các thành phần
+
+Sau khi kiểm tra thành công và xác nhận chưa có node nào mang label pilot:
+
+```bash
+kubectl create -f out/20-rollout.yaml
+
+kubectl create -f out/21-pools.yaml
+
+kubectl create -f out/30-policies.yaml
+
+kubectl create -f out/31-networks.yaml
+```
+
+Kiểm tra:
+
+```bash
+kubectl get ippools.nv-ipam.nvidia.com -A
+
+kubectl get sriovnetworknodepolicies -A
+
+kubectl get sriovibnetworks -A
+
+kubectl get network-attachment-definitions -A
+```
+
+Kết quả mong muốn:
+
+| Resource | Số lượng |
+|---|---:|
+| IPPool | 8 |
+| SriovNetworkNodePolicy | 8 |
+| SriovIBNetwork | 8 |
+| NetworkAttachmentDefinition | 8 |
+| SriovNetworkPoolConfig | 1 cho pilot nếu chưa có pool quản lý phù hợp |
+
+# 10. Bước 8 – Kích hoạt trên DGX14 trước
+
+**Từ bước này có khả năng drain, reset NIC hoặc reboot DGX.** Cần bảo đảm DGX14 không còn workload và đang trong maintenance window.
+
+```bash
+python3 03-check.py out before dgx14 && \
+kubectl label node dgx14 b300-ib-pilot=enabled
+```
+
+Theo dõi:
+
+```bash
+kubectl get sriovnetworknodestates \
+  -n network-operator -w
+```
+
+Đợi kết quả:
+
+```text
+NAME       SYNC STATUS
+dgx14      Succeeded
+```
+
+Sau đó:
+
+```bash
+python3 03-check.py out ready dgx14
+
+kubectl describe node dgx14 | grep sriovib
+```
+
+Kết quả mong muốn trong Capacity/Allocatable:
+
+```text
+nvidia.com/sriovib_resource_a: 8
+nvidia.com/sriovib_resource_b: 8
+nvidia.com/sriovib_resource_c: 8
+nvidia.com/sriovib_resource_d: 8
+nvidia.com/sriovib_resource_e: 8
+nvidia.com/sriovib_resource_f: 8
+nvidia.com/sriovib_resource_g: 8
+nvidia.com/sriovib_resource_h: 8
+```
+
+Kiểm tra lại Lustre:
+
+```bash
+ssh dgx14 '
+ibdev2netdev
+lnetctl net show
+findmnt -t lustre
+'
+```
+
+Khi DGX14 hoàn tất mới tiếp tục DGX15:
+
+```bash
+python3 03-check.py out before dgx15 && \
+kubectl label node dgx15 b300-ib-pilot=enabled
+```
+
+Sau khi đồng bộ thành công:
+
+```bash
+python3 03-check.py out ready dgx15
+```
+
+# 11. Bước 9 – Kiểm thử NCCL 16 GPU
+
+Tôi đã chuẩn bị hai phương án kiểm thử trong bộ cài.
+
+## Phương án A – PyTorch NCCL, phù hợp air-gap
+
+Không yêu cầu SSH server giữa các Pod.
+
+```bash
+kubectl create -f out/40-test-0.yaml
+
+kubectl create -f out/40-test-1.yaml
+
+kubectl get pods -n runai-test -o wide
+```
+
+Sau khi hai Pod Running:
+
+```bash
+bash 04-nccl.sh out
+```
+
+Script thực hiện:
+
+- Kiểm tra 8 Multus network trên mỗi Pod.
+- Kiểm tra RDMA device.
+- Chạy 2 node × 8 GPU.
+- Sử dụng 16 NCCL rank.
+- Ép sử dụng transport IB.
+- Kiểm tra kết quả AllReduce.
+- Lưu log riêng cho từng node.
+
+Kết quả mong muốn:
+
+```text
+ALLREDUCE_OK 0
+...
+ALLREDUCE_OK 15
+```
+
+Đồng thời kiểm tra log `NET/IB`, `GDRDMA` và counter từng NIC để xác nhận đường truyền thực tế.
+
+Dọn Pod sau khi hoàn thành:
+
+```bash
+kubectl delete -f out/40-test-0.yaml \
+               -f out/40-test-1.yaml
+```
+
+## Phương án B – MPIJob theo mẫu NVIDIA
+
+```bash
+kubectl create --dry-run=server \
+  -f out/50-mpi-optional.yaml
+```
+
+Sau khi xác nhận image đã có MPI, SSH server và nccl-tests:
+
+```bash
+kubectl create -f out/50-mpi-optional.yaml
+
+kubectl get pods -n runai-test -o wide
+```
+
+Bài test sử dụng:
+
+```bash
+all_reduce_perf_mpi -b 16 -e 16G -f 2 -g 1
+```
+
+Đây là tham số tương ứng bài kiểm thử InfiniBand SR-IOV NCCL của Run:ai dành cho B300. [run-ai-docs.nvidia.com](https://run-ai-docs.nvidia.com/self-hosted/getting-started/installation/bcm-install/validation-tests?utm_source=chatgpt.com)
+
+# 12. Bước 10 – Tạo profile trên Run:ai
+
+```bash
+cat out/runai.txt
+```
+
+Tạo Compute Resource tên `B300-8GPU-RDMA`.
+
+| Extended Resource | Quantity |
+|---|---:|
+| GPU Devices | 8 |
+| `nvidia.com/sriovib_resource_a` | 1 |
+| `nvidia.com/sriovib_resource_b` | 1 |
+| `nvidia.com/sriovib_resource_c` | 1 |
+| `nvidia.com/sriovib_resource_d` | 1 |
+| `nvidia.com/sriovib_resource_e` | 1 |
+| `nvidia.com/sriovib_resource_f` | 1 |
+| `nvidia.com/sriovib_resource_g` | 1 |
+| `nvidia.com/sriovib_resource_h` | 1 |
+
+Kèm theo Pod annotation:
+
+```yaml
+k8s.v1.cni.cncf.io/networks: "b300-ib-a,b300-ib-b,b300-ib-c,b300-ib-d,b300-ib-e,b300-ib-f,b300-ib-g,b300-ib-h"
+```
+
+Bộ cài sử dụng NetworkAttachmentDefinition ngay trong namespace project thử nghiệm, tránh phụ thuộc vào khả năng truy cập NAD chéo namespace.
+
+# 13. Tài liệu NVIDIA gốc để đối chiếu
+
+| STT | Tài liệu | Nội dung |
+|---|---|---|
+| 1 | [DGX B300 BasePOD Deployment Guide](https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html) | BCM, ibnet, MTU |
+| 2 | [DGX B300 Network Deployment Guide](https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-network.html) | XDR InfiniBand, UFM |
+| 3 | [Run:ai Air-gapped Deployment](https://run-ai-docs.nvidia.com/self-hosted/2.26/getting-started/installation/bcm-install/airgapped-deployment#configure-the-network-operator) | Quy trình Network Operator |
+| 4 | [DGX Explained – Network Operator Installation](https://docs.nvidia.com/dgx-superpod/dgx-explained/network-operator/latest/network-operator-installation.html) | Multi-Rail, 8 VF, IP Pool |
+| 5 | [Network Operator 26.1.2 Deployment](https://docs.nvidia.com/networking/network-operator/v26.1.2/deployment-guide-kubernetes) | Cấu hình đúng phiên bản |
+| 6 | [Run:ai B300 Configuration](https://run-ai-docs.nvidia.com/self-hosted/getting-started/installation/bcm-install/dgx-b300-configuration) | YAML tham chiếu B300 |
+| 7 | [Network Operator Validation](https://docs.nvidia.com/dgx-superpod/dgx-explained/network-operator/latest/validation.html) | Kiểm tra SR-IOV |
+| 8 | [Run:ai Validation Tests](https://run-ai-docs.nvidia.com/self-hosted/getting-started/installation/bcm-install/validation-tests) | NCCL Multi-node |
+| 9 | [Run:ai Compute Resources](https://run-ai-docs.nvidia.com/self-hosted/workloads-in-nvidia-run-ai/assets/compute-resources) | Extended Resources |
+
+## 14. Những điểm tôi đã điều chỉnh so với tài liệu gốc
+
+- Sử dụng `linkType: IB` thay cho mẫu B300 Ethernet/RoCE của Run:ai.
+- Sử dụng image tag Network Operator 26.1.2 tương ứng hệ thống.
+- Đề xuất 8 VF/NIC.
+- Giới hạn `maxUnavailable: 1` thay cho mẫu 100%.
+- Thử nghiệm trên DGX14 và DGX15.
+- Kiểm tra tránh chọn nhầm NIC đang phục vụ Lustre.
+- Bổ sung kiểm thử NCCL không phụ thuộc Internet.
+- Giữ nguyên MTU host do BCM quản lý.
+
+Ngoài ra, BCM 11.34.1 có công bố Kubernetes 1.36.6 và Network Operator 26.1.2, trong khi bảng hỗ trợ riêng của Network Operator 26.1.2 mới liệt kê Kubernetes đến 1.35. Cần lưu ý điểm này khi nghiệm thu chính thức. [Base Command Manager 11 Release Notes](https://docs.nvidia.com/base-command-manager/bcm-11-release-notes/bcm11-34-1.html?utm_source=chatgpt.com)
+
+---
+
+**Bước anh nên thực hiện ngay là chạy `01-precheck.sh` và gửi lại file log cho tôi.** Tôi sẽ dựa vào kết quả đó để xác định chính xác 8 PCI address, tên PF, số VF firmware hiện tại, cấu hình Network Operator và các thành phần có thể giữ nguyên.
+
+Bộ script đã được kiểm tra cú pháp, cấu trúc YAML và các tình huống lỗi bằng dữ liệu giả lập. Tôi chưa chạy trực tiếp trên cluster B300 của anh, vì vậy chưa nên kích hoạt policy trước khi đối chiếu log thực tế.
