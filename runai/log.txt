@@ -1,48 +1,32 @@
-**Chốt được nguyên nhân rồi anh. Chính xác là Fortinet Proxy đang chặn kết nối tới Run:ai.**
+Đúng rồi anh, terminal cũ vẫn giữ biến môi trường trước khi sửa `proxy.sh`. **Không cần chạy lại từ đầu, có thể cập nhật trực tiếp trong wizard đang chạy.**
 
-| Kiểm tra | Kết quả |
-|---|---|
-| DNS Run:ai | `10.64.105.106` — đúng |
-| Run:ai Gateway | `10.64.105.106` — đúng |
-| Qua Proxy `172.16.190.254` | **403 Forbidden** |
-| Bỏ qua Proxy | **200 OK** |
-| Token endpoint trực tiếp | 400 vì thiếu `grant_type` — đúng với bài test |
+### Bước 1. Vào Debug
 
-Trong `NO_PROXY` hiện tại có `.local` nhưng thiếu `.vpnlocal`. Python Requests cũng ưu tiên biến `no_proxy` viết thường. [Requests 2.34.2 documentation](https://requests.readthedocs.io/en/latest/_modules/requests/utils/?utm_source=chatgpt.com)
+Tại menu lỗi 403, chọn `d`.
 
-**Không cần sửa Keycloak, Gateway hay client secret ở bước này.**
+### Bước 2. Cập nhật NO_PROXY trực tiếp
 
-## 1. Sửa trực tiếp trong wizard đang chạy
-
-Tại menu lỗi 85%, chọn `d` vào Debug.
-
-Nhập lần lượt:
+Tại `ipdb>` nhập lần lượt:
 
 ```python
 !import os, requests
 ```
 
 ```python
-!os.environ["no_proxy"] = os.environ.get("no_proxy","") + ",runai-v2.misaonline.vpnlocal,10.64.105.106"
+!os.environ["no_proxy"] = os.environ.get("no_proxy","") + ",.misaonline.vpnlocal,10.64.105.106"
 ```
 
 ```python
-!os.environ["NO_PROXY"] = os.environ.get("NO_PROXY","") + ",runai-v2.misaonline.vpnlocal,10.64.105.106"
+!os.environ["NO_PROXY"] = os.environ.get("NO_PROXY","") + ",.misaonline.vpnlocal,10.64.105.106"
 ```
 
-Kiểm tra ngay trong Debug:
+### Bước 3. Kiểm tra
 
 ```python
-p requests.utils.get_environ_proxies("https://runai-v2.misaonline.vpnlocal")
+p not bool(requests.utils.get_environ_proxies("https://runai-v2.misaonline.vpnlocal"))
 ```
 
-Kết quả cần là:
-
-```python
-{}
-```
-
-Tiếp tục kiểm tra:
+Phải trả về `True`.
 
 ```python
 p requests.get("https://runai-v2.misaonline.vpnlocal/auth/realms/runai/.well-known/openid-configuration",verify=False,timeout=10).status_code
@@ -50,41 +34,50 @@ p requests.get("https://runai-v2.misaonline.vpnlocal/auth/realms/runai/.well-kno
 
 Phải trả về `200`.
 
-Kiểm tra thêm:
-
 ```python
 p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
 ```
 
 Phải trả về `True`.
 
-## 2. Kiểm tra cách thoát Debug an toàn
+### Bước 4. Reset stage để Retry
 
-**Chưa gõ `exit`, `continue` hay `self.run()`**, vì lần trước BCM đã tự skip stage khi thoát Debug.
+Nhập:
 
-Mở SSH khác chạy giúp mình đoạn sau để xem chính xác logic xử lý Debug của BCM đang cài:
-
-```bash
-F=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/engine/stagerunner.py
-
-{
-echo "========== DEBUG HANDLER =========="
-grep -nEi 'ipdb|post_mortem|debug|retry|\.ran|skip' "$F"
-
-echo "========== STAGE EXECUTION =========="
-sed -n '330,465p' "$F"
-} 2>&1 | tee /root/runai-debug-handler.log
+```python
+where
 ```
 
-## 3. Bổ sung NO_PROXY cho những lần chạy sau
+Sau đó nhập `u` từng lần cho đến khi tới frame:
 
-Chạy trong terminal Bash:
-
-```bash
-export no_proxy="${no_proxy},runai-v2.misaonline.vpnlocal,10.64.105.106"
-export NO_PROXY="${NO_PROXY},runai-v2.misaonline.vpnlocal,10.64.105.106"
+```text
+stagerunner.py(362)try_execute_stage()
 ```
 
-Hai lệnh này chỉ áp dụng cho shell hiện tại và các tiến trình khởi chạy sau đó. Wizard đang chạy phải sửa theo bước 1.
+Kiểm tra:
 
-**Gửi mình output bước 2 và kết quả kiểm tra trong Debug.** Lần này đã xác định chính xác nguyên nhân HTTP 403, cần xử lý đúng phần Retry để giữ được tiến trình 85% hiện tại.
+```python
+p stage.name
+```
+
+Nếu đúng `Setup Runai Cluster` thì chạy:
+
+```python
+!stage.ran = False
+```
+
+```python
+p stage.ran
+```
+
+Phải trả về `False`.
+
+### Bước 5. Tiếp tục cài đặt
+
+```python
+continue
+```
+
+Theo source `stagerunner.py` anh đã gửi, wizard sẽ quay lại vòng lặp và thử chạy lại stage 85%.
+
+**Quan trọng nhất là phải đặt `stage.ran = False` trước khi thoát Debug**, tránh lặp lại lỗi `Tag runai_user_token is not set` như hai lần trước.
