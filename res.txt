@@ -4,53 +4,38 @@ do
 
 echo "========== $NODE =========="
 
-ssh "$NODE" 'bash -s' <<'EOF'
+ssh "$NODE" '
+echo "----- ETCD ERROR -----"
 
-echo "===== 01. ETCD ERROR ====="
+journalctl -u etcd -b --no-pager -o cat |
+grep -E "discovery failed|creating peer listener failed|failed to start etcd|fatal" |
+tail -8
 
-journalctl -u etcd -b -n 100 --no-pager -o cat |
-grep -Ei 'fatal|error|failed' | tail -15
+echo "----- ETCD CERTIFICATE -----"
 
-echo "===== 02. ETCD CONFIG ====="
-
-cat /cm/local/apps/etcd/var/etc/etcd.conf
-
-echo "===== 03. CERTIFICATES ====="
-
-ls -lah /etc/kubernetes/pki/default/
 ls -lah /etc/kubernetes/pki/default/etcd/
 
-echo "===== 04. SERVICE USER ====="
+echo "----- CLIENT CERTIFICATE -----"
+
+ls -lah /etc/kubernetes/pki/default/apiserver-etcd*
+
+echo "----- ETCD CONFIG -----"
+
+grep -E "cert-file|key-file|ca-file|initial-cluster" \
+/cm/local/apps/etcd/var/etc/etcd.conf
+
+echo "----- SERVICE USER -----"
 
 systemctl show etcd -p User -p Group
 
-echo "===== 05. PERMISSION ====="
+echo "----- ETCD STATUS -----"
 
-P=/etc/kubernetes/pki/default
+systemctl is-active etcd
 
-for FILE in \
-"$P/etcd/ca.crt" \
-"$P/etcd/etcd-member.crt" \
-"$P/etcd/etcd-member.key" \
-"$P/apiserver-etcd-client.crt" \
-"$P/apiserver-etcd-client.key"
-do
-    if [ ! -e "$FILE" ]; then
-        echo "MISSING: $FILE"
-    elif runuser -u etcd -- test -r "$FILE"; then
-        echo "READABLE: $FILE"
-    else
-        echo "PERMISSION DENIED: $FILE"
-        namei -l "$FILE"
-    fi
-done
+echo "----- ETCD PORT -----"
 
-echo "===== 06. ETCD DATA ====="
-
-ls -ld /var/lib/etcd
-du -sh /var/lib/etcd
-
-EOF
+ss -lntp | grep -E "2379|2380"
+'
 
 done
-} 2>&1 | tee /root/etcd-cert-debug.log
+} 2>&1 | tee /root/etcd-rootcause.log
