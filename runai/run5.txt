@@ -1,0 +1,79 @@
+root@dgx2-bcm-hn01a:~/temp# bash res.txt
+========== 01. DNS ==========
+10.64.105.106   STREAM dgx2-metal-lb01v.misaonline.local
+10.64.105.106   DGRAM
+10.64.105.106   RAW
+========== 02. PROXY ==========
+no_proxy=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g
+NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local,.cm.cluster,.internal.local,.pxeboot.local,.svc,.cluster.local,master,dgx2-bcm-hn01a,dgx2-bcm-hn01b,dgx2-k8s-mt01,dgx2-k8s-mt02,dgx2-k8s-mt03,hl3-dgx-b300-02g,hl3-dgx-b300-02a,hl3-dgx-b300-02b,hl3-dgx-b300-02c,hl3-dgx-b300-02d,hl3-dgx-b300-02e,hl3-dgx-b300-02f,hl3-dgx-b300-02h
+https_proxy
+HTTPS_PROXY
+HTTP_PROXY
+http_proxy
+========== 03. OIDC DEFAULT ==========
+HTTP=403 IP=172.16.190.254
+========== 04. OIDC NO PROXY ==========
+HTTP=200 IP=10.64.105.106
+========== 05. TOKEN DEFAULT ==========
+HTTP/1.1 200 Connection established
+Proxy-Agent: Fortinet-Proxy/1.0
+
+HTTP/1.1 403 Forbidden
+Connection: close
+Content-Type: text/html
+Cache-Control: no-cache
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Security-Policy: frame-ancestors 'self'
+Content-Length: 34606
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=8; IE=EDGE">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style type="text/css">
+            body {
+                height: 100%;
+                font-family: Helvetica, Arial, sans-serif;
+                color: #6a6a6a;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            input[type=date], input[type=email], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], select, textarea {
+                color: #262626;
+                vertical-align: baseline;
+                margin: .2em;
+                bord
+========== 06. TOKEN NO PROXY ==========
+HTTP/2 400
+cache-control: no-store
+content-length: 84
+content-security-policy: script-src 'self' 'unsafe-eval' 'unsafe-inline' https://fonts.googleapis.com/; style-src 'self' https://fonts.googleapis.com/ 'unsafe-inline' blob:; connect-src 'self' wss: https: blob:; frame-src 'self' https: blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'self'; worker-src blob: 'self'; upgrade-insecure-requests
+content-type: application/json
+pragma: no-cache
+strict-transport-security: max-age=31536000; includeSubDomains
+x-robots-tag: none
+date: Wed, 23 Dec 2026 08:42:54 GMT
+x-envoy-upstream-service-time: 4
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+server: envoy
+
+{"error":"invalid_request","error_description":"Missing form parameter: grant_type"}
+
+========== 07. KEYCLOAK ERROR ==========
+========== 08. GATEWAY ==========
+NAMESPACE         NAME                    CLASS          ADDRESS          PROGRAMMED   AGE
+bcm-gateway       bcm-gateway             kgateway-ha2   10.64.105.49     True         3h51m
+knative-serving   knative-gateway         kgateway-ha3   10.64.105.107    True         28m
+knative-serving   knative-local-gateway   kgateway-ha3   10.150.117.148   True         28m
+runai-backend     runai-gateway           kgateway       10.64.105.106    True         3h45m
+runai-backend   runai-backend-httproute   ["runai-v2.misaonline.vpnlocal"]   3h45m
+No resources found
+root@dgx2-bcm-hn01a:~/temp#
