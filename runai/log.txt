@@ -1,56 +1,73 @@
-root@dgx2-bcm-hn01a:~/temp# python3 runai_pg41_pvc_test.py
-Context: kubernetes-admin@kubernetes namespace: runai-backend test ID: pg41-pvc-4c9634a21d7950
-dgx2-k8s-mt03 gpu-share:/dgx/cmshared nfs
-dgx2-k8s-mt01 gpu-share:/dgx/cmshared nfs
-dgx2-k8s-mt02 gpu-share:/dgx/cmshared nfs
-Admission preflight PASS. Scratch NFS: 10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950
-Test folder created, subPath data/16 UID=1001
-Temporary static PV and PVC Bound
-===== 1/4 dgx2-k8s-mt03 pod=pg41-pvc-4c9634a21d7950-0 =====
-10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 /bitnami/postgresql nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.105,local_lock=none,addr=10.64.105.72 0 0
-NFS41_RW_HARD_OK
-Image: nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
-PostgreSQL mount: 10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.105,local_lock=none,addr=10.64.105.72
-PostgreSQL 16.16 system_identifier=7722402631473344565 fsync=on synchronous_commit=on
-READBACK PASS rows=20000 sum=200010000 payload_errors=0
-COMMIT + CHECKPOINT PASS
-pod "pg41-pvc-4c9634a21d7950-0" deleted from runai-backend namespace
-Pod stopped, mount released on dgx2-k8s-mt03
-===== 2/4 dgx2-k8s-mt01 pod=pg41-pvc-4c9634a21d7950-1 =====
-10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 /bitnami/postgresql nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.103,local_lock=none,addr=10.64.105.72 0 0
-NFS41_RW_HARD_OK
-Image: nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
-PostgreSQL mount: 10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.103,local_lock=none,addr=10.64.105.72
-PostgreSQL 16.16 system_identifier=7722402631473344565 fsync=on synchronous_commit=on
-READBACK PASS rows=20000 sum=200010000 payload_errors=0
-READBACK PASS rows=40000 sum=800020000 payload_errors=0
-COMMIT + CHECKPOINT PASS
-pod "pg41-pvc-4c9634a21d7950-1" deleted from runai-backend namespace
-Pod stopped, mount released on dgx2-k8s-mt01
-===== 3/4 dgx2-k8s-mt02 pod=pg41-pvc-4c9634a21d7950-2 =====
-10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 /bitnami/postgresql nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.104,local_lock=none,addr=10.64.105.72 0 0
-NFS41_RW_HARD_OK
-Image: nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
-PostgreSQL mount: 10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.104,local_lock=none,addr=10.64.105.72
-PostgreSQL 16.16 system_identifier=7722402631473344565 fsync=on synchronous_commit=on
-READBACK PASS rows=40000 sum=800020000 payload_errors=0
-READBACK PASS rows=60000 sum=1800030000 payload_errors=0
-COMMIT + CHECKPOINT PASS
-pod "pg41-pvc-4c9634a21d7950-2" deleted from runai-backend namespace
-Pod stopped, mount released on dgx2-k8s-mt02
-===== 4/4 dgx2-k8s-mt03 pod=pg41-pvc-4c9634a21d7950-3 =====
-10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 /bitnami/postgresql nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.105,local_lock=none,addr=10.64.105.72 0 0
-NFS41_RW_HARD_OK
-Image: nvcr.io/nvidia/runai/postgresql@sha256:a649d25d7a63b2fb634171718111fd2b121ebdf2d866e3a7713a855af043642c
-PostgreSQL mount: 10.64.105.72:/dgx/cmshared/apps/kubernetes/default/var/volumes/pg41-pvc-4c9634a21d7950/data/16 nfs4 rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.64.105.105,local_lock=none,addr=10.64.105.72
-PostgreSQL 16.16 system_identifier=7722402631473344565 fsync=on synchronous_commit=on
-READBACK PASS rows=60000 sum=1800030000 payload_errors=0
-pod "pg41-pvc-4c9634a21d7950-3" deleted from runai-backend namespace
-Pod stopped, mount released on dgx2-k8s-mt03
-PASS NFS41 PVC: mt03 -> mt01 -> mt02 -> mt03, same database, 60000 rows verified
-Cleanup of test ID pg41-pvc-4c9634a21d7950
-secret "pg41-pvc-4c9634a21d7950" deleted from runai-backend namespace
-persistentvolumeclaim "pg41-pvc-4c9634a21d7950" deleted from runai-backend namespace
-persistentvolume "pg41-pvc-4c9634a21d7950" deleted
-Scratch directory removed
-CLEANUP PASS
+À, **không cần biết Client Secret để nhập thủ công**. Lần trước mình lấy trực tiếp từ Keycloak bằng `kcadm.sh`. Giờ làm tương tự.
+
+Nếu đang đứng ở `Client Secret:` thì nhấn Enter để quay lại `ipdb>`.
+
+## 1. Đăng nhập Keycloak tự động
+
+Mở một SSH khác trên BCM Headnode, chạy:
+
+```bash
+kubectl exec -n runai-backend keycloak-0 -c keycloak -- \
+sh -ec '
+export KC_CLI_PASSWORD="$KEYCLOAK_ADMIN_PASSWORD"
+
+/opt/keycloak/bin/kcadm.sh config credentials \
+--server http://127.0.0.1:8080/auth \
+--realm master \
+--user "$KEYCLOAK_ADMIN"
+'
+```
+
+Kiểm tra:
+
+```bash
+kubectl exec -n runai-backend keycloak-0 -c keycloak -- \
+/opt/keycloak/bin/kcadm.sh get clients \
+-r runai -q clientId=runai --fields id,clientId,publicClient
+```
+
+Nếu trả về `clientId: runai` và `publicClient: false` thì OK.
+
+## 2. Nạp tự động Client Secret vào ipdb
+
+Quay lại screen đang chạy `cm-runai-setup`.
+
+Tại `ipdb>` nhập **từng dòng** sau:
+
+```python
+!import os,json,subprocess
+```
+
+```python
+!kc = ["kubectl","--kubeconfig","/root/.kube/config-default","exec","-n","runai-backend","keycloak-0","-c","keycloak","--","/opt/keycloak/bin/kcadm.sh","get"]
+```
+
+```python
+!cid = json.loads(subprocess.check_output(kc+["clients","-r","runai","-q","clientId=runai","--fields","id,clientId"],text=True))[0]["id"]
+```
+
+```python
+!os.environ["RUNAI_OIDC_CLIENT_SECRET"] = json.loads(subprocess.check_output(kc+["clients/"+cid+"/client-secret","-r","runai"],text=True))["value"]
+```
+
+## 3. Kiểm tra đã nhận biến
+
+```python
+p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
+```
+
+Kết quả phải là:
+
+```text
+True
+```
+
+Sau đó:
+
+```python
+exit
+```
+
+Khi trở về menu setup, nhấn **`r`** để Retry.
+
+**Cách này tự động lấy Client Secret hiện tại từ Keycloak, không cần nhập tay, không cần hiển thị secret và không cần chạy lại setup từ đầu.** Phần đăng nhập sử dụng cấu hình của lần triển khai trước, nên nếu bước 1 báo lỗi thì gửi mình thông báo lỗi đó.
