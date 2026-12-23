@@ -1,66 +1,62 @@
 {
-echo "========== KERNEL =========="
-ssh dgx2-k8s-mt03 'uname -a; df -hT /var/lib/kubelet'
+NS=runai-backend
 
-echo "========== CREATE POSTGRES TEST =========="
+kubectl get pod runai-backend-postgresql-0 -n "$NS" -o json |
+python3 -c '
+import json,sys
 
-kubectl create -f - <<'EOF'
-apiVersion: v1
-kind: Pod
-metadata:
-  name: pg-local-test
-  namespace: runai-backend
-spec:
-  nodeSelector:
-    kubernetes.io/hostname: dgx2-k8s-mt03
-  serviceAccountName: runai-backend-postgresql
-  automountServiceAccountToken: false
-  restartPolicy: Never
-  tolerations:
-    - key: node-role.kubernetes.io/control-plane
-      operator: Exists
-      effect: NoSchedule
-  securityContext:
-    fsGroup: 1001
-  containers:
-    - name: postgresql
-      image: nvcr.io/nvidia/runai/postgresql:2.26.81
-      imagePullPolicy: IfNotPresent
-      securityContext:
-        runAsUser: 1001
-        runAsGroup: 0
-        runAsNonRoot: true
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop: ["ALL"]
-        seccompProfile:
-          type: RuntimeDefault
-      command:
-        - /bin/bash
-        - -ec
-        - |
-          id
-          df -hT /pgtest
-          /opt/bitnami/postgresql/bin/initdb \
-            -D /pgtest/data \
-            --locale=en_US.UTF-8 \
-            --encoding=UTF8
-          echo "========== LOCAL INITDB PASS =========="
-      volumeMounts:
-        - name: pgdata
-          mountPath: /pgtest
-  volumes:
-    - name: pgdata
-      emptyDir: {}
-EOF
+src=json.load(sys.stdin)["spec"]
+image=next(c["image"] for c in src["containers"]
+           if c["name"]=="postgresql")
 
-echo "========== TEST LOG =========="
+pod={
+ "apiVersion":"v1",
+ "kind":"Pod",
+ "metadata":{
+   "name":"pg-local-test-v2",
+   "namespace":"runai-backend"
+ },
+ "spec":{
+   "nodeSelector":{
+     "kubernetes.io/hostname":"dgx2-k8s-mt03"
+   },
+   "serviceAccountName":src["serviceAccountName"],
+   "imagePullSecrets":src.get("imagePullSecrets",[]),
+   "automountServiceAccountToken":False,
+   "restartPolicy":"Never",
+   "tolerations":src.get("tolerations",[]),
+   "securityContext":{"fsGroup":1001},
+   "containers":[{
+     "name":"postgresql",
+     "image":image,
+     "imagePullPolicy":"IfNotPresent",
+     "securityContext":{
+       "runAsUser":1001,
+       "runAsGroup":0,
+       "runAsNonRoot":True,
+       "allowPrivilegeEscalation":False,
+       "capabilities":{"drop":["ALL"]},
+       "seccompProfile":{"type":"RuntimeDefault"}
+     },
+     "command":["/bin/bash","-ec",
+       "id; df -hT /pgtest; /opt/bitnami/postgresql/bin/initdb -D /pgtest/data --locale=en_US.UTF-8 --encoding=UTF8; echo LOCAL_INITDB_PASS"
+     ],
+     "volumeMounts":[{"name":"pgdata","mountPath":"/pgtest"}]
+   }],
+   "volumes":[{"name":"pgdata","emptyDir":{}}]
+ }
+}
 
-kubectl logs -n runai-backend pg-local-test \
--f --pod-running-timeout=120s
+print(json.dumps(pod))
+' | kubectl create -f -
 
-echo "========== TEST STATUS =========="
+sleep 5
 
-kubectl get pod -n runai-backend pg-local-test -o wide
+kubectl get pod pg-local-test-v2 -n "$NS" -o wide
 
-} 2>&1 | tee /root/pg-local-test.log
+kubectl logs -n "$NS" pg-local-test-v2 \
+-f --pod-running-timeout=60s
+
+kubectl describe pod pg-local-test-v2 -n "$NS" | tail -20
+
+} 2>&1 | tee /root/pg-local-test-v2.log
