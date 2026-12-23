@@ -1,50 +1,24 @@
 {
-HOST=runai-v2.misaonline.vpnlocal
-URL="https://${HOST}/auth/realms/runai"
-NS=runai-backend
+echo "========== 01. RUNAI CONFIG =========="
+kubectl get runaiconfig -A
 
-echo "========== 01. DNS =========="
-getent ahostsv4 "$HOST"
+echo "========== 02. SUBDOMAIN CONFIG =========="
+kubectl get runaiconfig -A -o yaml |
+grep -iE 'subdomain|routing|domain|ingress|gateway'
 
-echo "========== 02. PROXY =========="
-env | grep -iE '^no_proxy='
-env | grep -iE '^(http|https|all)_proxy=' | cut -d= -f1
+echo "========== 03. HELM CONFIG =========="
+helm get values cluster-installer -n runai -a |
+grep -iE 'subdomain|routing|wildcard'
 
-echo "========== 03. OIDC DEFAULT =========="
-curl -ksS --max-time 10 \
-  -o /dev/null \
-  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
-  "$URL/.well-known/openid-configuration"
+echo "========== 04. GATEWAY LISTENER =========="
+kubectl get gateway runai-gateway -n runai-backend \
+-o jsonpath='{range .spec.listeners[*]}{.name}{"\t"}{.hostname}{"\t"}{.port}{"\n"}{end}'
 
-echo "========== 04. OIDC NO PROXY =========="
-curl -ksS --noproxy '*' --max-time 10 \
-  -o /dev/null \
-  -w 'HTTP=%{http_code} IP=%{remote_ip}\n' \
-  "$URL/.well-known/openid-configuration"
+echo "========== 05. HTTPROUTE =========="
+kubectl get httproute -A \
+-o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,HOST:.spec.hostnames,PATH:.spec.rules[*].matches[*].path.value'
 
-echo "========== 05. TOKEN DEFAULT =========="
-curl -ksS --max-time 10 -i \
-  -d '' \
-  "$URL/protocol/openid-connect/token" |
-  grep -vi '^set-cookie:' | head -c 1200
+echo "========== 06. INGRESS =========="
+kubectl get ingress -A
 
-echo
-echo "========== 06. TOKEN NO PROXY =========="
-curl -ksS --noproxy '*' --max-time 10 -i \
-  -d '' \
-  "$URL/protocol/openid-connect/token" |
-  grep -vi '^set-cookie:' | head -c 1200
-
-echo
-echo "========== 07. KEYCLOAK ERROR =========="
-kubectl logs -n "$NS" keycloak-0 -c keycloak \
-  --since=15m |
-  grep -Ei 'LOGIN_ERROR|invalid_client|invalid_grant|forbidden|https required|ssl_required|client_not_found' |
-  tail -20
-
-echo "========== 08. GATEWAY =========="
-kubectl get gateway -A
-kubectl get httproute -A | grep -Ei 'runai|keycloak'
-kubectl get ingress -A | grep -Ei 'runai|keycloak'
-
-} 2>&1 | tee /root/runai-403-check.log
+} 2>&1 | tee /root/runai-workspace-routing.log
