@@ -1,37 +1,78 @@
-{
-echo "========== 01. HELM RELEASE =========="
-helm list -A | grep -i runai
+(
+set -euo pipefail
+umask 077
 
-echo "========== 02. HELM HISTORY =========="
-helm history runai-cluster -n runai
+export KUBECONFIG=/root/.kube/config-default
 
-echo "========== 03. HELM USER VALUES =========="
-helm get values runai-cluster -n runai |
-grep -iE 'subdomain|routing|gateway|ingress|wildcard'
+NS=runai
+RELEASE=runai-cluster
+VERSION=2.26.81
+BACKUP="/root/runai-pathbased-$(date +%Y%m%d-%H%M%S)"
 
-echo "========== 04. HELM ALL VALUES =========="
-helm get values runai-cluster -n runai -a |
-grep -iE 'subdomain|routing|gateway|ingress|wildcard'
+mkdir -p "$BACKUP"
 
-echo "========== 05. RUNAI CONFIG =========="
-kubectl get runaiconfig runai -n runai \
--o jsonpath='{.spec.global.subdomainSupport}'
+echo "========== 01. CURRENT STATUS =========="
+kubectl config current-context
+helm list -n "$NS"
+helm history "$RELEASE" -n "$NS"
+
+echo "========== 02. BACKUP =========="
+helm get values "$RELEASE" -n "$NS" -o yaml \
+  > "$BACKUP/values.yaml"
+
+helm get values "$RELEASE" -n "$NS" -a -o yaml \
+  > "$BACKUP/values-all.yaml"
+
+kubectl get runaiconfig runai -n "$NS" -o yaml \
+  > "$BACKUP/runaiconfig.yaml"
+
+helm get manifest "$RELEASE" -n "$NS" \
+  > "$BACKUP/manifest.yaml"
+
+echo "Backup saved: $BACKUP"
+
+echo "========== 03. DOWNLOAD CHART =========="
+helm pull runai/runai-cluster \
+  --version "$VERSION" \
+  --destination "$BACKUP"
+
+CHART="$BACKUP/runai-cluster-${VERSION}.tgz"
+
+echo "========== 04. VERIFY CHART =========="
+helm show chart "$CHART" | grep -E '^(name|version|appVersion):'
+
+echo "========== 05. DRY RUN =========="
+helm upgrade "$RELEASE" "$CHART" \
+  -n "$NS" \
+  --reuse-values \
+  --set clusterConfig.global.subdomainSupport=false \
+  --dry-run=server \
+  --hide-secret > /dev/null
+
+echo "DRY RUN PASS"
+
+echo "========== 06. APPLY PATH BASED =========="
+helm upgrade "$RELEASE" "$CHART" \
+  -n "$NS" \
+  --reuse-values \
+  --set clusterConfig.global.subdomainSupport=false \
+  --wait \
+  --timeout 15m
+
+echo "========== 07. VERIFY HELM =========="
+helm get values "$RELEASE" -n "$NS" |
+  grep -i subdomainSupport
+
+echo "========== 08. VERIFY RUNAI CONFIG =========="
+kubectl get runaiconfig runai -n "$NS" \
+  -o jsonpath='{.spec.global.subdomainSupport}'
 echo
 
-echo "========== 06. HELM OWNER =========="
-kubectl get runaiconfig runai -n runai \
--o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-name}'
-echo
+echo "========== 09. POD STATUS =========="
+kubectl get pods -n "$NS"
 
-echo "========== 07. CRD SUPPORT =========="
-kubectl explain runaiconfig.spec.global.subdomainSupport
+echo "========== 10. HELM HISTORY =========="
+helm history "$RELEASE" -n "$NS"
 
-echo "========== 08. HELM REPOSITORY =========="
-helm repo list
-helm search repo runai-cluster
-
-echo "========== 09. LOCAL CHART =========="
-find /root /cm/local/apps /opt /tmp \
--type f -iname '*runai-cluster*.tgz' 2>/dev/null
-
-} 2>&1 | tee /root/runai-helm-routing-check.log
+echo "Backup directory: $BACKUP"
+)
