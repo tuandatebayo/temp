@@ -1,36 +1,56 @@
-**Được, có thể xử lý trực tiếp trong Debug mà không cần chạy lại từ đầu.**
+**Chốt được nguyên nhân rồi anh. Chính xác là Fortinet Proxy đang chặn kết nối tới Run:ai.**
 
-Mình vừa kiểm tra lại log và source code BCM lần trước. Sau khi gõ `exit`, BCM đã ghi nhận:
+| Kiểm tra | Kết quả |
+|---|---|
+| DNS Run:ai | `10.64.105.106` — đúng |
+| Run:ai Gateway | `10.64.105.106` — đúng |
+| Qua Proxy `172.16.190.254` | **403 Forbidden** |
+| Bỏ qua Proxy | **200 OK** |
+| Token endpoint trực tiếp | 400 vì thiếu `grant_type` — đúng với bài test |
 
-```text
-Skipping stage: runai: Setup Runai Cluster, ran is true
-```
+Trong `NO_PROXY` hiện tại có `.local` nhưng thiếu `.vpnlocal`. Python Requests cũng ưu tiên biến `no_proxy` viết thường. [Requests 2.34.2 documentation](https://requests.readthedocs.io/en/latest/_modules/requests/utils/?utm_source=chatgpt.com)
 
-Vì vậy phải **chạy lại stage bị lỗi ngay trong Debug trước khi thoát**.
+**Không cần sửa Keycloak, Gateway hay client secret ở bước này.**
 
-### Bước 1. Vào Debug
+## 1. Sửa trực tiếp trong wizard đang chạy
 
-Tại menu wizard, chọn `d` để vào `ipdb>`.
+Tại menu lỗi 85%, chọn `d` vào Debug.
 
-### Bước 2. Gắn lại Client Secret
-
-Nếu anh đã copy runai_oidc_start.py[runai_oidc_start.py](sandbox:/mnt/data/runai_oidc_start.py) vào `/root/temp/runai/` thì tận dụng luôn hàm lấy secret của script, không cần chạy script riêng.
-
-Nhập lần lượt từng dòng tại `ipdb>`:
-
-```python
-!import os, runpy
-```
+Nhập lần lượt:
 
 ```python
-!helper = runpy.run_path("/root/temp/runai/runai_oidc_start.py")
+!import os, requests
 ```
 
 ```python
-!exec("try:\n    os.environ['RUNAI_OIDC_CLIENT_SECRET'] = helper['lookup']()\nexcept SystemExit as e:\n    print(e)")
+!os.environ["no_proxy"] = os.environ.get("no_proxy","") + ",runai-v2.misaonline.vpnlocal,10.64.105.106"
 ```
 
-Kiểm tra:
+```python
+!os.environ["NO_PROXY"] = os.environ.get("NO_PROXY","") + ",runai-v2.misaonline.vpnlocal,10.64.105.106"
+```
+
+Kiểm tra ngay trong Debug:
+
+```python
+p requests.utils.get_environ_proxies("https://runai-v2.misaonline.vpnlocal")
+```
+
+Kết quả cần là:
+
+```python
+{}
+```
+
+Tiếp tục kiểm tra:
+
+```python
+p requests.get("https://runai-v2.misaonline.vpnlocal/auth/realms/runai/.well-known/openid-configuration",verify=False,timeout=10).status_code
+```
+
+Phải trả về `200`.
+
+Kiểm tra thêm:
 
 ```python
 p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
@@ -38,62 +58,33 @@ p bool(os.environ.get("RUNAI_OIDC_CLIENT_SECRET"))
 
 Phải trả về `True`.
 
-### Bước 3. Kiểm tra đúng stage
+## 2. Kiểm tra cách thoát Debug an toàn
 
-```python
-p type(self).__name__
+**Chưa gõ `exit`, `continue` hay `self.run()`**, vì lần trước BCM đã tự skip stage khi thoát Debug.
+
+Mở SSH khác chạy giúp mình đoạn sau để xem chính xác logic xử lý Debug của BCM đang cài:
+
+```bash
+F=/cm/local/apps/cm-setup/lib/python3.12/site-packages/cmsetup/engine/stagerunner.py
+
+{
+echo "========== DEBUG HANDLER =========="
+grep -nEi 'ipdb|post_mortem|debug|retry|\.ran|skip' "$F"
+
+echo "========== STAGE EXECUTION =========="
+sed -n '330,465p' "$F"
+} 2>&1 | tee /root/runai-debug-handler.log
 ```
 
-```python
-p install_type
+## 3. Bổ sung NO_PROXY cho những lần chạy sau
+
+Chạy trong terminal Bash:
+
+```bash
+export no_proxy="${no_proxy},runai-v2.misaonline.vpnlocal,10.64.105.106"
+export NO_PROXY="${NO_PROXY},runai-v2.misaonline.vpnlocal,10.64.105.106"
 ```
 
-```python
-p hasattr(self, "_create_cluster")
-```
+Hai lệnh này chỉ áp dụng cho shell hiện tại và các tiến trình khởi chạy sau đó. Wizard đang chạy phải sửa theo bước 1.
 
-Cần xác nhận đang ở stage tạo cluster, `install_type` là `self-hosted` và dòng cuối là `True`.
-
-### Bước 4. Chạy lại stage ngay trong Debug
-
-Nếu đúng các điều kiện trên và lần chạy hiện tại chưa tạo cluster thành công, nhập **một lần**:
-
-```python
-!self.run()
-```
-
-Lệnh này sẽ thực sự gọi lại quá trình lấy token và tạo cluster.
-
-Sau đó kiểm tra:
-
-```python
-p bool(self.state["runai_user_token"])
-```
-
-```python
-p bool(self.state["runai_cluster_id"])
-```
-
-```python
-p self.state["runai_version"]
-```
-
-Kết quả mong đợi:
-
-```text
-True
-True
-'2.26.81'
-```
-
-### Bước 5. Thoát Debug
-
-**Chỉ khi cả ba giá trị trên đã có**, nhập:
-
-```python
-continue
-```
-
-Nếu quay lại menu wizard, chưa chọn Retry ngay vì vừa chạy tạo cluster thủ công thành công.
-
-**Lưu ý:** Mình đã đối chiếu source của stage tạo cluster, nhưng chưa xác minh được chính xác cách phiên bản `stagerunner.py` hiện tại xử lý `continue`. Vì vậy, để chắc chắn nhất, anh chạy đến hết bước 4 rồi gửi mình ảnh kết quả trước khi thoát Debug. Đừng in trực tiếp giá trị token hoặc client secret.
+**Gửi mình output bước 2 và kết quả kiểm tra trong Debug.** Lần này đã xác định chính xác nguyên nhân HTTP 403, cần xử lý đúng phần Retry để giữ được tiến trình 85% hiện tại.
