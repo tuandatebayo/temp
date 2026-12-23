@@ -1,0 +1,94 @@
+root@dgx2-bcm-hn01a:~/temp# bash res.txt
+pod/pg-local-test-v3 created
+========== WAIT POSTGRES ==========
+pod/pg-local-test-v3 condition met
+========== POSTGRES LOG ==========
+postgresql 06:59:53.35 INFO  ==>
+postgresql 06:59:53.35 INFO  ==> Welcome to the Bitnami postgresql container
+postgresql 06:59:53.35 INFO  ==>
+postgresql 06:59:53.36 DEBUG ==> Configuring libnss_wrapper...
+postgresql 06:59:53.39 DEBUG ==> Copying files from /opt/bitnami/postgresql/conf.default to /opt/bitnami/postgresql/conf
+postgresql 06:59:53.40 INFO  ==> ** Starting PostgreSQL setup **
+postgresql 06:59:53.43 INFO  ==> Validating settings in POSTGRESQL_* env vars..
+postgresql 06:59:53.44 WARN  ==> POSTGRESQL_AUTH_METHOD is 'md5': md5 format is vulnerable to pass-the-hash attacks. Please consider using 'scram-sha-256' instead.
+postgresql 06:59:53.45 INFO  ==> Loading custom pre-init scripts...
+postgresql 06:59:53.46 INFO  ==> Initializing PostgreSQL database...
+postgresql 06:59:53.46 DEBUG ==> Ensuring expected directories/files exist...
+postgresql 06:59:53.49 INFO  ==> pg_hba.conf file not detected. Generating it...
+postgresql 06:59:53.49 INFO  ==> Generating local authentication configuration
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.UTF-8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /bitnami/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    /opt/bitnami/postgresql/bin/pg_ctl -D /bitnami/postgresql/data -l logfile start
+
+postgresql 06:59:54.91 INFO  ==> Starting PostgreSQL in background...
+server starting
+2026-12-23 06:59:55.102 GMT [62] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.5.0, 64-bit
+2026-12-23 06:59:55.102 GMT [62] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-12-23 06:59:55.111 GMT [62] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-23 06:59:55.117 GMT [67] LOG:  database system was shut down at 2026-12-23 06:59:54 GMT
+2026-12-23 06:59:55.122 GMT [62] LOG:  database system is ready to accept connections
+CREATE DATABASE
+postgresql 06:59:56.02 INFO  ==> Changing password of postgres
+ALTER ROLE
+postgresql 06:59:56.05 INFO  ==> Creating user user
+CREATE ROLE
+postgresql 06:59:56.08 INFO  ==> Granting access to "user" to the database "backend"
+GRANT
+ALTER DATABASE
+postgresql 06:59:56.10 INFO  ==> Setting ownership for the 'public' schema database "backend" to "user"
+ALTER SCHEMA
+postgresql 06:59:56.14 INFO  ==> Configuring replication parameters
+postgresql 06:59:56.19 INFO  ==> Configuring synchronous_replication
+postgresql 06:59:56.20 INFO  ==> Configuring fsync
+postgresql 06:59:56.24 INFO  ==> Stopping PostgreSQL...
+waiting for server to shut down....2026-12-23 06:59:56.249 GMT [62] LOG:  received fast shutdown request
+2026-12-23 06:59:56.252 GMT [62] LOG:  aborting any active transactions
+2026-12-23 06:59:56.254 GMT [62] LOG:  background worker "logical replication launcher" (PID 70) exited with exit code 1
+2026-12-23 06:59:56.256 GMT [65] LOG:  shutting down
+2026-12-23 06:59:56.258 GMT [65] LOG:  checkpoint starting: shutdown immediate
+2026-12-23 06:59:56.310 GMT [65] LOG:  checkpoint complete: wrote 944 buffers (5.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.037 s, sync=0.008 s, total=0.054 s; sync files=308, longest=0.005 s, average=0.001 s; distance=4361 kB, estimate=4361 kB; lsn=0/194B2E8, redo lsn=0/194B2E8
+2026-12-23 06:59:56.316 GMT [62] LOG:  database system is shut down
+ done
+server stopped
+postgresql 06:59:56.35 INFO  ==> Loading custom scripts...
+postgresql 06:59:56.36 INFO  ==> Enabling remote connections
+postgresql 06:59:56.38 INFO  ==> ** PostgreSQL setup finished! **
+
+postgresql 06:59:56.42 INFO  ==> ** Starting PostgreSQL **
+2026-12-23 06:59:56.599 GMT [1] LOG:  pgaudit extension initialized
+2026-12-23 06:59:56.608 GMT [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.5.0, 64-bit
+2026-12-23 06:59:56.608 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-23 06:59:56.608 GMT [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-23 06:59:56.614 GMT [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-23 06:59:56.622 GMT [145] LOG:  database system was shut down at 2026-12-23 06:59:56 GMT
+2026-12-23 06:59:56.631 GMT [1] LOG:  database system is ready to accept connections
+========== POD STATUS ==========
+NAME               READY   STATUS    RESTARTS   AGE   IP               NODE            NOMINATED NODE   READINESS GATES
+pg-local-test-v3   1/1     Running   0          16s   10.126.208.149   dgx2-k8s-mt03   <none>           <none>
+========== DATABASE CHECK ==========
+127.0.0.1:5432 - accepting connections
+========== FILESYSTEM ==========
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda2      xfs   200G   22G  179G  11% /bitnami/postgresql
