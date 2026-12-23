@@ -1,64 +1,41 @@
 {
-echo "========== 01. HOSTNAME =========="
+ssh dgx2-k8s-mt03 'unshare --mount --propagation private bash -s' <<'EOF'
+
+echo "========== HOST =========="
 hostname
 uname -r
-date
 
-echo "========== 02. CURRENT NFS MOUNT =========="
-findmnt -T /cm/shared -o TARGET,SOURCE,FSTYPE,OPTIONS
-
-echo "========== 03. ALL NFS MOUNTS =========="
-findmnt -t nfs,nfs4
-
-echo "========== 04. KERNEL MOUNT OPTIONS =========="
-grep ' /cm/shared ' /proc/mounts
-
-echo "========== 05. NFSSTAT =========="
-nfsstat -m
-
-echo "========== 06. FSTAB =========="
-grep -E 'cm/shared|gpu-share|10.64.105.72' /etc/fstab
-
-echo "========== 07. NFS CLIENT CONFIG =========="
+echo "========== CURRENT CONFIG =========="
+findmnt -T /cm/shared
 grep -Ev '^[[:space:]]*(#|$)' /etc/nfsmount.conf
 
-echo "========== 08. SYSTEMD MOUNT =========="
-systemctl cat cm-shared.mount
+T=$(mktemp -d /mnt/nfs-test-XXXXXX) || exit 1
 
-echo "========== 09. BCM HEADNODE FSMOUNTS =========="
-cmsh -c "device use $(hostname -s); fsmounts; list"
+trap 'umount "$T" 2>/dev/null; rmdir "$T" 2>/dev/null' EXIT
 
-echo "========== 10. BCM SHARED DETAIL =========="
-cmsh -c "device use $(hostname -s); fsmounts; use /cm/shared; show"
-
-echo "========== 11. BCM CATEGORY =========="
-cmsh -c "category; list"
-
-echo "========== 12. K8S MASTER FSMOUNTS =========="
-for NODE in dgx2-k8s-mt01 dgx2-k8s-mt02 dgx2-k8s-mt03
+for VER in 4.1 4.2 4.0
 do
-    echo "----- $NODE -----"
-    cmsh -c "device use $NODE; fsmounts; list"
+    echo "========== TEST NFS $VER =========="
+
+    if timeout 30 mount -v -t nfs \
+        -o ro,nfsvers=$VER,hard,proto=tcp,retry=0 \
+        10.64.105.72:/dgx/cmshared "$T"
+    then
+        echo "MOUNT NFS $VER PASS"
+
+        findmnt -T "$T" -o TARGET,SOURCE,FSTYPE,OPTIONS
+        timeout 10 df -hT "$T"
+        timeout 10 ls -ldn "$T" "$T/apps" "$T/apps/kubernetes"
+
+        umount "$T" || exit 1
+    else
+        echo "MOUNT NFS $VER FAILED"
+        mountpoint -q "$T" && exit 1
+    fi
 done
 
-echo "========== 13. NFS MOUNTSTATS =========="
-mountstats /cm/shared
+echo "========== ORIGINAL MOUNT =========="
+findmnt -T /cm/shared
 
-echo "========== 14. NFS SERVER PROTOCOL =========="
-rpcinfo -p 10.64.105.72
-
-echo "========== 15. NFS EXPORT LIST =========="
-showmount -e 10.64.105.72
-
-echo "========== 16. DNS RESOLUTION =========="
-getent hosts gpu-share
-
-echo "========== 17. NETWORK ROUTE =========="
-ip route get 10.64.105.72
-
-echo "========== 18. NFS KERNEL ERRORS =========="
-journalctl -k --since "24 hours ago" --no-pager |
-grep -Ei 'nfs|rpc|stale|not responding|I/O error' |
-tail -80
-
-} 2>&1 | tee /root/bcm-nfs-full-check.log
+EOF
+} 2>&1 | tee /root/nfs-version-test.log
