@@ -1,0 +1,1430 @@
+Log precheck-20261224-093821.log
+kubernetes-admin@default
+NAME               STATUS   ROLES                               AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+dgx2-k8s-mt01      Ready    control-plane,master,runai-system   22h   v1.36.6   10.64.105.103   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+dgx2-k8s-mt02      Ready    control-plane,master,runai-system   22h   v1.36.6   10.64.105.104   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+dgx2-k8s-mt03      Ready    control-plane,master,runai-system   22h   v1.36.6   10.64.105.105   <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02a   Ready    worker                              22h   v1.36.6   10.64.105.31    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02c   Ready    worker                              22h   v1.36.6   10.64.105.33    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02d   Ready    worker                              22h   v1.36.6   10.64.105.34    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02f   Ready    worker                              22h   v1.36.6   10.64.105.36    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02g   Ready    worker                              22h   v1.36.6   10.64.105.37    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+hl3-dgx-b300-02h   Ready    worker                              22h   v1.36.6   10.64.105.38    <none>        Ubuntu 24.04.4 LTS   6.8.0-149-generic (amd64)   containerd://2.3.2
+NAME               STATUS   ROLES    AGE   VERSION   B300-IB-PILOT   OPERATOR.MOFED.WAIT
+hl3-dgx-b300-02g   Ready    worker   22h   v1.36.6                   false
+hl3-dgx-b300-02h   Ready    worker   22h   v1.36.6                   false
+cm-kubernetes-mpi-operator	cm              	1       	2026-12-23 11:10:48.52023658 +0700 +07 	deployed	mpi-operator-0.8.0                     	0.8.0      
+gpu-operator              	gpu-operator    	2       	2026-12-23 11:57:08.078890577 +0700 +07	deployed	gpu-operator-v26.3.3                   	v26.3.3    
+network-operator          	network-operator	1       	2026-12-23 11:19:26.288523341 +0700 +07	deployed	network-operator-26.1.2                	v26.1.2    
+gpu-operator       gpu-operator-node-feature-discovery-gc-847bb8f7b6-gzndz          1/1     Running     0             22h   10.126.133.130   hl3-dgx-b300-02c   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-master-d98f944cd-xf7s7       1/1     Running     0             22h   10.126.240.1     dgx2-k8s-mt01      <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-5c7mw       1/1     Running     0             22h   10.126.15.2      hl3-dgx-b300-02d   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-5xvbw       1/1     Running     0             22h   10.126.50.67     hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-b5w7t       1/1     Running     0             22h   10.126.203.2     hl3-dgx-b300-02f   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-jqnt9       1/1     Running     0             22h   10.126.133.129   hl3-dgx-b300-02c   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-ls4xq       1/1     Running     0             22h   10.126.178.130   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-qzq44       1/1     Running     0             22h   10.126.136.73    hl3-dgx-b300-02a   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-74fsn                 1/1     Running     0             22h   10.126.50.66     hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-7r7kl                 1/1     Running     0             22h   10.126.240.2     dgx2-k8s-mt01      <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-c5ptz                 1/1     Running     0             22h   10.126.169.136   dgx2-k8s-mt02      <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-cxjp6                 1/1     Running     0             22h   10.126.136.74    hl3-dgx-b300-02a   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-g7d7k                 1/1     Running     0             22h   10.126.178.129   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-qw548                 1/1     Running     0             22h   10.126.208.130   dgx2-k8s-mt03      <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-snwrr                 1/1     Running     0             22h   10.126.203.1     hl3-dgx-b300-02f   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-tdrx6                 1/1     Running     0             22h   10.126.133.131   hl3-dgx-b300-02c   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-x2twl                 1/1     Running     0             22h   10.126.15.3      hl3-dgx-b300-02d   <none>           <none>
+network-operator   network-operator-88b877dc8-ht926                                 1/1     Running     0             22h   10.126.208.133   dgx2-k8s-mt03      <none>           <none>
+network-operator   network-operator-maintenance-operator-7ffb6c78cb-dhrpc           1/1     Running     0             22h   10.126.208.132   dgx2-k8s-mt03      <none>           <none>
+network-operator   network-operator-sriov-network-operator-7d5488b8cd-mtmbk         1/1     Running     0             22h   10.126.240.4     dgx2-k8s-mt01      <none>           <none>
+network-operator   sriov-network-config-daemon-5gfkm                                1/1     Running     0             19h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+network-operator   sriov-network-config-daemon-p7tkd                                1/1     Running     0             19h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+network-operator   sriov-network-config-daemon-s9ppv                                1/1     Running     0             19h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+network-operator   sriov-network-config-daemon-tcqsz                                1/1     Running     0             19h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+network-operator   sriov-network-config-daemon-vwzm2                                1/1     Running     0             19h   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+network-operator   sriov-network-config-daemon-zp4mj                                1/1     Running     0             19h   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+NAME                 STATUS   AGE
+alloy                Active   22h
+bcm-gateway          Active   21h
+calico-system        Active   22h
+cm                   Active   22h
+cm-permissions       Active   22h
+cmkpm-system         Active   22h
+default              Active   22h
+gpu-operator         Active   22h
+grafana              Active   22h
+kgateway-system      Active   22h
+knative-eventing     Active   21h
+knative-operator     Active   22h
+knative-serving      Active   21h
+kube-node-lease      Active   22h
+kube-public          Active   22h
+kube-system          Active   22h
+kubeflow             Active   21h
+loki                 Active   22h
+lws-system           Active   22h
+metallb-system       Active   22h
+network-operator     Active   22h
+nim-operator         Active   22h
+prometheus           Active   22h
+runai                Active   18h
+runai-backend        Active   21h
+runai-demo           Active   16h
+runai-reservation    Active   17h
+runai-scale-adjust   Active   17h
+runai-test-project   Active   17h
+tigera-operator      Active   22h
+dgx-internal          Internal       24             10.64.105.0      internal.local         no     no    
+dgx-pxeboot           Internal       24             10.64.106.0      pxeboot.local          no     no    
+globalnet             Global         0              0.0.0.0          cm.cluster             no     no    
+ibnet                 Internal       16             10.65.0.0        ib.local               no     no    
+kube-default-pod      Internal       16             10.126.0.0       pod.cluster.local      no     no    
+kube-default-service  Internal       16             10.150.0.0       service.cluster.local  no     no    
+Name                             ibnet                                           
+Private Cloud                                                                    
+Revision                                                                         
+Domain Name                      ib.local                                        
+Type                             Internal                                        
+MTU                              4000                                            
+Allow autosign                   Automatic                                       
+Write DNS zone                   both                                            
+Node booting                     no                                              
+Lock down dhcpd                  no                                              
+Management allowed               no                                              
+Search domain index              0                                               
+Exclude from search domain       no                                              
+Disable automatic exports        no                                              
+Base address                     10.65.0.0                                       
+Broadcast address                10.65.255.255                                   
+Dynamic range start              0.0.0.0                                         
+Dynamic range end                0.0.0.0                                         
+Netmask bits                     16                                              
+Gateway                          0.0.0.0                                         
+Gateway metric                   0                                               
+IPv6                             no                                              
+Cloud Subnet ID                                                                  
+EC2AvailabilityZone                                                              
+Layer3                           no                                              
+Notes                            <0B>                                            
+===== nicclusterpolicies.mellanox.com =====
+===== sriovoperatorconfigs.sriovnetwork.openshift.io =====
+default {
+  "configDaemonNodeSelector": {
+    "beta.kubernetes.io/os": "linux",
+    "network.nvidia.com/operator.mofed.wait": "false"
+  },
+  "configurationMode": "daemon",
+  "disableDrain": false,
+  "enableInjector": false,
+  "enableOperatorWebhook": false,
+  "logLevel": 2
+}
+===== sriovnetworkpoolconfigs.sriovnetwork.openshift.io =====
+===== sriovnetworknodepolicies.sriovnetwork.openshift.io =====
+===== sriovibnetworks.sriovnetwork.openshift.io =====
+===== network-attachment-definitions.k8s.cni.cncf.io =====
+No resources found
+===== sriovnetworknodestates.sriovnetwork.openshift.io =====
+NAMESPACE          NAME               SYNC STATUS   DESIRED SYNC STATE   CURRENT SYNC STATE   AGE
+network-operator   hl3-dgx-b300-02a   Succeeded     Idle                 Idle                 19h
+network-operator   hl3-dgx-b300-02c   Succeeded     Idle                 Idle                 19h
+network-operator   hl3-dgx-b300-02d   Succeeded     Idle                 Idle                 19h
+network-operator   hl3-dgx-b300-02f   Succeeded     Idle                 Idle                 19h
+network-operator   hl3-dgx-b300-02g   Succeeded     Idle                 Idle                 19h
+network-operator   hl3-dgx-b300-02h   Succeeded     Idle                 Idle                 19h
+===== ippools.nv-ipam.nvidia.com =====
+error: the server doesn't have a resource type "ippools"
+===== ippools.crd.projectcalico.org =====
+NAME                  AGE
+default-ipv4-ippool   22h
+===== servicecidrs =====
+NAME         CIDRS           AGE
+kubernetes   10.150.0.0/16   22h
+===== ipaddresspools.metallb.io =====
+NAMESPACE        NAME                                      AUTO ASSIGN   AVOID BUGGY IPS   ADDRESSES
+metallb-system   gateway-bcm-gateway-bcm-gateway           true          false             ["10.64.105.49/32"]
+metallb-system   gateway-knative-serving-knative-gateway   true          false             ["10.64.105.107/32"]
+metallb-system   gateway-runai-backend-runai-gateway       true          false             ["10.64.105.106/32"]
+===== hl3-dgx-b300-02g =====
+bond         bond0                  0.0.0.0          dgx-internal     always  
+physical     eno1 [prov]            10.64.106.25     dgx-pxeboot      always  
+physical     enp204s0f1np1 (bond0)  0.0.0.0                           always  
+physical     enp83s0f1np1 (bond0)   0.0.0.0                           always  
+physical     ibp112s0               10.65.6.25       ibnet            always  
+physical     ibp151s0               10.65.2.25       ibnet            always  
+physical     ibp185s0               10.65.4.25       ibnet            always  
+physical     ibp220s0               10.65.3.25       ibnet            always  
+physical     ibp237s0               10.65.1.25       ibnet            always  
+physical     ibp23s0                10.65.5.25       ibnet            always  
+physical     ibp57s0                10.65.7.25       ibnet            always  
+physical     ibp95s0                10.65.8.25       ibnet            always  
+vlan         bond0.242              10.64.105.37     dgx-internal     always  
+Allocatable: {'nvidia.com/gpu': '8'}
+NAMESPACE          NAME                                                         READY   STATUS      RESTARTS      AGE   IP              NODE               NOMINATED NODE   READINESS GATES
+alloy              alloy-mqs5q                                                  2/2     Running     0             21h   10.126.50.89    hl3-dgx-b300-02g   <none>           <none>
+calico-system      calico-node-hd2c5                                            1/1     Running     0             22h   10.64.105.37    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       gpu-feature-discovery-qfc4n                                  1/1     Running     0             22h   10.126.50.72    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-5xvbw   1/1     Running     0             22h   10.126.50.67    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-74fsn             1/1     Running     0             22h   10.126.50.66    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-container-toolkit-daemonset-m9dwq                     1/1     Running     0             21h   10.126.50.91    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-cuda-validator-xnvqj                                  0/1     Completed   0             22h   <none>          hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-dcgm-exporter-8z6tf                                   1/1     Running     0             22h   10.126.50.70    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-device-plugin-daemonset-dvs7r                         1/1     Running     0             22h   10.126.50.71    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-mig-manager-kgtzd                                     1/1     Running     0             22h   10.126.50.74    hl3-dgx-b300-02g   <none>           <none>
+gpu-operator       nvidia-operator-validator-slv8s                              1/1     Running     0             22h   10.126.50.69    hl3-dgx-b300-02g   <none>           <none>
+grafana            grafana-operator-5f9d5475d5-cjtjx                            1/1     Running     0             22h   10.126.50.75    hl3-dgx-b300-02g   <none>           <none>
+kgateway-system    kgateway-65f9fb45dc-pnwlz                                    1/1     Running     0             22h   10.126.50.77    hl3-dgx-b300-02g   <none>           <none>
+knative-serving    knative-gateway-5bd9496d56-npgbz                             1/1     Running     0             18h   10.126.50.103   hl3-dgx-b300-02g   <none>           <none>
+knative-serving    knative-local-gateway-76bbc9f7d8-hlhws                       1/1     Running     0             18h   10.126.50.102   hl3-dgx-b300-02g   <none>           <none>
+kube-system        kube-proxy-qtcc5                                             1/1     Running     0             22h   10.64.105.37    hl3-dgx-b300-02g   <none>           <none>
+kube-system        kube-state-metrics-668f68f87c-psxq5                          1/1     Running     0             22h   10.126.50.78    hl3-dgx-b300-02g   <none>           <none>
+loki               loki-canary-6mkfq                                            1/1     Running     0             21h   10.126.50.88    hl3-dgx-b300-02g   <none>           <none>
+loki               loki-gateway-5f95f95f96-j49xk                                1/1     Running     0             21h   10.126.50.87    hl3-dgx-b300-02g   <none>           <none>
+metallb-system     metallb-controller-bc9cbb54b-kqppl                           1/1     Running     0             22h   10.126.50.65    hl3-dgx-b300-02g   <none>           <none>
+metallb-system     metallb-frr-k8s-ct6fn                                        5/5     Running     0             22h   10.64.105.37    hl3-dgx-b300-02g   <none>           <none>
+network-operator   sriov-network-config-daemon-vwzm2                            1/1     Running     0             19h   10.64.105.37    hl3-dgx-b300-02g   <none>           <none>
+prometheus         alertmanager-kube-prometheus-stack-alertmanager-0            2/2     Running     0             22h   10.126.50.83    hl3-dgx-b300-02g   <none>           <none>
+prometheus         kube-prometheus-stack-prometheus-node-exporter-2jxgd         1/1     Running     0             22h   10.64.105.37    hl3-dgx-b300-02g   <none>           <none>
+prometheus         prometheus-adapter-798445d67d-txknl                          1/1     Running     0             22h   10.126.50.76    hl3-dgx-b300-02g   <none>           <none>
+prometheus         prometheus-kube-prometheus-stack-prometheus-0                2/2     Running     0             22h   10.126.50.84    hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-authorization-migrator-dg4ct                   0/1     Completed   0             17h   10.126.50.121   hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-cluster-migrator-58vcg                         0/1     Completed   0             17h   10.126.50.122   hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-identity-manager-reconciler-n6twg              0/1     Completed   0             17h   10.126.50.123   hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-metric-stores-migrator-ptw9p                   0/1     Completed   0             17h   10.126.50.124   hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-nats-0                                         1/1     Running     1 (21h ago)   21h   10.126.50.92    hl3-dgx-b300-02g   <none>           <none>
+runai-backend      runai-backend-org-units-migrator-ld7wd                       0/1     Completed   0             17h   10.126.50.125   hl3-dgx-b300-02g   <none>           <none>
+runai              cluster-redis-5556d89cfd-x5r64                               1/1     Running     0             17h   10.126.50.98    hl3-dgx-b300-02g   <none>           <none>
+runai              engine-operator-55575b595-fhgtk                              1/1     Running     0             17h   10.126.50.79    hl3-dgx-b300-02g   <none>           <none>
+runai              external-workload-integrator-849dd8cf7b-8nh7w                1/1     Running     1 (17h ago)   17h   10.126.50.85    hl3-dgx-b300-02g   <none>           <none>
+runai              metrics-exporter-6f59466c4-8vck4                             1/1     Running     0             17h   10.126.50.82    hl3-dgx-b300-02g   <none>           <none>
+runai              runai-container-toolkit-cwmhb                                1/1     Running     0             17h   10.126.50.99    hl3-dgx-b300-02g   <none>           <none>
+runai              runai-job-controller-748c564486-b6nhz                        1/1     Running     0             17h   10.126.50.97    hl3-dgx-b300-02g   <none>           <none>
+runai              runai-node-exporter-ffmkb                                    1/1     Running     0             17h   10.126.50.100   hl3-dgx-b300-02g   <none>           <none>
+runai              runai-operator-6fb88d4d7b-fr2x4                              1/1     Running     0             17h   10.126.50.80    hl3-dgx-b300-02g   <none>           <none>
+runai              shared-objects-controller-5d5cc8c5cf-d4cq8                   1/1     Running     0             17h   10.126.50.90    hl3-dgx-b300-02g   <none>           <none>
+runai              status-updater-557d756456-lhsxs                              1/1     Running     0             17h   10.126.50.68    hl3-dgx-b300-02g   <none>           <none>
+runai              workload-exporter-596bdb9df-stqbj                            1/1     Running     0             17h   10.126.50.86    hl3-dgx-b300-02g   <none>           <none>
+runai              workload-overseer-6b77cfdd46-plvs7                           1/1     Running     0             17h   10.126.50.96    hl3-dgx-b300-02g   <none>           <none>
+hl3-dgx-b300-02g
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eno1             UP             10.64.106.25/24 fe80::4ebb:47ff:fec5:35d8/64 
+bmc_redfish0     DOWN           
+enp83s0f1np1     UP             
+enp204s0f1np1    UP             
+ibo10            UP             10.65.5.25/16 fe80::4a31:603:73:db76/64 
+ibo4             DOWN           
+ibs301f1         DOWN           
+ibs301f2         DOWN           
+ibs301f3         DOWN           
+ibo12            UP             10.65.7.25/16 fe80::4a31:603:73:db66/64 
+ibp83s0f0        DOWN           
+ibo13            UP             10.65.8.25/16 fe80::4a31:603:73:db86/64 
+ibo11            UP             10.65.6.25/16 fe80::4a31:603:73:db56/64 
+ibo7             UP             10.65.2.25/16 fe80::4a31:603:73:db36/64 
+ibo9             UP             10.65.4.25/16 fe80::4a31:603:73:db26/64 
+ibp204s0f0       DOWN           
+ibo8             UP             10.65.3.25/16 fe80::4a31:603:73:db46/64 
+ibo6             UP             10.65.1.25/16 fe80::4a31:603:73:db16/64 
+bond0            UP             fe80::44d9:3bff:febb:f364/64 
+bond0.242@bond0  UP             10.64.105.37/24 fe80::44d9:3bff:febb:f364/64 
+tmfifo_net0      UNKNOWN        fe80::21a:caff:feff:ff02/64 
+tmfifo_net1      UNKNOWN        fe80::21a:caff:feff:ff04/64 
+tunl0@NONE       UNKNOWN        10.126.50.64/32 
+cali989bafbf299@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+caliefc4b8e1aef@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali90f7e4a3006@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+caliaa01b61be27@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali61ac0ab1a74@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali4baa2d0ab41@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia19b1ea064d@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+califfb9c1be6d9@if3 UP             fe80::1039:89ff:fe33:7010/64 
+caliaf7d2cfc608@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+califfa22cb2761@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calid2506c3ba03@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali32e3c9cdf99@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali5a0111fc3cf@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+califff0efda88d@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali40b20a26259@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calid9fe236f146@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali5701cadf301@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali963f80c51d2@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia6891dcd294@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calie1e0ba05bad@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali3562d9b9e0b@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali7802d10aa10@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali838f92df11a@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia1e27465f35@if3 UP             fe80::985b:42ff:fea6:11b4/64 
+cali5d08fb355ec@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calid5e7b0f15cc@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+caliad4dcbf5845@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calib44d0190f15@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia0c685fbc9b@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali9da2de88e8e@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali43a5ddd692d@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia51115dab5a@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali950944d6e73@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+default via 10.64.105.254 dev bond0.242 onlink 
+10.64.105.0/24 dev bond0.242 proto kernel scope link src 10.64.105.37 
+10.64.106.0/24 dev eno1 proto kernel scope link src 10.64.106.25 
+10.65.0.0/16 dev ibo11 proto kernel scope link src 10.65.6.25 
+10.65.0.0/16 dev ibo7 proto kernel scope link src 10.65.2.25 
+10.65.0.0/16 dev ibo9 proto kernel scope link src 10.65.4.25 
+10.65.0.0/16 dev ibo8 proto kernel scope link src 10.65.3.25 
+10.65.0.0/16 dev ibo6 proto kernel scope link src 10.65.1.25 
+10.65.0.0/16 dev ibo10 proto kernel scope link src 10.65.5.25 
+10.65.0.0/16 dev ibo12 proto kernel scope link src 10.65.7.25 
+10.65.0.0/16 dev ibo13 proto kernel scope link src 10.65.8.25 
+10.126.15.0/26 via 10.64.105.34 dev tunl0 proto bird metric 1024 onlink 
+blackhole 10.126.50.64/26 proto bird 
+10.126.50.65 dev cali989bafbf299 scope link metric 1024 
+10.126.50.66 dev caliefc4b8e1aef scope link metric 1024 
+10.126.50.67 dev cali90f7e4a3006 scope link metric 1024 
+10.126.50.68 dev caliad4dcbf5845 scope link metric 1024 
+10.126.50.69 dev caliaa01b61be27 scope link metric 1024 
+10.126.50.70 dev cali61ac0ab1a74 scope link metric 1024 
+10.126.50.71 dev cali4baa2d0ab41 scope link metric 1024 
+10.126.50.72 dev calia19b1ea064d scope link metric 1024 
+10.126.50.74 dev califfb9c1be6d9 scope link metric 1024 
+10.126.50.75 dev caliaf7d2cfc608 scope link metric 1024 
+10.126.50.76 dev califfa22cb2761 scope link metric 1024 
+10.126.50.77 dev calid2506c3ba03 scope link metric 1024 
+10.126.50.78 dev cali32e3c9cdf99 scope link metric 1024 
+10.126.50.79 dev cali7802d10aa10 scope link metric 1024 
+10.126.50.80 dev cali838f92df11a scope link metric 1024 
+10.126.50.82 dev calia1e27465f35 scope link metric 1024 
+10.126.50.83 dev cali5a0111fc3cf scope link metric 1024 
+10.126.50.84 dev califff0efda88d scope link metric 1024 
+10.126.50.85 dev cali5d08fb355ec scope link metric 1024 
+10.126.50.86 dev calid5e7b0f15cc scope link metric 1024 
+10.126.50.87 dev cali40b20a26259 scope link metric 1024 
+10.126.50.88 dev calid9fe236f146 scope link metric 1024 
+10.126.50.89 dev cali5701cadf301 scope link metric 1024 
+10.126.50.90 dev calib44d0190f15 scope link metric 1024 
+10.126.50.91 dev cali963f80c51d2 scope link metric 1024 
+10.126.50.92 dev calia6891dcd294 scope link metric 1024 
+10.126.50.96 dev calia0c685fbc9b scope link metric 1024 
+10.126.50.97 dev cali9da2de88e8e scope link metric 1024 
+10.126.50.98 dev cali43a5ddd692d scope link metric 1024 
+10.126.50.99 dev calia51115dab5a scope link metric 1024 
+10.126.50.100 dev cali950944d6e73 scope link metric 1024 
+10.126.50.102 dev calie1e0ba05bad scope link metric 1024 
+10.126.50.103 dev cali3562d9b9e0b scope link metric 1024 
+10.126.133.128/26 via 10.64.105.33 dev tunl0 proto bird metric 1024 onlink 
+10.126.136.64/26 via 10.64.105.31 dev tunl0 proto bird metric 1024 onlink 
+10.126.169.128/26 via 10.64.105.104 dev tunl0 proto bird metric 1024 onlink 
+10.126.178.128/26 via 10.64.105.38 dev tunl0 proto bird metric 1024 onlink 
+10.126.203.0/26 via 10.64.105.36 dev tunl0 proto bird metric 1024 onlink 
+10.126.208.128/26 via 10.64.105.105 dev tunl0 proto bird metric 1024 onlink 
+10.126.240.0/26 via 10.64.105.103 dev tunl0 proto bird metric 1024 onlink 
+local 10.64.105.37 dev bond0.242 table local proto kernel scope host src 10.64.105.37 
+broadcast 10.64.105.255 dev bond0.242 table local proto kernel scope link src 10.64.105.37 
+local 10.64.106.25 dev eno1 table local proto kernel scope host src 10.64.106.25 
+broadcast 10.64.106.255 dev eno1 table local proto kernel scope link src 10.64.106.25 
+local 10.65.1.25 dev ibo6 table local proto kernel scope host src 10.65.1.25 
+local 10.65.2.25 dev ibo7 table local proto kernel scope host src 10.65.2.25 
+local 10.65.3.25 dev ibo8 table local proto kernel scope host src 10.65.3.25 
+local 10.65.4.25 dev ibo9 table local proto kernel scope host src 10.65.4.25 
+local 10.65.5.25 dev ibo10 table local proto kernel scope host src 10.65.5.25 
+local 10.65.6.25 dev ibo11 table local proto kernel scope host src 10.65.6.25 
+local 10.65.7.25 dev ibo12 table local proto kernel scope host src 10.65.7.25 
+local 10.65.8.25 dev ibo13 table local proto kernel scope host src 10.65.8.25 
+broadcast 10.65.255.255 dev ibo11 table local proto kernel scope link src 10.65.6.25 
+broadcast 10.65.255.255 dev ibo7 table local proto kernel scope link src 10.65.2.25 
+broadcast 10.65.255.255 dev ibo9 table local proto kernel scope link src 10.65.4.25 
+broadcast 10.65.255.255 dev ibo8 table local proto kernel scope link src 10.65.3.25 
+broadcast 10.65.255.255 dev ibo6 table local proto kernel scope link src 10.65.1.25 
+broadcast 10.65.255.255 dev ibo10 table local proto kernel scope link src 10.65.5.25 
+broadcast 10.65.255.255 dev ibo12 table local proto kernel scope link src 10.65.7.25 
+broadcast 10.65.255.255 dev ibo13 table local proto kernel scope link src 10.65.8.25 
+local 10.126.50.64 dev tunl0 table local proto kernel scope host src 10.126.50.64 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+0000:15:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:16:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:16:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:17:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:18:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:19:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:27:00.0 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.1 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.2 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.3 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:37:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:38:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:38:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:39:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:3a:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:3b:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:53:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:53:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:53:00.2 DMA controller [0801]: Mellanox Technologies MT43244 BlueField-3 SoC Management Interface [15b3:c2d5] (rev 01)
+0000:5d:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5e:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5e:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5f:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:60:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:61:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6e:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6f:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6f:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:70:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:71:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:72:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:95:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:96:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:96:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:97:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:98:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:99:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b7:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b8:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b8:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b9:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:ba:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:bb:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:cc:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:cc:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:cc:00.2 DMA controller [0801]: Mellanox Technologies MT43244 BlueField-3 SoC Management Interface [15b3:c2d5] (rev 01)
+0000:da:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:db:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:db:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:dc:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:dd:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:de:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:eb:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ec:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ec:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ed:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:ee:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ef:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+mlx5_0 port 1 ==> ibo10 (Up)
+mlx5_1 port 1 ==> ibo4 (Down)
+mlx5_10 port 1 ==> ibo7 (Up)
+mlx5_11 port 1 ==> ibo9 (Up)
+mlx5_12 port 1 ==> ibp204s0f0 (Down)
+mlx5_13 port 1 ==> bond0 (Up)
+mlx5_14 port 1 ==> ibo8 (Up)
+mlx5_15 port 1 ==> ibo6 (Up)
+mlx5_2 port 1 ==> ibs301f1 (Down)
+mlx5_3 port 1 ==> ibs301f2 (Down)
+mlx5_4 port 1 ==> ibs301f3 (Down)
+mlx5_5 port 1 ==> ibo12 (Up)
+mlx5_6 port 1 ==> ibp83s0f0 (Down)
+mlx5_7 port 1 ==> bond0 (Up)
+mlx5_8 port 1 ==> ibo13 (Up)
+mlx5_9 port 1 ==> ibo11 (Up)
+link mlx5_0/1 subnet_prefix fe80:0000:0000:0000 lid 51 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_1/1 subnet_prefix fe80:0000:0000:0000 lid 1 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_2/1 subnet_prefix fe80:0000:0000:0000 lid 2 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_3/1 subnet_prefix fe80:0000:0000:0000 lid 5 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_4/1 subnet_prefix fe80:0000:0000:0000 lid 6 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_5/1 subnet_prefix fe80:0000:0000:0000 lid 52 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_6/1 subnet_prefix fe80:0000:0000:0000 lid 65535 sm_lid 0 lmc 0 state DOWN physical_state DISABLED 
+link mlx5_7/1 state ACTIVE physical_state LINK_UP netdev enp83s0f1np1 
+link mlx5_8/1 subnet_prefix fe80:0000:0000:0000 lid 65 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_9/1 subnet_prefix fe80:0000:0000:0000 lid 64 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_10/1 subnet_prefix fe80:0000:0000:0000 lid 53 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_11/1 subnet_prefix fe80:0000:0000:0000 lid 54 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_12/1 subnet_prefix fe80:0000:0000:0000 lid 65535 sm_lid 0 lmc 0 state DOWN physical_state DISABLED 
+link mlx5_13/1 state ACTIVE physical_state LINK_UP netdev enp204s0f1np1 
+link mlx5_14/1 subnet_prefix fe80:0000:0000:0000 lid 55 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_15/1 subnet_prefix fe80:0000:0000:0000 lid 56 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+	[4mGPU0	GPU1	GPU2	GPU3	GPU4	GPU5	GPU6	GPU7	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV18	NV18	NV18	NV18	NV18	NV18	NV18	PXB	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU1	NV18	 X 	NV18	NV18	NV18	NV18	NV18	NV18	NODE	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU2	NV18	NV18	 X 	NV18	NV18	NV18	NV18	NV18	NODE	NODE	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU3	NV18	NV18	NV18	 X 	NV18	NV18	NV18	NV18	NODE	NODE	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU4	NV18	NV18	NV18	NV18	 X 	NV18	NV18	NV18	SYS	SYS	SYS	SYS	SYS	SYS	PXB	NODE	NODE	NODE	NODE	NODE	64-127,192-255	1		N/A
+GPU5	NV18	NV18	NV18	NV18	NV18	 X 	NV18	NV18	SYS	SYS	SYS	SYS	SYS	SYS	NODE	PXB	NODE	NODE	NODE	NODE	64-127,192-255	1		N/A
+GPU6	NV18	NV18	NV18	NV18	NV18	NV18	 X 	NV18	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	PXB	NODE	64-127,192-255	1		N/A
+GPU7	NV18	NV18	NV18	NV18	NV18	NV18	NV18	 X 	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	PXB	64-127,192-255	1		N/A
+NIC0	PXB	NODE	NODE	NODE	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	PXB	NODE	NODE	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC2	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	NODE	 X 	PIX	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC3	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	NODE	PIX	 X 	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC4	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	 X 	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC5	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	 X 	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC6	SYS	SYS	SYS	SYS	PXB	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	NODE	NODE				
+NIC7	SYS	SYS	SYS	SYS	NODE	PXB	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	NODE	NODE				
+NIC8	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	 X 	PIX	NODE	NODE				
+NIC9	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	PIX	 X 	NODE	NODE				
+NIC10	SYS	SYS	SYS	SYS	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	 X 	NODE				
+NIC11	SYS	SYS	SYS	SYS	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_5
+  NIC2: mlx5_6
+  NIC3: mlx5_7
+  NIC4: mlx5_8
+  NIC5: mlx5_9
+  NIC6: mlx5_10
+  NIC7: mlx5_11
+  NIC8: mlx5_12
+  NIC9: mlx5_13
+  NIC10: mlx5_14
+  NIC11: mlx5_15
+
+hca_id:	mlx5_0
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_1
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_2
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_3
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_4
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_5
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_6
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_DOWN (1)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_7
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			link_layer:		Ethernet
+hca_id:	mlx5_8
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_9
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_10
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_11
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_12
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_DOWN (1)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_13
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			link_layer:		Ethernet
+hca_id:	mlx5_14
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_15
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+mlx5_ib               552960  0
+mlx5_fwctl             16384  0
+macsec                 77824  1 mlx5_ib
+fwctl                  12288  1 mlx5_fwctl
+mlx5_core            3141632  2 mlx5_fwctl,mlx5_ib
+mlxdevm               540672  1 mlx5_core
+mlxfw                  36864  1 mlx5_core
+psample                16384  1 mlx5_core
+pci_hyperv_intf        12288  1 mlx5_core
+ib_uverbs             200704  1 mlx5_ib
+ib_core               520192  5 ib_ipoib,ib_umad,ib_uverbs,mlx5_ib,ib_cm
+mlx_compat             16384  11 ib_ipoib,mlxdevm,mlxfw,mlx5_fwctl,ib_umad,fwctl,ib_core,ib_uverbs,mlx5_ib,ib_cm,mlx5_core
+tls                   155648  7 bonding,mlx5_core
+==== PF enp204s0f1np1 PCI 0000:cc:00.1 ====
+0000:cc:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_13
+mtu=1500
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF enp83s0f1np1 PCI 0000:53:00.1 ====
+0000:53:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_7
+mtu=1500
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo10 PCI 0000:17:00.0 ====
+0000:17:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_0
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo11 PCI 0000:70:00.0 ====
+0000:70:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_9
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo12 PCI 0000:39:00.0 ====
+0000:39:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_5
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo13 PCI 0000:5f:00.0 ====
+0000:5f:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_8
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo4 PCI 0000:27:00.0 ====
+0000:27:00.0 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_1
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+-E- Error when trying to check if NV access registers are supported rc=(516)
+==== PF ibo6 PCI 0000:ed:00.0 ====
+0000:ed:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_15
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo7 PCI 0000:97:00.0 ====
+0000:97:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_10
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo8 PCI 0000:dc:00.0 ====
+0000:dc:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_14
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo9 PCI 0000:b9:00.0 ====
+0000:b9:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_11
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibp204s0f0 PCI 0000:cc:00.0 ====
+0000:cc:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_12
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibp83s0f0 PCI 0000:53:00.0 ====
+0000:53:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_6
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibs301f1 PCI 0000:27:00.1 ====
+0000:27:00.1 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_2
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+-E- Error when trying to check if NV access registers are supported rc=(516)
+==== PF ibs301f2 PCI 0000:27:00.2 ====
+0000:27:00.2 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_3
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+The '*' shows parameters with next value different from default/current value.
+==== PF ibs301f3 PCI 0000:27:00.3 ====
+0000:27:00.3 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_4
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+The '*' shows parameters with next value different from default/current value.
+===== Hết kiểm tra host =====
+===== hl3-dgx-b300-02h =====
+bond         bond0                  0.0.0.0          dgx-internal     always  
+physical     eno1 [prov]            10.64.106.26     dgx-pxeboot      always  
+physical     enp204s0f1np1 (bond0)  0.0.0.0                           always  
+physical     enp83s0f1np1 (bond0)   0.0.0.0                           always  
+physical     ibp112s0               10.65.6.26       ibnet            always  
+physical     ibp151s0               10.65.2.26       ibnet            always  
+physical     ibp185s0               10.65.4.26       ibnet            always  
+physical     ibp220s0               10.65.3.26       ibnet            always  
+physical     ibp237s0               10.65.1.26       ibnet            always  
+physical     ibp23s0                10.65.5.26       ibnet            always  
+physical     ibp57s0                10.65.7.26       ibnet            always  
+physical     ibp95s0                10.65.8.26       ibnet            always  
+vlan         bond0.242              10.64.105.38     dgx-internal     always  
+Allocatable: {'nvidia.com/gpu': '8'}
+NAMESPACE          NAME                                                         READY   STATUS      RESTARTS   AGE   IP               NODE               NOMINATED NODE   READINESS GATES
+alloy              alloy-l88rc                                                  2/2     Running     0          21h   10.126.178.147   hl3-dgx-b300-02h   <none>           <none>
+calico-system      calico-node-phh84                                            1/1     Running     0          22h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       gpu-feature-discovery-b2drh                                  1/1     Running     0          22h   10.126.178.135   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-topology-updater-ls4xq   1/1     Running     0          22h   10.126.178.130   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       gpu-operator-node-feature-discovery-worker-g7d7k             1/1     Running     0          22h   10.126.178.129   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-container-toolkit-daemonset-r6g7d                     1/1     Running     0          21h   10.126.178.153   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-cuda-validator-v4vvf                                  0/1     Completed   0          22h   <none>           hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-dcgm-exporter-4wpg9                                   1/1     Running     0          22h   10.126.178.134   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-device-plugin-daemonset-bj5hl                         1/1     Running     0          22h   10.126.178.132   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-mig-manager-7b6mt                                     1/1     Running     0          22h   10.126.178.137   hl3-dgx-b300-02h   <none>           <none>
+gpu-operator       nvidia-operator-validator-pknc9                              1/1     Running     0          22h   10.126.178.133   hl3-dgx-b300-02h   <none>           <none>
+knative-serving    knative-gateway-5bd9496d56-6dhkd                             1/1     Running     0          18h   10.126.178.156   hl3-dgx-b300-02h   <none>           <none>
+knative-serving    knative-local-gateway-76bbc9f7d8-ctld9                       1/1     Running     0          18h   10.126.178.155   hl3-dgx-b300-02h   <none>           <none>
+knative-serving    net-gateway-api-webhook-58f7d44cb7-g9xfm                     1/1     Running     0          21h   10.126.178.149   hl3-dgx-b300-02h   <none>           <none>
+kube-system        kube-proxy-s9dwx                                             1/1     Running     0          22h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+loki               loki-canary-p4w5d                                            1/1     Running     0          21h   10.126.178.145   hl3-dgx-b300-02h   <none>           <none>
+loki               loki-results-cache-0                                         2/2     Running     0          21h   10.126.178.146   hl3-dgx-b300-02h   <none>           <none>
+metallb-system     metallb-frr-k8s-kvjqs                                        5/5     Running     0          22h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+network-operator   sriov-network-config-daemon-tcqsz                            1/1     Running     0          19h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+prometheus         kube-prometheus-stack-operator-854c8b94cb-4zwpk              1/1     Running     0          22h   10.126.178.139   hl3-dgx-b300-02h   <none>           <none>
+prometheus         kube-prometheus-stack-prometheus-node-exporter-ztqx4         1/1     Running     0          22h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+runai-backend      runai-backend-notifications-proxy-5f9898bb85-xlrh2           1/1     Running     0          21h   10.126.178.152   hl3-dgx-b300-02h   <none>           <none>
+runai-backend      runai-backend-temp-backend-settings-c46d9f6c5-4dgbl          1/1     Running     0          21h   10.126.178.150   hl3-dgx-b300-02h   <none>           <none>
+runai-backend      runai-backend-workloads-manager-75ffb8587f-qj827             1/1     Running     0          21h   10.126.178.151   hl3-dgx-b300-02h   <none>           <none>
+runai              cluster-api-564d9c4d5d-5hhwj                                 1/1     Running     0          17h   10.126.178.166   hl3-dgx-b300-02h   <none>           <none>
+runai              cluster-sync-c999844b5-j8s2j                                 1/1     Running     0          17h   10.126.178.168   hl3-dgx-b300-02h   <none>           <none>
+runai              nodepool-controller-5dc6944555-l4bsk                         1/1     Running     0          17h   10.126.178.165   hl3-dgx-b300-02h   <none>           <none>
+runai              prometheus-runai-0                                           2/2     Running     0          17h   10.126.178.169   hl3-dgx-b300-02h   <none>           <none>
+runai              runai-agent-67d58cc4bc-hkjz6                                 1/1     Running     0          17h   10.126.178.167   hl3-dgx-b300-02h   <none>           <none>
+runai              runai-container-toolkit-5wsz4                                1/1     Running     0          17h   10.126.178.170   hl3-dgx-b300-02h   <none>           <none>
+runai              runai-node-exporter-bkqtr                                    1/1     Running     0          17h   10.126.178.171   hl3-dgx-b300-02h   <none>           <none>
+hl3-dgx-b300-02h
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eno1             UP             10.64.106.26/24 fe80::4ebb:47ff:fec5:360b/64 
+bmc_redfish0     DOWN           
+enp83s0f1np1     UP             
+enp204s0f1np1    UP             
+ibo10            UP             10.65.5.26/16 fe80::4a31:603:59:53da/64 
+ibo4             DOWN           
+ibs301f1         DOWN           
+ibs301f2         DOWN           
+ibs301f3         DOWN           
+ibo12            UP             10.65.7.26/16 fe80::4a31:603:59:53ca/64 
+ibp83s0f0        DOWN           
+ibo13            UP             10.65.8.26/16 fe80::4a31:603:59:53ea/64 
+ibo11            UP             10.65.6.26/16 fe80::4a31:603:59:53ba/64 
+ibo7             UP             10.65.2.26/16 fe80::4a31:603:59:539a/64 
+ibo9             UP             10.65.4.26/16 fe80::4a31:603:59:538a/64 
+ibp204s0f0       DOWN           
+ibo8             UP             10.65.3.26/16 fe80::4a31:603:59:53aa/64 
+ibo6             UP             10.65.1.26/16 fe80::4a31:603:59:537a/64 
+bond0            UP             fe80::4057:76ff:fe4d:4108/64 
+bond0.242@bond0  UP             10.64.105.38/24 fe80::4057:76ff:fe4d:4108/64 
+tmfifo_net0      UNKNOWN        fe80::21a:caff:feff:ff02/64 
+tmfifo_net1      UNKNOWN        fe80::21a:caff:feff:ff04/64 
+tunl0@NONE       UNKNOWN        10.126.178.128/32 
+calid29d4b153e6@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali7201f2557b5@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali6eb82b2d7c1@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali2bcde326683@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+califc8ab13e939@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+califfd685e2dfd@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali3bcf94fe317@if3 UP             fe80::3803:afff:feca:75e4/64 
+cali1751478615e@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali3afa8477f64@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali9e7146ad246@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calibeef9b19f26@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali74819b2292f@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calid88018f7107@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calif02b5cb0573@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali8dc4baf57a6@if3 UP             fe80::a45a:44ff:fef4:b941/64 
+cali68c7ac828f9@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calidac559ba3fa@if3 UP             fe80::c03:6bff:fe73:941a/64 
+calieede79f4d68@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calidd6accc322c@if3 UP             fe80::2caf:7cff:fed2:a6bd/64 
+cali5c2dc767a11@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calie67401492be@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali3a442d8dc8e@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+cali6415167b78b@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calid8346706e28@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+calia6be43f70d2@if3 UP             fe80::ecee:eeff:feee:eeee/64 
+default via 10.64.105.254 dev bond0.242 onlink 
+10.64.105.0/24 dev bond0.242 proto kernel scope link src 10.64.105.38 
+10.64.106.0/24 dev eno1 proto kernel scope link src 10.64.106.26 
+10.65.0.0/16 dev ibo11 proto kernel scope link src 10.65.6.26 
+10.65.0.0/16 dev ibo7 proto kernel scope link src 10.65.2.26 
+10.65.0.0/16 dev ibo9 proto kernel scope link src 10.65.4.26 
+10.65.0.0/16 dev ibo8 proto kernel scope link src 10.65.3.26 
+10.65.0.0/16 dev ibo6 proto kernel scope link src 10.65.1.26 
+10.65.0.0/16 dev ibo10 proto kernel scope link src 10.65.5.26 
+10.65.0.0/16 dev ibo12 proto kernel scope link src 10.65.7.26 
+10.65.0.0/16 dev ibo13 proto kernel scope link src 10.65.8.26 
+10.126.15.0/26 via 10.64.105.34 dev tunl0 proto bird metric 1024 onlink 
+10.126.50.64/26 via 10.64.105.37 dev tunl0 proto bird metric 1024 onlink 
+10.126.133.128/26 via 10.64.105.33 dev tunl0 proto bird metric 1024 onlink 
+10.126.136.64/26 via 10.64.105.31 dev tunl0 proto bird metric 1024 onlink 
+10.126.169.128/26 via 10.64.105.104 dev tunl0 proto bird metric 1024 onlink 
+blackhole 10.126.178.128/26 proto bird 
+10.126.178.129 dev calid29d4b153e6 scope link metric 1024 
+10.126.178.130 dev cali7201f2557b5 scope link metric 1024 
+10.126.178.132 dev cali6eb82b2d7c1 scope link metric 1024 
+10.126.178.133 dev cali2bcde326683 scope link metric 1024 
+10.126.178.134 dev califc8ab13e939 scope link metric 1024 
+10.126.178.135 dev califfd685e2dfd scope link metric 1024 
+10.126.178.137 dev cali3bcf94fe317 scope link metric 1024 
+10.126.178.139 dev cali1751478615e scope link metric 1024 
+10.126.178.145 dev cali3afa8477f64 scope link metric 1024 
+10.126.178.146 dev cali9e7146ad246 scope link metric 1024 
+10.126.178.147 dev calibeef9b19f26 scope link metric 1024 
+10.126.178.149 dev cali74819b2292f scope link metric 1024 
+10.126.178.150 dev calid88018f7107 scope link metric 1024 
+10.126.178.151 dev calif02b5cb0573 scope link metric 1024 
+10.126.178.152 dev cali8dc4baf57a6 scope link metric 1024 
+10.126.178.153 dev cali68c7ac828f9 scope link metric 1024 
+10.126.178.155 dev calidac559ba3fa scope link metric 1024 
+10.126.178.156 dev calieede79f4d68 scope link metric 1024 
+10.126.178.165 dev calidd6accc322c scope link metric 1024 
+10.126.178.166 dev cali5c2dc767a11 scope link metric 1024 
+10.126.178.167 dev calie67401492be scope link metric 1024 
+10.126.178.168 dev cali3a442d8dc8e scope link metric 1024 
+10.126.178.169 dev cali6415167b78b scope link metric 1024 
+10.126.178.170 dev calid8346706e28 scope link metric 1024 
+10.126.178.171 dev calia6be43f70d2 scope link metric 1024 
+10.126.203.0/26 via 10.64.105.36 dev tunl0 proto bird metric 1024 onlink 
+10.126.208.128/26 via 10.64.105.105 dev tunl0 proto bird metric 1024 onlink 
+10.126.240.0/26 via 10.64.105.103 dev tunl0 proto bird metric 1024 onlink 
+local 10.64.105.38 dev bond0.242 table local proto kernel scope host src 10.64.105.38 
+broadcast 10.64.105.255 dev bond0.242 table local proto kernel scope link src 10.64.105.38 
+local 10.64.106.26 dev eno1 table local proto kernel scope host src 10.64.106.26 
+broadcast 10.64.106.255 dev eno1 table local proto kernel scope link src 10.64.106.26 
+local 10.65.1.26 dev ibo6 table local proto kernel scope host src 10.65.1.26 
+local 10.65.2.26 dev ibo7 table local proto kernel scope host src 10.65.2.26 
+local 10.65.3.26 dev ibo8 table local proto kernel scope host src 10.65.3.26 
+local 10.65.4.26 dev ibo9 table local proto kernel scope host src 10.65.4.26 
+local 10.65.5.26 dev ibo10 table local proto kernel scope host src 10.65.5.26 
+local 10.65.6.26 dev ibo11 table local proto kernel scope host src 10.65.6.26 
+local 10.65.7.26 dev ibo12 table local proto kernel scope host src 10.65.7.26 
+local 10.65.8.26 dev ibo13 table local proto kernel scope host src 10.65.8.26 
+broadcast 10.65.255.255 dev ibo11 table local proto kernel scope link src 10.65.6.26 
+broadcast 10.65.255.255 dev ibo7 table local proto kernel scope link src 10.65.2.26 
+broadcast 10.65.255.255 dev ibo9 table local proto kernel scope link src 10.65.4.26 
+broadcast 10.65.255.255 dev ibo8 table local proto kernel scope link src 10.65.3.26 
+broadcast 10.65.255.255 dev ibo6 table local proto kernel scope link src 10.65.1.26 
+broadcast 10.65.255.255 dev ibo10 table local proto kernel scope link src 10.65.5.26 
+broadcast 10.65.255.255 dev ibo12 table local proto kernel scope link src 10.65.7.26 
+broadcast 10.65.255.255 dev ibo13 table local proto kernel scope link src 10.65.8.26 
+local 10.126.178.128 dev tunl0 table local proto kernel scope host src 10.126.178.128 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+0000:15:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:16:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:16:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:17:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:18:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:19:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:27:00.0 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.1 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.2 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:27:00.3 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+0000:37:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:38:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:38:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:39:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:3a:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:3b:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:53:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:53:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:53:00.2 DMA controller [0801]: Mellanox Technologies MT43244 BlueField-3 SoC Management Interface [15b3:c2d5] (rev 01)
+0000:5d:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5e:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5e:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:5f:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:60:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:61:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6e:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6f:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:6f:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:70:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:71:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:72:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:95:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:96:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:96:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:97:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:98:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:99:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b7:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b8:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b8:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:b9:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:ba:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:bb:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:cc:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:cc:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+0000:cc:00.2 DMA controller [0801]: Mellanox Technologies MT43244 BlueField-3 SoC Management Interface [15b3:c2d5] (rev 01)
+0000:da:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:db:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:db:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:dc:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:dd:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:de:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:eb:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ec:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ec:02.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ed:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+0000:ee:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+0000:ef:00.0 PCI bridge [0604]: Mellanox Technologies ConnectX/BlueField Family mlx5Gen PCIe Bridge [PCIe Bridge] [15b3:197c]
+mlx5_0 port 1 ==> ibo10 (Up)
+mlx5_1 port 1 ==> ibo4 (Down)
+mlx5_10 port 1 ==> ibo7 (Up)
+mlx5_11 port 1 ==> ibo9 (Up)
+mlx5_12 port 1 ==> ibp204s0f0 (Down)
+mlx5_13 port 1 ==> bond0 (Up)
+mlx5_14 port 1 ==> ibo8 (Up)
+mlx5_15 port 1 ==> ibo6 (Up)
+mlx5_2 port 1 ==> ibs301f1 (Down)
+mlx5_3 port 1 ==> ibs301f2 (Down)
+mlx5_4 port 1 ==> ibs301f3 (Down)
+mlx5_5 port 1 ==> ibo12 (Up)
+mlx5_6 port 1 ==> ibp83s0f0 (Down)
+mlx5_7 port 1 ==> bond0 (Up)
+mlx5_8 port 1 ==> ibo13 (Up)
+mlx5_9 port 1 ==> ibo11 (Up)
+link mlx5_0/1 subnet_prefix fe80:0000:0000:0000 lid 57 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_1/1 subnet_prefix fe80:0000:0000:0000 lid 1 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_2/1 subnet_prefix fe80:0000:0000:0000 lid 4 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_3/1 subnet_prefix fe80:0000:0000:0000 lid 5 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_4/1 subnet_prefix fe80:0000:0000:0000 lid 6 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_5/1 subnet_prefix fe80:0000:0000:0000 lid 74 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_6/1 subnet_prefix fe80:0000:0000:0000 lid 65535 sm_lid 0 lmc 0 state DOWN physical_state DISABLED 
+link mlx5_7/1 state ACTIVE physical_state LINK_UP netdev enp83s0f1np1 
+link mlx5_8/1 subnet_prefix fe80:0000:0000:0000 lid 58 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_9/1 subnet_prefix fe80:0000:0000:0000 lid 62 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_10/1 subnet_prefix fe80:0000:0000:0000 lid 63 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_11/1 subnet_prefix fe80:0000:0000:0000 lid 59 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_12/1 subnet_prefix fe80:0000:0000:0000 lid 65535 sm_lid 0 lmc 0 state DOWN physical_state DISABLED 
+link mlx5_13/1 state ACTIVE physical_state LINK_UP netdev enp204s0f1np1 
+link mlx5_14/1 subnet_prefix fe80:0000:0000:0000 lid 60 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+link mlx5_15/1 subnet_prefix fe80:0000:0000:0000 lid 61 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP 
+	[4mGPU0	GPU1	GPU2	GPU3	GPU4	GPU5	GPU6	GPU7	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV18	NV18	NV18	NV18	NV18	NV18	NV18	PXB	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU1	NV18	 X 	NV18	NV18	NV18	NV18	NV18	NV18	NODE	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU2	NV18	NV18	 X 	NV18	NV18	NV18	NV18	NV18	NODE	NODE	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU3	NV18	NV18	NV18	 X 	NV18	NV18	NV18	NV18	NODE	NODE	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	SYS	SYS	0-63,128-191	0		N/A
+GPU4	NV18	NV18	NV18	NV18	 X 	NV18	NV18	NV18	SYS	SYS	SYS	SYS	SYS	SYS	PXB	NODE	NODE	NODE	NODE	NODE	64-127,192-255	1		N/A
+GPU5	NV18	NV18	NV18	NV18	NV18	 X 	NV18	NV18	SYS	SYS	SYS	SYS	SYS	SYS	NODE	PXB	NODE	NODE	NODE	NODE	64-127,192-255	1		N/A
+GPU6	NV18	NV18	NV18	NV18	NV18	NV18	 X 	NV18	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	PXB	NODE	64-127,192-255	1		N/A
+GPU7	NV18	NV18	NV18	NV18	NV18	NV18	NV18	 X 	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	PXB	64-127,192-255	1		N/A
+NIC0	PXB	NODE	NODE	NODE	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	PXB	NODE	NODE	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC2	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	NODE	 X 	PIX	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC3	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	NODE	PIX	 X 	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC4	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	 X 	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC5	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	 X 	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC6	SYS	SYS	SYS	SYS	PXB	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	NODE	NODE				
+NIC7	SYS	SYS	SYS	SYS	NODE	PXB	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	NODE	NODE				
+NIC8	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	 X 	PIX	NODE	NODE				
+NIC9	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	PIX	 X 	NODE	NODE				
+NIC10	SYS	SYS	SYS	SYS	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	 X 	NODE				
+NIC11	SYS	SYS	SYS	SYS	NODE	NODE	NODE	PXB	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_5
+  NIC2: mlx5_6
+  NIC3: mlx5_7
+  NIC4: mlx5_8
+  NIC5: mlx5_9
+  NIC6: mlx5_10
+  NIC7: mlx5_11
+  NIC8: mlx5_12
+  NIC9: mlx5_13
+  NIC10: mlx5_14
+  NIC11: mlx5_15
+
+hca_id:	mlx5_0
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_1
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_2
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_3
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_4
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		512 (2)
+			link_layer:		InfiniBand
+hca_id:	mlx5_5
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_6
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_DOWN (1)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_7
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			link_layer:		Ethernet
+hca_id:	mlx5_8
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_9
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_10
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_11
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_12
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_DOWN (1)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_13
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			link_layer:		Ethernet
+hca_id:	mlx5_14
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+hca_id:	mlx5_15
+	transport:			InfiniBand (0)
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+mlx5_fwctl             16384  0
+mlx5_ib               552960  0
+fwctl                  12288  1 mlx5_fwctl
+macsec                 77824  1 mlx5_ib
+mlx5_core            3141632  2 mlx5_fwctl,mlx5_ib
+mlxdevm               540672  1 mlx5_core
+mlxfw                  36864  1 mlx5_core
+psample                16384  1 mlx5_core
+pci_hyperv_intf        12288  1 mlx5_core
+ib_uverbs             200704  1 mlx5_ib
+ib_core               520192  5 ib_ipoib,ib_umad,ib_uverbs,mlx5_ib,ib_cm
+mlx_compat             16384  11 ib_ipoib,mlxdevm,mlxfw,mlx5_fwctl,ib_umad,fwctl,ib_core,ib_uverbs,mlx5_ib,ib_cm,mlx5_core
+tls                   155648  7 bonding,mlx5_core
+==== PF enp204s0f1np1 PCI 0000:cc:00.1 ====
+0000:cc:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_13
+mtu=1500
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF enp83s0f1np1 PCI 0000:53:00.1 ====
+0000:53:00.1 Ethernet controller [0200]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_7
+mtu=1500
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo10 PCI 0000:17:00.0 ====
+0000:17:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_0
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo11 PCI 0000:70:00.0 ====
+0000:70:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_9
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo12 PCI 0000:39:00.0 ====
+0000:39:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_5
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo13 PCI 0000:5f:00.0 ====
+0000:5f:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_8
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo4 PCI 0000:27:00.0 ====
+0000:27:00.0 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_1
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+-E- Error when trying to check if NV access registers are supported rc=(516)
+==== PF ibo6 PCI 0000:ed:00.0 ====
+0000:ed:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_15
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo7 PCI 0000:97:00.0 ====
+0000:97:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_10
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo8 PCI 0000:dc:00.0 ====
+0000:dc:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_14
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibo9 PCI 0000:b9:00.0 ====
+0000:b9:00.0 Infiniband controller [0207]: Mellanox Technologies CX8 Family [ConnectX-8] [15b3:1023]
+HCA=mlx5_11
+mtu=2044
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+The '*' shows parameters with next value different from default/current value.
+==== PF ibp204s0f0 PCI 0000:cc:00.0 ====
+0000:cc:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_12
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibp83s0f0 PCI 0000:53:00.0 ====
+0000:53:00.0 Infiniband controller [0207]: Mellanox Technologies MT43244 BlueField-3 integrated ConnectX-7 network controller [15b3:a2dc] (rev 01)
+HCA=mlx5_6
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+        LINK_TYPE_P1                                IB(1)                IB(1)                IB(1)               
+*       LINK_TYPE_P2                                IB(1)                ETH(2)               ETH(2)              
+The '*' shows parameters with next value different from default/current value.
+==== PF ibs301f1 PCI 0000:27:00.1 ====
+0000:27:00.1 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_2
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+-E- Error when trying to check if NV access registers are supported rc=(516)
+==== PF ibs301f2 PCI 0000:27:00.2 ====
+0000:27:00.2 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_3
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+The '*' shows parameters with next value different from default/current value.
+==== PF ibs301f3 PCI 0000:27:00.3 ====
+0000:27:00.3 Infiniband controller [0207]: Mellanox Technologies MT2910 Family [ConnectX-7] [15b3:1021]
+HCA=mlx5_4
+mtu=4092
+mode=datagram
+device/sriov_totalvfs=16
+device/sriov_numvfs=0
+Configurations:                                          Default             Current         Next Boot
+        NUM_OF_VFS                                  16                   16                   16                  
+        SRIOV_EN                                    True(1)              True(1)              True(1)             
+        RESET_WITH_HOST_ON_ERRORS                   False(0)             False(0)             False(0)            
+The '*' shows parameters with next value different from default/current value.
+===== Hết kiểm tra host =====
+Đã thu thập dữ liệu. Kiểm tra thủ công cả lỗi, IP, LNet, cáp và Current/Next Boot. Đây không phải kết quả PASS.

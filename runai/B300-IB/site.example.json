@@ -1,0 +1,22 @@
+{
+  "context": "REPLACE",
+  "nodes": ["dgx14","dgx15"],
+  "operatorNamespace": "network-operator",
+  "projectNamespace": "runai-test",
+  "resourcePrefix": "nvidia.com",
+  "repo": "nvcr.io/nvidia/mellanox",
+  "vfPerPF": 8,
+  "blockSize": 32,
+  "reservedCIDRs": [],
+  "testImage": "REPLACE",
+  "rails": [
+    ["a","PF_A","SUBNET_A","GW_A"],
+    ["b","PF_B","SUBNET_B","GW_B"],
+    ["c","PF_C","SUBNET_C","GW_C"],
+    ["d","PF_D","SUBNET_D","GW_D"],
+    ["e","PF_E","SUBNET_E","GW_E"],
+    ["f","PF_F","SUBNET_F","GW_F"],
+    ["g","PF_G","SUBNET_G","GW_G"],
+    ["h","PF_H","SUBNET_H","GW_H"]
+  ]
+}
