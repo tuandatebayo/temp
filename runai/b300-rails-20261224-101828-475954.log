@@ -1,0 +1,63 @@
+Log b300-rails-20261224-101828-475954.log | Chỉ đọc và server dry-run. IP giả lập. Không tạo Pod hoặc VF.
+NCP ready nic-cluster-policy
+IPPool spec.required ['perNodeBlockSize', 'subnet']
+Existing ippools.nv-ipam.nvidia.com 0
+Existing sriovnetworknodepolicies 0
+Existing sriovnetworkpoolconfigs 0
+Existing sriovibnetworks 0
+Existing network-attachment-definitions.k8s.cni.cncf.io 0
+cni-plugins-ds 6 / 6
+kube-multus-ds 6 / 6
+nv-ipam-node 6 / 6
+sriov-device-plugin 0 / 0
+Selector {'beta.kubernetes.io/os': 'linux', 'network.nvidia.com/operator.mofed.wait': 'false', 'sriovnetwork.openshift.io/device-plugin': 'Enabled'} matching labels []
+sriov-network-config-daemon 6 / 6
+hl3-dgx-b300-02g sync Succeeded device-plugin label Disabled
+CNI ['00-multus.conf', '10-calico.conflist'] cached images (chỉ tham khảo) ['docker.io/library/busybox:latest', 'nvcr.io/nvidia/mellanox/ib-sriov-cni:network-operator-v26.1.2', 'nvcr.io/nvidia/mellanox/sriov-cni:network-operator-v26.1.2']
+a ibo6 operator= ibo6 IB host= {'pci': '0000:ed:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_15', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+b ibo7 operator= ibo7 IB host= {'pci': '0000:97:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_10', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+c ibo8 operator= ibo8 IB host= {'pci': '0000:dc:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_14', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+d ibo9 operator= ibo9 IB host= {'pci': '0000:b9:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_11', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+e ibo10 operator= ibo10 IB host= {'pci': '0000:17:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_0', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+f ibo11 operator= ibo11 IB host= {'pci': '0000:70:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_9', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+g ibo12 operator= ibo12 IB host= {'pci': '0000:39:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_5', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+h ibo13 operator= ibo13 IB host= {'pci': '0000:5f:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_8', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+hl3-dgx-b300-02h sync Succeeded device-plugin label Disabled
+CNI ['00-multus.conf', '10-calico.conflist'] cached images (chỉ tham khảo) ['nvcr.io/nvidia/mellanox/ib-sriov-cni:network-operator-v26.1.2', 'nvcr.io/nvidia/mellanox/sriov-cni:network-operator-v26.1.2']
+a ibo6 operator= ibo6 IB host= {'pci': '0000:ed:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_15', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+b ibo7 operator= ibo7 IB host= {'pci': '0000:97:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_10', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+c ibo8 operator= ibo8 IB host= {'pci': '0000:dc:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_14', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+d ibo9 operator= ibo9 IB host= {'pci': '0000:b9:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_11', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+e ibo10 operator= ibo10 IB host= {'pci': '0000:17:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_0', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+f ibo11 operator= ibo11 IB host= {'pci': '0000:70:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_9', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+g ibo12 operator= ibo12 IB host= {'pci': '0000:39:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_5', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+h ibo13 operator= ibo13 IB host= {'pci': '0000:5f:00.0', 'dev': '0x1023', 'vendor': '0x15b3', 'total': '16', 'vfs': '0', 'pkey': '0xffff', 'mtu': '2044', 'isVF': False, 'hca': 'mlx5_8', 'state': '4: ACTIVE', 'layer': 'InfiniBand', 'rate': '800 Gb/sec (4X XDR)', 'active_mtu': '', 'pkey0': '0xffff'}
+BusyBox chung (chưa chạy) []
+DRY-RUN OK SriovNetworkPoolConfig b300-ib-serial
+DRY-RUN OK IPPool b300-ib-pool-a
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-a
+DRY-RUN OK SriovIBNetwork b300-ib-a
+DRY-RUN OK IPPool b300-ib-pool-b
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-b
+DRY-RUN OK SriovIBNetwork b300-ib-b
+DRY-RUN OK IPPool b300-ib-pool-c
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-c
+DRY-RUN OK SriovIBNetwork b300-ib-c
+DRY-RUN OK IPPool b300-ib-pool-d
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-d
+DRY-RUN OK SriovIBNetwork b300-ib-d
+DRY-RUN OK IPPool b300-ib-pool-e
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-e
+DRY-RUN OK SriovIBNetwork b300-ib-e
+DRY-RUN OK IPPool b300-ib-pool-f
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-f
+DRY-RUN OK SriovIBNetwork b300-ib-f
+DRY-RUN OK IPPool b300-ib-pool-g
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-g
+DRY-RUN OK SriovIBNetwork b300-ib-g
+DRY-RUN OK IPPool b300-ib-pool-h
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-h
+DRY-RUN OK SriovIBNetwork b300-ib-h
+Server dry-run 25 / 25 | REVIEW 0
+Chưa thử DNS trong Pod mới, cấp IP, VF, UFM virtualization hoặc NCCL. Không dùng IP giả lập để triển khai.
+PASS kiểm tra sơ bộ, không có thay đổi trên cluster.
