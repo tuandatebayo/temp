@@ -1,0 +1,49 @@
+Log b300-stage-stage-20261224-103208-119148/headnode.log | stage
+PASS 8 IPPool, rdma-fabric=b300
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+hl3-dgx-b300-02g Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+hl3-dgx-b300-02h Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+NOTICE time="2026-12-24T10:32:10+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:32:10+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02g CACHED
+NOTICE time="2026-12-24T10:32:11+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:32:11+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02h CACHED
+DRY-RUN OK SriovNetworkPoolConfig b300-ib-serial
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-a
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-b
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-c
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-d
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-e
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-f
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-g
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-h
+DRY-RUN OK SriovIBNetwork b300-ib-a
+DRY-RUN OK SriovIBNetwork b300-ib-b
+DRY-RUN OK SriovIBNetwork b300-ib-c
+DRY-RUN OK SriovIBNetwork b300-ib-d
+DRY-RUN OK SriovIBNetwork b300-ib-e
+DRY-RUN OK SriovIBNetwork b300-ib-f
+DRY-RUN OK SriovIBNetwork b300-ib-g
+DRY-RUN OK SriovIBNetwork b300-ib-h
+CREATED SriovNetworkPoolConfig b300-ib-serial
+CREATED SriovNetworkNodePolicy b300-ib-a
+CREATED SriovNetworkNodePolicy b300-ib-b
+CREATED SriovNetworkNodePolicy b300-ib-c
+CREATED SriovNetworkNodePolicy b300-ib-d
+CREATED SriovNetworkNodePolicy b300-ib-e
+CREATED SriovNetworkNodePolicy b300-ib-f
+CREATED SriovNetworkNodePolicy b300-ib-g
+CREATED SriovNetworkNodePolicy b300-ib-h
+CREATED SriovIBNetwork b300-ib-a
+CREATED SriovIBNetwork b300-ib-b
+CREATED SriovIBNetwork b300-ib-c
+CREATED SriovIBNetwork b300-ib-d
+CREATED SriovIBNetwork b300-ib-e
+CREATED SriovIBNetwork b300-ib-f
+CREATED SriovIBNetwork b300-ib-g
+CREATED SriovIBNetwork b300-ib-h
+CR 17 / 17 | NAD 8 / 8 | runai-test-project
+hl3-dgx-b300-02g Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+hl3-dgx-b300-02h Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+PASS 17/17 CR và 8/8 NAD. Chưa chứng minh VF Active, DNS, GPUDirect hoặc NCCL.

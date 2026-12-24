@@ -1,0 +1,12 @@
+Log b300-stage-cache-20261224-103147-582668/headnode.log | cache
+PASS 8 IPPool, rdma-fabric=b300
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+hl3-dgx-b300-02g Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+hl3-dgx-b300-02h Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+NOTICE time="2026-12-24T10:31:49+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:31:49+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02g PULLED
+NOTICE time="2026-12-24T10:31:57+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:31:57+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02h PULLED
+PASS cache. Chưa tạo policy.

@@ -1,0 +1,29 @@
+Log b300-stage-plan-20261224-103137-015385/headnode.log | plan
+PASS 8 IPPool, rdma-fabric=b300
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+hl3-dgx-b300-02g Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+hl3-dgx-b300-02h Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+NOTICE time="2026-12-24T10:31:39+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:31:39+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02g MISSING
+NOTICE time="2026-12-24T10:31:41+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:31:41+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+hl3-dgx-b300-02h MISSING
+DRY-RUN OK SriovNetworkPoolConfig b300-ib-serial
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-a
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-b
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-c
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-d
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-e
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-f
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-g
+DRY-RUN OK SriovNetworkNodePolicy b300-ib-h
+DRY-RUN OK SriovIBNetwork b300-ib-a
+DRY-RUN OK SriovIBNetwork b300-ib-b
+DRY-RUN OK SriovIBNetwork b300-ib-c
+DRY-RUN OK SriovIBNetwork b300-ib-d
+DRY-RUN OK SriovIBNetwork b300-ib-e
+DRY-RUN OK SriovIBNetwork b300-ib-f
+DRY-RUN OK SriovIBNetwork b300-ib-g
+DRY-RUN OK SriovIBNetwork b300-ib-h
+PASS kiểm tra cấu hình. Cần chạy cache trước stage.

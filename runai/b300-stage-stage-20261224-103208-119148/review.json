@@ -1,0 +1,339 @@
+[
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkPoolConfig",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-serial"
+    },
+    "spec": {
+      "maxUnavailable": 1,
+      "nodeSelector": {
+        "matchLabels": {
+          "rdma-fabric": "b300",
+          "b300-ib-pilot": "enabled"
+        }
+      }
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-a"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_a",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo6"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-b"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_b",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo7"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-c"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_c",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo8"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-d"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_d",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo9"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-e"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_e",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo10"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-f"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_f",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo11"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-g"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_g",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo12"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovNetworkNodePolicy",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-h"
+    },
+    "spec": {
+      "nodeSelector": {
+        "rdma-fabric": "b300",
+        "b300-ib-pilot": "enabled"
+      },
+      "resourceName": "sriovib_resource_h",
+      "deviceType": "netdevice",
+      "nicSelector": {
+        "pfNames": [
+          "ibo13"
+        ],
+        "vendor": "15b3"
+      },
+      "linkType": "IB",
+      "numVfs": 16,
+      "isRdma": true,
+      "priority": 90
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-a"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_a",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-a\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-b"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_b",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-b\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-c"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_c",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-c\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-d"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_d",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-d\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-e"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_e",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-e\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-f"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_f",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-f\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-g"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_g",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-g\", \"poolType\": \"IPPool\"}"
+    }
+  },
+  {
+    "apiVersion": "sriovnetwork.openshift.io/v1",
+    "kind": "SriovIBNetwork",
+    "metadata": {
+      "namespace": "network-operator",
+      "name": "b300-ib-h"
+    },
+    "spec": {
+      "networkNamespace": "runai-test-project",
+      "resourceName": "sriovib_resource_h",
+      "linkState": "enable",
+      "ipam": "{\"type\": \"nv-ipam\", \"poolName\": \"b300-ib-pool-h\", \"poolType\": \"IPPool\"}"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+Log b300-stage-status-20261224-103223-609844/headnode.log | status
+PASS 8 IPPool, rdma-fabric=b300
+CR 17 / 17 | NAD 8 / 8 | runai-test-project
+hl3-dgx-b300-02g Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+hl3-dgx-b300-02h Succeeded fabric None pilot None allocatable a=0 b=0 c=0 d=0 e=0 f=0 g=0 h=0
+PASS 17/17 CR và 8/8 NAD. Chưa chứng minh VF Active, DNS, GPUDirect hoặc NCCL.

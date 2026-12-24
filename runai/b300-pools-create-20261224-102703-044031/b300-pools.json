@@ -1,0 +1,222 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-a",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.0.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-b",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.8.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-c",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.16.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-d",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.24.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-e",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.32.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-f",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.40.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-g",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.48.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "nv-ipam.nvidia.com/v1alpha1",
+      "kind": "IPPool",
+      "metadata": {
+        "name": "b300-ib-pool-h",
+        "namespace": "network-operator"
+      },
+      "spec": {
+        "subnet": "172.28.56.0/21",
+        "perNodeBlockSize": 32,
+        "nodeSelector": {
+          "nodeSelectorTerms": [
+            {
+              "matchExpressions": [
+                {
+                  "key": "rdma-fabric",
+                  "operator": "In",
+                  "values": [
+                    "b300"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
