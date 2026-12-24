@@ -1,0 +1,94 @@
+Log b300-cache-20261224-100821-030195/headnode.log
+Context kubernetes-admin@default | mode cache | nodes ['dgx2-k8s-mt01', 'dgx2-k8s-mt02', 'dgx2-k8s-mt03', 'hl3-dgx-b300-02a', 'hl3-dgx-b300-02c', 'hl3-dgx-b300-02d', 'hl3-dgx-b300-02f', 'hl3-dgx-b300-02g', 'hl3-dgx-b300-02h']
+network-operator ['nvcr.io/nvidia/cloud-native/network-operator:v26.1.2']
+network-operator-sriov-network-operator ['nvcr.io/nvidia/mellanox/sriov-network-operator:network-operator-v26.1.2']
+cniBinDirectory /opt/cni/bin
+cniNetworkDirectory /etc/cni/net.d
+hl3-dgx-b300-02g {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+nicclusterpolicy.mellanox.com/nic-cluster-policy created (server dry run)
+=== dgx2-k8s-mt01 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt02 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt03 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02a ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02c ===
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02d ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02f ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02g ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02h ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+PASS preflight. Chưa tạo tài nguyên Kubernetes.

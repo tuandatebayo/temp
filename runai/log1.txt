@@ -1,0 +1,346 @@
+root@dgx2-bcm-hn01a:~/temp/runai# python3 B300-headnode.py cache
+Log b300-cache-20261224-100821-030195/headnode.log
+Context kubernetes-admin@default | mode cache | nodes ['dgx2-k8s-mt01', 'dgx2-k8s-mt02', 'dgx2-k8s-mt03', 'hl3-dgx-b300-02a', 'hl3-dgx-b300-02c', 'hl3-dgx-b300-02d', 'hl3-dgx-b300-02f', 'hl3-dgx-b300-02g', 'hl3-dgx-b300-02h']
+network-operator ['nvcr.io/nvidia/cloud-native/network-operator:v26.1.2']
+network-operator-sriov-network-operator ['nvcr.io/nvidia/mellanox/sriov-network-operator:network-operator-v26.1.2']
+cniBinDirectory /opt/cni/bin
+cniNetworkDirectory /etc/cni/net.d
+hl3-dgx-b300-02g {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+nicclusterpolicy.mellanox.com/nic-cluster-policy created (server dry run)
+=== dgx2-k8s-mt01 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt02 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt03 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02a ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02c ===
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02d ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02f ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02g ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02h ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+PULLED nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+PULLED nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+PASS preflight. Chưa tạo tài nguyên Kubernetes.
+root@dgx2-bcm-hn01a:~/temp/runai# python3 B300-headnode.py deploy
+Log b300-deploy-20261224-101210-293879/headnode.log
+Context kubernetes-admin@default | mode deploy | nodes ['dgx2-k8s-mt01', 'dgx2-k8s-mt02', 'dgx2-k8s-mt03', 'hl3-dgx-b300-02a', 'hl3-dgx-b300-02c', 'hl3-dgx-b300-02d', 'hl3-dgx-b300-02f', 'hl3-dgx-b300-02g', 'hl3-dgx-b300-02h']
+network-operator ['nvcr.io/nvidia/cloud-native/network-operator:v26.1.2']
+network-operator-sriov-network-operator ['nvcr.io/nvidia/mellanox/sriov-network-operator:network-operator-v26.1.2']
+cniBinDirectory /opt/cni/bin
+cniNetworkDirectory /etc/cni/net.d
+hl3-dgx-b300-02g {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02g {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo10', 'pciAddress': '0000:17:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo12', 'pciAddress': '0000:39:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo13', 'pciAddress': '0000:5f:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo11', 'pciAddress': '0000:70:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo7', 'pciAddress': '0000:97:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo9', 'pciAddress': '0000:b9:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo8', 'pciAddress': '0000:dc:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+hl3-dgx-b300-02h {'name': 'ibo6', 'pciAddress': '0000:ed:00.0', 'linkType': 'IB', 'numVfs': None, 'totalvfs': 16, 'linkSpeed': '800000 Mb/s'}
+nicclusterpolicy.mellanox.com/nic-cluster-policy created (server dry run)
+=== dgx2-k8s-mt01 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt02 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== dgx2-k8s-mt03 ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02a ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02c ===
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02d ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02f ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02g ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+=== hl3-dgx-b300-02h ===
+CNI /etc/cni/net.d
+10-calico.conflist
+calico-kubeconfig
+CACHE nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2
+CACHE nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2
+PASS preflight. Chưa tạo tài nguyên Kubernetes.
+CREATE cluster-wide NicClusterPolicy
+nicclusterpolicy.mellanox.com/nic-cluster-policy created
+NAME                 STATUS   AGE
+nic-cluster-policy   ready    2026-12-24T03:12:21Z
+NAME                                         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                                                                                                              AGE   CONTAINERS                    IMAGES                                                                                  SELECTOR
+daemonset.apps/cni-plugins-ds                6         6         6       6            6           <none>                                                                                                                     8s    cni-plugins                   nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2                                name=cni-plugins
+daemonset.apps/kube-multus-ds                6         6         6       6            6           <none>                                                                                                                     9s    kube-multus                   nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2                             name=multus
+daemonset.apps/nv-ipam-node                  6         6         6       6            6           <none>                                                                                                                     7s    nv-ipam-node                  nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2                        name=nv-ipam-node
+daemonset.apps/sriov-device-plugin           0         0         0       0            0           beta.kubernetes.io/os=linux,network.nvidia.com/operator.mofed.wait=false,sriovnetwork.openshift.io/device-plugin=Enabled   22h   sriov-device-plugin           nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2            app=sriov-device-plugin
+daemonset.apps/sriov-network-config-daemon   6         6         6       6            6           beta.kubernetes.io/os=linux,network.nvidia.com/operator.mofed.wait=false                                                   22h   sriov-network-config-daemon   nvcr.io/nvidia/mellanox/sriov-network-operator-config-daemon:network-operator-v26.1.2   app=sriov-network-config-daemon
+
+NAME                                                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS                                IMAGES                                                                    SELECTOR
+deployment.apps/network-operator                          1/1     1            1           22h   network-operator                          nvcr.io/nvidia/cloud-native/network-operator:v26.1.2                      app.kubernetes.io/instance=network-operator,app.kubernetes.io/name=network-operator
+deployment.apps/network-operator-maintenance-operator     1/1     1            1           22h   manager                                   nvcr.io/nvidia/mellanox/maintenance-operator:network-operator-v26.1.2     app.kubernetes.io/instance=network-operator,app.kubernetes.io/name=maintenance-operator,control-plane=network-operator-controller-manager
+deployment.apps/network-operator-sriov-network-operator   1/1     1            1           22h   network-operator-sriov-network-operator   nvcr.io/nvidia/mellanox/sriov-network-operator:network-operator-v26.1.2   name=sriov-network-operator
+deployment.apps/nv-ipam-controller                        0/2     2            0           7s    nv-ipam-controller                        nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2          name=nv-ipam-controller
+
+NAME                                                           READY   STATUS    RESTARTS   AGE   IP               NODE               NOMINATED NODE   READINESS GATES
+pod/cni-plugins-ds-b8t7h                                       1/1     Running   0          8s    10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+pod/cni-plugins-ds-bmfjz                                       1/1     Running   0          8s    10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/cni-plugins-ds-d8rqf                                       1/1     Running   0          8s    10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/cni-plugins-ds-j55b9                                       1/1     Running   0          8s    10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/cni-plugins-ds-qmnvq                                       1/1     Running   0          8s    10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/cni-plugins-ds-rqnbk                                       1/1     Running   0          8s    10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/kube-multus-ds-2s4bp                                       1/1     Running   0          9s    10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+pod/kube-multus-ds-b4rsj                                       1/1     Running   0          9s    10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/kube-multus-ds-c6ht5                                       1/1     Running   0          9s    10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/kube-multus-ds-jlrzc                                       1/1     Running   0          9s    10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/kube-multus-ds-qkh9c                                       1/1     Running   0          9s    10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/kube-multus-ds-v7lc4                                       1/1     Running   0          9s    10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/network-operator-88b877dc8-ht926                           1/1     Running   0          22h   10.126.208.133   dgx2-k8s-mt03      <none>           <none>
+pod/network-operator-maintenance-operator-7ffb6c78cb-dhrpc     1/1     Running   0          22h   10.126.208.132   dgx2-k8s-mt03      <none>           <none>
+pod/network-operator-sriov-network-operator-7d5488b8cd-mtmbk   1/1     Running   0          22h   10.126.240.4     dgx2-k8s-mt01      <none>           <none>
+pod/nv-ipam-controller-69c94d474f-hqssn                        0/1     Running   0          7s    10.126.240.15    dgx2-k8s-mt01      <none>           <none>
+pod/nv-ipam-controller-69c94d474f-t5p5k                        0/1     Running   0          7s    10.126.208.160   dgx2-k8s-mt03      <none>           <none>
+pod/nv-ipam-node-5vtz7                                         1/1     Running   0          7s    10.126.50.101    hl3-dgx-b300-02g   <none>           <none>
+pod/nv-ipam-node-jxvwk                                         1/1     Running   0          7s    10.126.133.176   hl3-dgx-b300-02c   <none>           <none>
+pod/nv-ipam-node-lplm9                                         1/1     Running   0          7s    10.126.136.82    hl3-dgx-b300-02a   <none>           <none>
+pod/nv-ipam-node-mfhlb                                         1/1     Running   0          7s    10.126.178.172   hl3-dgx-b300-02h   <none>           <none>
+pod/nv-ipam-node-mtjm9                                         1/1     Running   0          7s    10.126.203.34    hl3-dgx-b300-02f   <none>           <none>
+pod/nv-ipam-node-tmnzx                                         1/1     Running   0          7s    10.126.15.33     hl3-dgx-b300-02d   <none>           <none>
+pod/sriov-network-config-daemon-5gfkm                          1/1     Running   0          19h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/sriov-network-config-daemon-p7tkd                          1/1     Running   0          19h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/sriov-network-config-daemon-s9ppv                          1/1     Running   0          19h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/sriov-network-config-daemon-tcqsz                          1/1     Running   0          19h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/sriov-network-config-daemon-vwzm2                          1/1     Running   0          19h   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/sriov-network-config-daemon-zp4mj                          1/1     Running   0          19h   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+NAME                         CREATED AT
+ippools.nv-ipam.nvidia.com   2026-12-24T03:12:22Z
+NAME               SYNC STATUS   DESIRED SYNC STATE   CURRENT SYNC STATE   AGE
+hl3-dgx-b300-02a   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02c   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02d   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02f   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02g   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02h   Succeeded     Idle                 Idle                 19h
+NAME                                       READY   STATUS    RESTARTS   AGE   IP               NODE               NOMINATED NODE   READINESS GATES
+calico-apiserver-7b5669f5c5-gp5qf          1/1     Running   0          23h   10.126.169.133   dgx2-k8s-mt02      <none>           <none>
+calico-apiserver-7b5669f5c5-sghpv          1/1     Running   0          23h   10.126.169.134   dgx2-k8s-mt02      <none>           <none>
+calico-kube-controllers-77458bbf8b-scbr9   1/1     Running   0          23h   10.126.169.135   dgx2-k8s-mt02      <none>           <none>
+calico-node-26hdw                          1/1     Running   0          23h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+calico-node-79gj5                          1/1     Running   0          23h   10.64.105.103    dgx2-k8s-mt01      <none>           <none>
+calico-node-h8l7f                          1/1     Running   0          23h   10.64.105.104    dgx2-k8s-mt02      <none>           <none>
+calico-node-hd2c5                          1/1     Running   0          23h   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+calico-node-hgvb9                          1/1     Running   0          23h   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+calico-node-jfwx8                          1/1     Running   0          23h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+calico-node-phh84                          1/1     Running   0          23h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+calico-node-qg95x                          1/1     Running   0          23h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+calico-node-swk6b                          1/1     Running   0          23h   10.64.105.105    dgx2-k8s-mt03      <none>           <none>
+calico-typha-6686479cd9-9b5kr              1/1     Running   0          23h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+calico-typha-6686479cd9-j8mhp              1/1     Running   0          23h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+calico-typha-6686479cd9-vf98n              1/1     Running   0          23h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+goldmane-7d7d59c89-98gt4                   1/1     Running   0          23h   10.126.169.129   dgx2-k8s-mt02      <none>           <none>
+whisker-58fb9b5bf9-vnrdd                   2/2     Running   0          23h   10.126.169.131   dgx2-k8s-mt02      <none>           <none>
+No resources found in network-operator namespace.
+
+PASS NCP ready, IPPool CRD Established. Kiểm tra pod mới trước bước tiếp theo.
+root@dgx2-bcm-hn01a:~/temp/runai# python3 B300-headnode.py status
+Log b300-status-20261224-101240-995646/headnode.log
+Context kubernetes-admin@default | mode status | nodes ['dgx2-k8s-mt01', 'dgx2-k8s-mt02', 'dgx2-k8s-mt03', 'hl3-dgx-b300-02a', 'hl3-dgx-b300-02c', 'hl3-dgx-b300-02d', 'hl3-dgx-b300-02f', 'hl3-dgx-b300-02g', 'hl3-dgx-b300-02h']
+NAME                 STATUS   AGE
+nic-cluster-policy   ready    2026-12-24T03:12:21Z
+NAME                                         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                                                                                                              AGE   CONTAINERS                    IMAGES                                                                                  SELECTOR
+daemonset.apps/cni-plugins-ds                6         6         6       6            6           <none>                                                                                                                     19s   cni-plugins                   nvcr.io/nvidia/mellanox/plugins:network-operator-v26.1.2                                name=cni-plugins
+daemonset.apps/kube-multus-ds                6         6         6       6            6           <none>                                                                                                                     20s   kube-multus                   nvcr.io/nvidia/mellanox/multus-cni:network-operator-v26.1.2                             name=multus
+daemonset.apps/nv-ipam-node                  6         6         6       6            6           <none>                                                                                                                     18s   nv-ipam-node                  nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2                        name=nv-ipam-node
+daemonset.apps/sriov-device-plugin           0         0         0       0            0           beta.kubernetes.io/os=linux,network.nvidia.com/operator.mofed.wait=false,sriovnetwork.openshift.io/device-plugin=Enabled   22h   sriov-device-plugin           nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2            app=sriov-device-plugin
+daemonset.apps/sriov-network-config-daemon   6         6         6       6            6           beta.kubernetes.io/os=linux,network.nvidia.com/operator.mofed.wait=false                                                   22h   sriov-network-config-daemon   nvcr.io/nvidia/mellanox/sriov-network-operator-config-daemon:network-operator-v26.1.2   app=sriov-network-config-daemon
+
+NAME                                                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS                                IMAGES                                                                    SELECTOR
+deployment.apps/network-operator                          1/1     1            1           22h   network-operator                          nvcr.io/nvidia/cloud-native/network-operator:v26.1.2                      app.kubernetes.io/instance=network-operator,app.kubernetes.io/name=network-operator
+deployment.apps/network-operator-maintenance-operator     1/1     1            1           22h   manager                                   nvcr.io/nvidia/mellanox/maintenance-operator:network-operator-v26.1.2     app.kubernetes.io/instance=network-operator,app.kubernetes.io/name=maintenance-operator,control-plane=network-operator-controller-manager
+deployment.apps/network-operator-sriov-network-operator   1/1     1            1           22h   network-operator-sriov-network-operator   nvcr.io/nvidia/mellanox/sriov-network-operator:network-operator-v26.1.2   name=sriov-network-operator
+deployment.apps/nv-ipam-controller                        2/2     2            2           18s   nv-ipam-controller                        nvcr.io/nvidia/mellanox/nvidia-k8s-ipam:network-operator-v26.1.2          name=nv-ipam-controller
+
+NAME                                                           READY   STATUS    RESTARTS   AGE   IP               NODE               NOMINATED NODE   READINESS GATES
+pod/cni-plugins-ds-b8t7h                                       1/1     Running   0          19s   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+pod/cni-plugins-ds-bmfjz                                       1/1     Running   0          19s   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/cni-plugins-ds-d8rqf                                       1/1     Running   0          19s   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/cni-plugins-ds-j55b9                                       1/1     Running   0          19s   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/cni-plugins-ds-qmnvq                                       1/1     Running   0          19s   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/cni-plugins-ds-rqnbk                                       1/1     Running   0          19s   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/kube-multus-ds-2s4bp                                       1/1     Running   0          20s   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+pod/kube-multus-ds-b4rsj                                       1/1     Running   0          20s   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/kube-multus-ds-c6ht5                                       1/1     Running   0          20s   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/kube-multus-ds-jlrzc                                       1/1     Running   0          20s   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/kube-multus-ds-qkh9c                                       1/1     Running   0          20s   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/kube-multus-ds-v7lc4                                       1/1     Running   0          20s   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/network-operator-88b877dc8-ht926                           1/1     Running   0          22h   10.126.208.133   dgx2-k8s-mt03      <none>           <none>
+pod/network-operator-maintenance-operator-7ffb6c78cb-dhrpc     1/1     Running   0          22h   10.126.208.132   dgx2-k8s-mt03      <none>           <none>
+pod/network-operator-sriov-network-operator-7d5488b8cd-mtmbk   1/1     Running   0          22h   10.126.240.4     dgx2-k8s-mt01      <none>           <none>
+pod/nv-ipam-controller-69c94d474f-hqssn                        1/1     Running   0          18s   10.126.240.15    dgx2-k8s-mt01      <none>           <none>
+pod/nv-ipam-controller-69c94d474f-t5p5k                        1/1     Running   0          18s   10.126.208.160   dgx2-k8s-mt03      <none>           <none>
+pod/nv-ipam-node-5vtz7                                         1/1     Running   0          18s   10.126.50.101    hl3-dgx-b300-02g   <none>           <none>
+pod/nv-ipam-node-jxvwk                                         1/1     Running   0          18s   10.126.133.176   hl3-dgx-b300-02c   <none>           <none>
+pod/nv-ipam-node-lplm9                                         1/1     Running   0          18s   10.126.136.82    hl3-dgx-b300-02a   <none>           <none>
+pod/nv-ipam-node-mfhlb                                         1/1     Running   0          18s   10.126.178.172   hl3-dgx-b300-02h   <none>           <none>
+pod/nv-ipam-node-mtjm9                                         1/1     Running   0          18s   10.126.203.34    hl3-dgx-b300-02f   <none>           <none>
+pod/nv-ipam-node-tmnzx                                         1/1     Running   0          18s   10.126.15.33     hl3-dgx-b300-02d   <none>           <none>
+pod/sriov-network-config-daemon-5gfkm                          1/1     Running   0          19h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+pod/sriov-network-config-daemon-p7tkd                          1/1     Running   0          19h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+pod/sriov-network-config-daemon-s9ppv                          1/1     Running   0          19h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+pod/sriov-network-config-daemon-tcqsz                          1/1     Running   0          19h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+pod/sriov-network-config-daemon-vwzm2                          1/1     Running   0          19h   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+pod/sriov-network-config-daemon-zp4mj                          1/1     Running   0          19h   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+NAME                         CREATED AT
+ippools.nv-ipam.nvidia.com   2026-12-24T03:12:22Z
+NAME               SYNC STATUS   DESIRED SYNC STATE   CURRENT SYNC STATE   AGE
+hl3-dgx-b300-02a   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02c   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02d   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02f   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02g   Succeeded     Idle                 Idle                 19h
+hl3-dgx-b300-02h   Succeeded     Idle                 Idle                 19h
+NAME                                       READY   STATUS    RESTARTS   AGE   IP               NODE               NOMINATED NODE   READINESS GATES
+calico-apiserver-7b5669f5c5-gp5qf          1/1     Running   0          23h   10.126.169.133   dgx2-k8s-mt02      <none>           <none>
+calico-apiserver-7b5669f5c5-sghpv          1/1     Running   0          23h   10.126.169.134   dgx2-k8s-mt02      <none>           <none>
+calico-kube-controllers-77458bbf8b-scbr9   1/1     Running   0          23h   10.126.169.135   dgx2-k8s-mt02      <none>           <none>
+calico-node-26hdw                          1/1     Running   0          23h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+calico-node-79gj5                          1/1     Running   0          23h   10.64.105.103    dgx2-k8s-mt01      <none>           <none>
+calico-node-h8l7f                          1/1     Running   0          23h   10.64.105.104    dgx2-k8s-mt02      <none>           <none>
+calico-node-hd2c5                          1/1     Running   0          23h   10.64.105.37     hl3-dgx-b300-02g   <none>           <none>
+calico-node-hgvb9                          1/1     Running   0          23h   10.64.105.31     hl3-dgx-b300-02a   <none>           <none>
+calico-node-jfwx8                          1/1     Running   0          23h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+calico-node-phh84                          1/1     Running   0          23h   10.64.105.38     hl3-dgx-b300-02h   <none>           <none>
+calico-node-qg95x                          1/1     Running   0          23h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+calico-node-swk6b                          1/1     Running   0          23h   10.64.105.105    dgx2-k8s-mt03      <none>           <none>
+calico-typha-6686479cd9-9b5kr              1/1     Running   0          23h   10.64.105.36     hl3-dgx-b300-02f   <none>           <none>
+calico-typha-6686479cd9-j8mhp              1/1     Running   0          23h   10.64.105.33     hl3-dgx-b300-02c   <none>           <none>
+calico-typha-6686479cd9-vf98n              1/1     Running   0          23h   10.64.105.34     hl3-dgx-b300-02d   <none>           <none>
+goldmane-7d7d59c89-98gt4                   1/1     Running   0          23h   10.126.169.129   dgx2-k8s-mt02      <none>           <none>
+whisker-58fb9b5bf9-vnrdd                   2/2     Running   0          23h   10.126.169.131   dgx2-k8s-mt02      <none>           <none>
+No resources found in network-operator namespace.
+
+PASS NCP ready, IPPool CRD Established
+root@dgx2-bcm-hn01a:~/temp/runai#
