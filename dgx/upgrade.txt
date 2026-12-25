@@ -1,0 +1,1206 @@
+**Đúng, bạn vẫn có thể thử nghiệm cài NVIDIA Driver 620.70.10 trên DGX OS 7 hiện tại mà không bắt buộc phải chuyển sang Ubuntu 26.04.**
+
+Sau khi đọc lại chính xác mục [Current Software Versions](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html#current-software-versions) bạn gửi, NVIDIA đã cập nhật ngày **09/12/2026** với các phiên bản sau:
+
+| Component | Version |
+|---|---|
+| GPU Driver | **620.70.10 (LTS)** |
+| GPU Driver | 580.196.11 (LTS) |
+| CUDA Toolkit | 13.5.1 cho R620 |
+| CUDA Toolkit | 13.0.3 cho R580 |
+| DOCA OFED | 3.6.1-016000 |
+| Inbox OFED | 50.0-2 cho OS 7 |
+
+Đặc biệt, NVIDIA cung cấp trực tiếp DEB download cho Driver 620.70.10 trên DGX OS 7. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html?utm_source=chatgpt.com)
+
+Ngoài ra, Driver Release Notes xác nhận hỗ trợ Ubuntu 24.04.x và HGX B300 8 GPU NVSwitch. [docs.nvidia.com](https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-620-70-10/index.html?utm_source=chatgpt.com)
+
+Tuy nhiên, cần phân biệt đây là danh sách package hiện có trên repository. Tài liệu DGX OS 7 vẫn khuyến nghị DGX OS 8 cho R595 trở lên và còn ghi yêu cầu R580 Open Kernel Modules đối với B300. Vì vậy, chưa thể khẳng định NVIDIA đã validated đầy đủ tổ hợp DGX OS 7.5 + R620 trên B300. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+
+Với trường hợp của bạn, tôi đề xuất thực hiện POC theo quy trình dưới đây.
+
+---
+
+# QUY TRÌNH NÂNG CẤP NVIDIA DRIVER VÀ CUDA TRÊN DGX OS 7.5
+
+**Áp dụng cho NVIDIA DGX B300 standalone – Ubuntu 24.04 – Không quản lý bởi BCM.**
+
+## 1. Phạm vi nâng cấp
+
+| Thành phần | Trước nâng cấp | Sau nâng cấp |
+|---|---|---|
+| DGX OS | 7.5.0 | 7.5.0 |
+| Ubuntu | 24.04 | Giữ nguyên |
+| Kernel | 6.8.x | Giữ nguyên |
+| NVIDIA Driver | R580 | **620.70.10 LTS** |
+| NVIDIA-SMI | R580 | 620.70.10 |
+| CUDA Driver API | 13.0 | 13.5 |
+| CUDA Toolkit | 13.0.x hoặc chưa cài | **13.4.3** |
+| NVIDIA Fabric Manager | R580 | R620 compatible |
+| NVLSM | Hiện tại | Cập nhật đồng bộ |
+| DOCA-OFED | Hiện tại | Giữ nếu tương thích |
+| NVIDIA Container Toolkit | Hiện tại | Giữ nếu tương thích |
+| Firmware | Hiện tại | Giữ nguyên |
+| Network Configuration | Hiện tại | Giữ nguyên |
+| NFS | Hiện tại | Giữ nguyên |
+
+Tôi chọn CUDA Toolkit **13.4.3** theo yêu cầu của bạn, là bản cập nhật thuộc nhánh 13.4 có trên repository Ubuntu 24.04.
+
+Driver R620 tương ứng với CUDA 13.5 và có khả năng chạy ứng dụng CUDA 13.4. [Release Notes 13.5 documentation](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html?utm_source=chatgpt.com)
+
+## 2. Sơ đồ thực hiện
+
+```mermaid
+flowchart TD
+    A["Kiểm tra DGX OS 7.5 hiện tại"]
+    B["Backup OS và cấu hình"]
+    C["Kiểm tra NVIDIA Repository"]
+    D["Cài Driver Pinning 620.70.10"]
+    E["Dry-run nâng cấp Driver"]
+    F{"Dependency hợp lệ?"}
+    G["Nâng Driver và NVLink Stack"]
+    H["Kiểm tra DKMS"]
+    I["Reboot DGX"]
+    J{"GPU và Fabric PASS?"}
+    K["Cài CUDA Toolkit 13.4.3"]
+    L["Kiểm thử CUDA, NCCL, RDMA"]
+    M["Hoàn thành POC"]
+    N["Dừng và xử lý dependency"]
+    O["Khôi phục OS hoặc xử lý lỗi"]
+
+    A --> B --> C --> D --> E --> F
+    F -->|Có| G --> H --> I --> J
+    F -->|Không| N
+    J -->|Có| K --> L --> M
+    J -->|Không| O
+```
+
+# 3. Bước 1 – Kiểm tra hiện trạng
+
+Đăng nhập trực tiếp DGX B300:
+
+```bash
+sudo -i
+```
+
+Tạo thư mục lưu log:
+
+```bash
+mkdir -p /root/dgx-upgrade/{before,after}
+
+cd /root/dgx-upgrade
+```
+
+### 3.1. Kiểm tra toàn bộ thông tin hệ thống
+
+Copy nguyên đoạn dưới đây:
+
+```bash
+{
+    echo "========== DGX OS =========="
+    cat /etc/dgx-release
+
+    echo "========== UBUNTU =========="
+    cat /etc/os-release
+
+    echo "========== KERNEL =========="
+    uname -r
+
+    echo "========== NVIDIA DRIVER =========="
+    nvidia-smi
+
+    echo "========== GPU LIST =========="
+    nvidia-smi -L
+
+    echo "========== CUDA TOOLKIT =========="
+    command -v nvcc && nvcc --version
+    ls -lah /usr/local/ | grep cuda
+
+    echo "========== FABRIC MANAGER =========="
+    systemctl status nvidia-fabricmanager --no-pager
+    nv-fabricmanager -v
+
+    echo "========== NVLINK =========="
+    nvidia-smi topo -m
+
+    echo "========== INFINIBAND =========="
+    ibstat
+    ibdev2netdev
+    rdma link
+
+    echo "========== OFED =========="
+    ofed_info -s
+
+    echo "========== DKMS =========="
+    dkms status
+
+    echo "========== SECURE BOOT =========="
+    mokutil --sb-state
+
+    echo "========== PACKAGE HOLD =========="
+    apt-mark showhold
+
+    echo "========== NVIDIA PACKAGES =========="
+    dpkg -l | grep -Ei \
+    'nvidia-driver|nvidia-open|nvidia-dkms|fabricmanager|nvlsm|libnvsdm|libnvidia-nscq|doca-ofed|cuda-toolkit|driver-pinning|datacenter-gpu-manager'
+
+    echo "========== DISK SPACE =========="
+    df -h / /boot /usr/local
+
+} 2>&1 | tee before/system-info.log
+```
+
+### 3.2. Lưu thông tin chi tiết
+
+```bash
+dpkg-query -W > before/packages.txt
+
+apt-mark showhold > before/hold.txt
+
+nvidia-smi -q > before/nvidia-smi.txt
+
+nvidia-smi topo -m > before/topology.txt
+
+nvidia-smi nvlink -s > before/nvlink.txt
+
+dkms status > before/dkms.txt
+
+ip address > before/ip-address.txt
+
+ip route > before/ip-route.txt
+
+findmnt > before/mount.txt
+```
+
+Lưu ý phiên bản driver thực tế của node standalone có thể khác với cụm BCM trước đây. DGX OS 7.5.0 ISO x86_64 có driver gốc 580.126.20.
+
+---
+
+# 4. Bước 2 – Backup trước nâng cấp
+
+Vì máy đang chạy standalone, cần chuẩn bị phương án khôi phục độc lập.
+
+### 4.1. Backup cấu hình
+
+```bash
+cd /root/dgx-upgrade
+```
+
+```bash
+tar -czf before/etc-backup.tar.gz /etc
+```
+
+```bash
+chmod 600 before/etc-backup.tar.gz
+```
+
+```bash
+cp -a /etc/apt before/apt
+```
+
+### 4.2. Ghi nhận package NVIDIA cũ
+
+```bash
+dpkg-query -W -f='${Package}\t${Version}\n' \
+    | grep -Ei 'nvidia|cuda|doca|mlnx|nvlsm|nvsdm' \
+    > before/nvidia-packages.txt
+```
+
+### 4.3. Điều kiện trước khi thực hiện
+
+- Có quyền truy cập BMC Remote Console.
+- Có ISO DGX OS 7.5 gốc.
+- Có bản backup ổ OS hoặc image phục hồi nếu cần rollback nguyên trạng.
+- Backup được lưu thêm ra vị trí ngoài ổ OS.
+- Không có workload GPU đang chạy.
+- Không thực hiện nâng cấp firmware trong cùng đợt POC.
+
+---
+
+# 5. Bước 3 – Kiểm tra NVIDIA Repository
+
+## 5.1. Kiểm tra repository hiện tại
+
+```bash
+grep -RHiE \
+'nvidia|cuda|mellanox|doca' \
+/etc/apt/sources.list \
+/etc/apt/sources.list.d/ 2>/dev/null
+```
+
+Kiểm tra APT preferences:
+
+```bash
+ls -lah /etc/apt/preferences.d/
+```
+
+```bash
+grep -RH . /etc/apt/preferences.d/
+```
+
+Cập nhật danh sách package:
+
+```bash
+apt update
+```
+
+**Trong toàn bộ quy trình POC này, không chạy các lệnh sau:**
+
+```bash
+apt upgrade
+apt full-upgrade
+apt dist-upgrade
+nvidia-release-upgrade
+```
+
+Mục đích là hạn chế thay đổi ngoài phạm vi Driver và CUDA, giữ nguyên DGX OS 7.5 và kernel hiện tại.
+
+Đây là phương án nâng cấp có chọn lọc. Hướng dẫn tổng quát của NVIDIA khuyến nghị cập nhật hệ thống trước khi đổi driver branch, do đó nếu dependency trên 7.5 không đáp ứng thì cần đánh giá nâng 7.6 riêng.
+
+## 5.2. Kiểm tra package R620
+
+```bash
+apt-cache madison nvidia-driver-open | head -20
+```
+
+```bash
+apt-cache madison nvidia-dkms-open | head -20
+```
+
+```bash
+apt-cache madison cuda-toolkit-13-4
+```
+
+```bash
+apt-cache policy \
+    nvidia-driver-pinning-620.70.10 \
+    nvidia-driver-open \
+    nvidia-dkms-open \
+    nvidia-fabricmanager \
+    nvidia-fabricmanager-direct \
+    libnvidia-fmdrv1 \
+    libnvidia-nscq \
+    nvlsm \
+    libnvsdm \
+    doca-ofed
+```
+
+Các package chính đã được xác minh trên repository NVIDIA Ubuntu 24.04 x86_64. [developer.download.nvidia.com](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/?utm_source=chatgpt.com)
+
+| Package | Version |
+|---|---|
+| nvidia-driver-pinning-620.70.10 | 620.70.10-1ubuntu1 |
+| nvidia-driver-open | 620.70.10-1ubuntu1 |
+| nvidia-dkms-open | 620.70.10-1ubuntu1 |
+| libnvidia-fmdrv1 | 620.70.10-1ubuntu1 |
+| cuda-toolkit-13-4 | 13.4.3-1 |
+
+## 5.3. Nếu repository hiện tại chưa có R620
+
+Kiểm tra:
+
+```bash
+apt-cache policy | grep developer.download.nvidia.com
+```
+
+Chỉ thực hiện bổ sung CUDA Repository nếu chưa có repository tương ứng:
+
+```bash
+cd /tmp
+```
+
+```bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+```
+
+```bash
+dpkg -i cuda-keyring_1.1-1_all.deb
+```
+
+```bash
+apt update
+```
+
+Kiểm tra lại:
+
+```bash
+apt-cache madison nvidia-driver-open | grep 620
+```
+
+```bash
+apt-cache madison cuda-toolkit-13-4
+```
+
+Nếu máy bị giới hạn Internet, sử dụng repository nội bộ hoặc DEB local repository từ mục Current Software Versions của NVIDIA.
+
+---
+
+# 6. Bước 4 – Kiểm tra Kernel, DKMS và DOCA
+
+## 6.1. Kiểm tra kernel headers
+
+```bash
+KVER=$(uname -r)
+
+echo "$KVER"
+```
+
+```bash
+ls -ld /lib/modules/"$KVER"/build
+```
+
+```bash
+dpkg -l | grep "linux-headers-$KVER"
+```
+
+Nếu thiếu dependency:
+
+```bash
+apt-get -s install \
+    linux-headers-"$KVER" \
+    dkms \
+    build-essential
+```
+
+Sau khi xác nhận danh sách package:
+
+```bash
+apt-get install \
+    linux-headers-"$KVER" \
+    dkms \
+    build-essential
+```
+
+## 6.2. Kiểm tra DOCA-OFED
+
+```bash
+dpkg -l | grep -Ei 'doca|mlnx'
+```
+
+```bash
+ofed_info -s
+```
+
+```bash
+apt-cache policy doca-ofed
+```
+
+```bash
+dkms status
+```
+
+```bash
+modinfo mlx5_core | head
+```
+
+```bash
+modinfo nvidia_peermem | head
+```
+
+NVIDIA hướng dẫn cài `doca-ofed` khi thay đổi GPU Driver trên DGX B300. Do đó cần kiểm tra trước khả năng nâng cấp package này. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+
+```bash
+apt-get -s install doca-ofed
+```
+
+Đối với POC lần đầu, nếu hệ thống đã có DOCA-OFED và tương thích, tôi ưu tiên giữ nguyên nhằm cô lập ảnh hưởng của Driver R620.
+
+Nếu thiếu hoặc phiên bản hiện tại không tương thích, cần xử lý DOCA riêng trước khi tiếp tục.
+
+---
+
+# 7. Bước 5 – Chuyển Driver Pinning từ R580 sang R620
+
+Từ R580, NVIDIA sử dụng cơ chế driver pinning để đồng bộ phiên bản các package liên quan.
+
+## 7.1. Kiểm tra pinning hiện tại
+
+```bash
+dpkg -l | grep nvidia-driver-pinning
+```
+
+Ví dụ:
+
+```text
+ii  nvidia-driver-pinning-580
+```
+
+Hoặc:
+
+```text
+ii  nvidia-driver-pinning-580.126.20
+```
+
+Kiểm tra các package bị hold:
+
+```bash
+apt-mark showhold
+```
+
+## 7.2. Tự động xác định package pinning cũ
+
+Chạy bằng Bash:
+
+```bash
+cd /root/dgx-upgrade
+
+mapfile -t OLD_PINS < <(
+    dpkg-query -W \
+        -f='${db:Status-Abbrev} ${Package}\n' \
+        'nvidia-driver-pinning-*' 2>/dev/null \
+    | awk '$1=="ii" && $2 ~ /^nvidia-driver-pinning-580/ {
+        print $2
+    }'
+)
+```
+
+```bash
+printf 'Old pinning: %s\n' "${OLD_PINS[@]}"
+```
+
+Khai báo package mới:
+
+```bash
+NEW_PIN=nvidia-driver-pinning-620.70.10
+
+PIN_PKGS=("$NEW_PIN")
+
+for pkg in "${OLD_PINS[@]}"; do
+    PIN_PKGS+=("${pkg}-")
+done
+```
+
+## 7.3. Dry-run
+
+```bash
+apt-get -s install "${PIN_PKGS[@]}" \
+    | tee pinning-dryrun.log
+```
+
+Kết quả mong muốn:
+
+- Gỡ pinning R580.
+- Cài pinning 620.70.10.
+- Chưa thay đổi kernel hoặc các thành phần hệ thống khác.
+
+## 7.4. Thực hiện chuyển pinning
+
+```bash
+apt-get install "${PIN_PKGS[@]}"
+```
+
+Kiểm tra:
+
+```bash
+dpkg -l | grep nvidia-driver-pinning
+```
+
+```bash
+apt-cache policy nvidia-driver-open
+```
+
+```bash
+apt-cache policy nvidia-dkms-open
+```
+
+Kết quả mong muốn:
+
+```text
+Candidate: 620.70.10-1ubuntu1
+```
+
+Tôi sử dụng pinning đúng bản `620.70.10` để tránh APT lựa chọn phiên bản khác trong nhánh R620.
+
+---
+
+# 8. Bước 6 – Dry-run nâng cấp NVIDIA Driver
+
+Đây là bước cần kiểm tra kỹ nhất.
+
+## 8.1. Khai báo package
+
+```bash
+DRIVER_VER=620.70.10-1ubuntu1
+```
+
+```bash
+GPU_PKGS=(
+    "nvidia-driver-open=$DRIVER_VER"
+    "nvidia-dkms-open=$DRIVER_VER"
+    "libnvidia-fmdrv1=$DRIVER_VER"
+    nvidia-modprobe
+    libnvidia-nscq
+    nvidia-fabricmanager
+    nvidia-fabricmanager-direct
+    nvlsm
+    libnvsdm
+)
+```
+
+## 8.2. Chạy thử
+
+```bash
+set -o pipefail
+
+apt-get -s install "${GPU_PKGS[@]}" \
+    2>&1 | tee /root/dgx-upgrade/driver-dryrun.log
+```
+
+Kiểm tra package bị gỡ:
+
+```bash
+grep '^Remv' /root/dgx-upgrade/driver-dryrun.log
+```
+
+Kiểm tra package được cài:
+
+```bash
+grep '^Inst' /root/dgx-upgrade/driver-dryrun.log
+```
+
+Kiểm tra các thay đổi ngoài phạm vi:
+
+```bash
+grep -Ei \
+'linux-image|linux-headers|doca|mlnx|docker|containerd|datacenter-gpu-manager|nvidia-container|dgx-' \
+/root/dgx-upgrade/driver-dryrun.log
+```
+
+### Điều kiện đánh giá
+
+| Package | Hành động dự kiến |
+|---|---|
+| nvidia-driver-580-open | Remove/Replace |
+| nvidia-dkms-580-open | Remove/Replace |
+| libnvidia-compute-580 | Remove/Replace |
+| nvidia-driver-open | Install 620.70.10 |
+| nvidia-dkms-open | Install 620.70.10 |
+| nvidia-fabricmanager | Upgrade/Replace |
+| nvlsm | Update nếu cần |
+| libnvsdm | Update nếu cần |
+| linux-image | Không thay đổi |
+| DGX system packages | Không gỡ ngoài dự kiến |
+| Docker | Không gỡ |
+| NVIDIA Container Toolkit | Không gỡ |
+| DOCA-OFED | Không gỡ ngoài dự kiến |
+
+## 8.3. Nếu gặp conflict giữa package R580 và R620
+
+Hướng dẫn chính thức của NVIDIA có sử dụng cơ chế loại bỏ các package thuộc nhánh cũ trong cùng giao dịch cài đặt.
+
+Có thể chạy dry-run bổ sung:
+
+```bash
+GPU_BRANCH=580
+```
+
+```bash
+apt install \
+    --dry-run \
+    --allow-downgrades \
+    --allow-change-held-packages \
+    "${GPU_PKGS[@]}" \
+    "*nvidia*${GPU_BRANCH}*-" \
+    2>&1 | tee /root/dgx-upgrade/driver-dryrun-v2.log
+```
+
+Kiểm tra toàn bộ danh sách gỡ trước khi quyết định lệnh thực thi, đặc biệt các package meta của DGX.
+
+Không chạy trực tiếp:
+
+```bash
+apt purge 'nvidia*'
+```
+
+Lệnh này có thể ảnh hưởng NVIDIA Container Toolkit, DCGM và các thành phần quản trị khác.
+
+---
+
+# 9. Bước 7 – Thực hiện nâng Driver 620.70.10
+
+Chỉ thực hiện khi dry-run đã thành công.
+
+## 9.1. Tải trước package
+
+Nếu giao dịch dry-run ban đầu hợp lệ:
+
+```bash
+apt-get --download-only install "${GPU_PKGS[@]}"
+```
+
+Bước này giúp hạn chế rủi ro mất kết nối repository giữa quá trình nâng cấp.
+
+## 9.2. Kiểm tra GPU đang sử dụng
+
+```bash
+nvidia-smi
+```
+
+```bash
+fuser -v /dev/nvidia*
+```
+
+```bash
+docker ps
+```
+
+Dừng các workload GPU đang chạy.
+
+## 9.3. Dừng service liên quan
+
+```bash
+for svc in \
+    nvidia-dcgm \
+    nvidia-fabricmanager \
+    nvidia-persistenced
+do
+    if systemctl is-active --quiet "$svc"; then
+        systemctl stop "$svc"
+    fi
+done
+```
+
+## 9.4. Cài đặt driver
+
+Nếu giao dịch dry-run tại bước 8.2 đã đạt:
+
+```bash
+apt-get install "${GPU_PKGS[@]}" \
+    2>&1 | tee /root/dgx-upgrade/driver-install.log
+```
+
+Nếu phải xử lý conflict ở bước 8.3 thì sử dụng đúng giao dịch đã được kiểm tra thành công, bao gồm các package cũ cần thay thế.
+
+Kiểm tra:
+
+```bash
+dpkg -l | grep -Ei \
+'nvidia-driver|nvidia-dkms|fabricmanager|nvlsm|libnvsdm|fmdrv'
+```
+
+```bash
+dpkg --audit
+```
+
+```bash
+apt-get check
+```
+
+---
+
+# 10. Bước 8 – Cấu hình Fabric Manager R620
+
+**Đây là điểm khác biệt rất quan trọng khi nâng từ R580 lên R620 trên DGX B300.**
+
+Từ R620, NVIDIA đã tách Fabric Manager thành thành phần phát hành độc lập với GPU Driver.
+
+| Package | Chức năng |
+|---|---|
+| nvidia-fabricmanager | Transitional package |
+| nvidia-fabricmanager-direct | Fabric Manager implementation |
+| libnvidia-fmdrv1 | Driver compatibility library |
+| nvlsm | NVLink Subnet Manager |
+| libnvsdm | NVSwitch Device Management |
+
+Fabric Manager không còn bắt buộc có cùng số phiên bản với GPU Driver. NVIDIA cũng yêu cầu enable service thủ công từ R620. [NVIDIA Driver Installation Guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/620/optional-components.html?utm_source=chatgpt.com)
+
+Thực hiện:
+
+```bash
+systemctl daemon-reload
+
+systemctl enable nvidia-fabricmanager.service
+```
+
+Kiểm tra:
+
+```bash
+systemctl is-enabled nvidia-fabricmanager.service
+```
+
+Kết quả:
+
+```text
+enabled
+```
+
+Chưa cần start service khi kernel vẫn đang sử dụng module driver cũ. Thực hiện sau reboot.
+
+---
+
+# 11. Bước 9 – Kiểm tra DKMS trước khi reboot
+
+```bash
+KVER=$(uname -r)
+```
+
+```bash
+dkms status
+```
+
+Nếu module chưa được build đầy đủ:
+
+```bash
+dkms autoinstall -k "$KVER"
+```
+
+```bash
+depmod -a "$KVER"
+```
+
+Kiểm tra phiên bản driver trên ổ đĩa:
+
+```bash
+modinfo -k "$KVER" -F version nvidia
+```
+
+Kết quả yêu cầu:
+
+```text
+620.70.10
+```
+
+Kiểm tra toàn bộ module:
+
+```bash
+for module in \
+    nvidia \
+    nvidia_uvm \
+    nvidia_peermem \
+    mlx5_core \
+    mlx5_ib \
+    ib_umad
+do
+    echo "========== $module =========="
+
+    modinfo -k "$KVER" "$module" \
+        | grep -E 'filename:|version:|vermagic:|signer:'
+done
+```
+
+Cập nhật initramfs:
+
+```bash
+update-initramfs -u -k "$KVER"
+```
+
+Kiểm tra lần cuối:
+
+```bash
+dkms status
+
+dpkg --audit
+
+apt-get check
+```
+
+Nếu gặp lỗi DKMS:
+
+```bash
+find /var/lib/dkms -name make.log \
+    -path '*nvidia*'
+```
+
+**Không reboot cho đến khi module 620.70.10 được build thành công cho kernel hiện tại và đáp ứng yêu cầu Secure Boot.**
+
+Việc `nvidia-smi` báo driver/library version mismatch trước reboot có thể xảy ra vì thư viện user-space đã thay đổi trong khi module kernel cũ vẫn đang được nạp.
+
+---
+
+# 12. Bước 10 – Reboot và kiểm tra NVIDIA Driver
+
+```bash
+reboot
+```
+
+Sau khi hệ thống khởi động lại:
+
+```bash
+sudo -i
+```
+
+## 12.1. Kiểm tra OS
+
+```bash
+cat /etc/dgx-release
+
+cat /etc/os-release
+
+uname -r
+```
+
+Xác nhận DGX OS và kernel vẫn giữ nguyên.
+
+## 12.2. Kiểm tra Driver
+
+```bash
+nvidia-smi
+```
+
+Kết quả dự kiến:
+
+```text
+NVIDIA-SMI 620.70.10
+Driver Version: 620.70.10
+CUDA Version: 13.5
+```
+
+```bash
+nvidia-smi -L
+```
+
+```bash
+nvidia-smi --query-gpu=index,name,driver_version \
+    --format=csv
+```
+
+Kiểm tra đủ số lượng GPU:
+
+```bash
+nvidia-smi -L | grep -c '^GPU '
+```
+
+Kết quả:
+
+```text
+8
+```
+
+## 12.3. Kiểm tra Fabric Manager
+
+```bash
+systemctl status nvidia-fabricmanager --no-pager
+```
+
+```bash
+nv-fabricmanager -v
+```
+
+```bash
+nvidia-smi -q | grep -A 6 'Fabric'
+```
+
+Kết quả mong muốn:
+
+```text
+Fabric
+    State  : Completed
+    Status : Success
+```
+
+Kiểm tra NVLink:
+
+```bash
+nvidia-smi topo -m
+```
+
+```bash
+nvidia-smi nvlink -s
+```
+
+Kiểm tra log:
+
+```bash
+journalctl -u nvidia-fabricmanager \
+    -b --no-pager | tail -100
+```
+
+```bash
+dmesg -T | grep -Ei 'NVRM|Xid|SXid'
+```
+
+Nếu DCGM trước đó đang chạy, kiểm tra và khởi động lại nếu cần:
+
+```bash
+systemctl status nvidia-dcgm --no-pager
+```
+
+## 12.4. Kiểm tra InfiniBand
+
+```bash
+ibstat
+```
+
+```bash
+ibdev2netdev
+```
+
+```bash
+rdma link
+```
+
+```bash
+lsmod | grep -E \
+'nvidia_peermem|mlx5_core|mlx5_ib|ib_umad'
+```
+
+Nếu sử dụng GPUDirect RDMA thông qua `nvidia-peermem`:
+
+```bash
+modprobe nvidia-peermem
+```
+
+```bash
+lsmod | grep nvidia_peermem
+```
+
+So sánh kết quả với baseline trước nâng cấp, đặc biệt nếu node standalone chưa kết nối đủ 8 đường InfiniBand.
+
+---
+
+# 13. Bước 11 – Cài CUDA Toolkit 13.4.3
+
+Sau khi xác nhận driver và NVLink hoạt động bình thường mới chuyển sang cài CUDA.
+
+## 13.1. Kiểm tra CUDA hiện tại
+
+```bash
+ls -lah /usr/local/ | grep cuda
+```
+
+```bash
+dpkg -l | grep cuda-toolkit
+```
+
+```bash
+update-alternatives --display cuda
+```
+
+DGX Server cài từ ISO có thể chưa có CUDA Toolkit. NVIDIA xác nhận Toolkit trên DGX Server là thành phần có thể cài thêm theo nhu cầu. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html?utm_source=chatgpt.com)
+
+## 13.2. Dry-run
+
+```bash
+apt-get -s install cuda-toolkit-13-4=13.4.3-1
+```
+
+## 13.3. Cài đặt
+
+```bash
+apt-get install cuda-toolkit-13-4=13.4.3-1
+```
+
+Không cần gỡ CUDA Toolkit phiên bản cũ.
+
+## 13.4. Chuyển CUDA mặc định
+
+```bash
+update-alternatives --list cuda
+```
+
+Nếu có đường dẫn CUDA 13.4:
+
+```bash
+update-alternatives --set cuda /usr/local/cuda-13.4
+```
+
+```bash
+readlink -f /usr/local/cuda
+```
+
+Kết quả:
+
+```text
+/usr/local/cuda-13.4
+```
+
+## 13.5. Cấu hình biến môi trường
+
+```bash
+cat > /etc/profile.d/cuda-13-4.sh <<'EOF'
+export CUDA_HOME=/usr/local/cuda-13.4
+export PATH="${CUDA_HOME}/bin:${PATH}"
+EOF
+```
+
+```bash
+source /etc/profile.d/cuda-13-4.sh
+```
+
+Kiểm tra:
+
+```bash
+nvcc --version
+```
+
+```bash
+dpkg-query -W cuda-toolkit-13-4
+```
+
+Kết quả dự kiến:
+
+```text
+Cuda compilation tools, release 13.4
+```
+
+```text
+cuda-toolkit-13-4    13.4.3-1
+```
+
+### Kết quả cuối cùng
+
+| Lệnh | Kết quả mong muốn |
+|---|---|
+| `nvidia-smi` | 620.70.10 |
+| `nvidia-smi` CUDA Version | 13.5 |
+| `nvcc --version` | 13.4 |
+| `dpkg-query -W cuda-toolkit-13-4` | 13.4.3-1 |
+| `modinfo -F version nvidia` | 620.70.10 |
+
+Việc `nvidia-smi` hiển thị CUDA 13.5 trong khi `nvcc` hiển thị 13.4 là hoàn toàn bình thường.
+
+---
+
+# 14. Bước 12 – Kiểm thử sau nâng cấp
+
+## 14.1. Kiểm tra DCGM
+
+Nếu DCGM đã được cài đặt:
+
+```bash
+dcgmi discovery -l
+```
+
+```bash
+dcgmi diag -r 2
+```
+
+Sau đó chạy kiểm thử mở rộng khi GPU không có workload:
+
+```bash
+dcgmi diag -r 3
+```
+
+## 14.2. Kiểm tra CUDA Container
+
+Nếu sử dụng Docker và có quyền truy cập registry:
+
+```bash
+docker run --rm --gpus all \
+    nvidia/cuda:13.4.1-devel-ubuntu24.04 \
+    nvidia-smi
+```
+
+Sử dụng tag CUDA 13.4 thực tế có sẵn trên registry của bạn nếu tag trên không tồn tại hoặc hệ thống airgap.
+
+## 14.3. Kiểm tra NCCL
+
+Nếu đã có NCCL Tests được build tương thích với CUDA hiện tại:
+
+```bash
+./build/all_reduce_perf \
+    -b 8M -e 8G -f 2 -g 8
+```
+
+```bash
+./build/all_gather_perf \
+    -b 8M -e 8G -f 2 -g 8
+```
+
+```bash
+./build/broadcast_perf \
+    -b 8M -e 8G -f 2 -g 8
+```
+
+So sánh `busbw`, `algbw` với kết quả trước nâng cấp trên cùng node.
+
+## 14.4. Lưu log sau nâng cấp
+
+```bash
+cd /root/dgx-upgrade
+```
+
+```bash
+dpkg-query -W > after/packages.txt
+
+nvidia-smi -q > after/nvidia-smi.txt
+
+nvidia-smi topo -m > after/topology.txt
+
+nvidia-smi nvlink -s > after/nvlink.txt
+
+dkms status > after/dkms.txt
+
+ip address > after/ip-address.txt
+
+ip route > after/ip-route.txt
+
+findmnt > after/mount.txt
+```
+
+So sánh thay đổi:
+
+```bash
+diff -u before/packages.txt after/packages.txt \
+    > package-changes.txt
+```
+
+```bash
+cat package-changes.txt
+```
+
+---
+
+# 15. Checklist đánh giá kết quả POC
+
+| STT | Nội dung | Điều kiện PASS |
+|---|---|---|
+| 1 | DGX OS | Giữ nguyên 7.5.x |
+| 2 | Ubuntu | Giữ nguyên 24.04 |
+| 3 | Kernel | Không thay đổi |
+| 4 | GPU Driver | 620.70.10 |
+| 5 | CUDA Toolkit | 13.4.3 |
+| 6 | GPU Detection | 8/8 GPU |
+| 7 | Fabric Manager | Active |
+| 8 | NVLink Fabric | Completed/Success |
+| 9 | NVLink Topology | Như baseline |
+| 10 | DKMS | Installed |
+| 11 | DCGM Diagnostics | PASS |
+| 12 | CUDA Application | Chạy thành công |
+| 13 | NCCL AllReduce | PASS |
+| 14 | NCCL AllGather | PASS |
+| 15 | NCCL Broadcast | PASS |
+| 16 | InfiniBand | Như baseline |
+| 17 | GPUDirect RDMA | PASS nếu có node đối tác |
+| 18 | NFS | Đọc ghi bình thường |
+| 19 | Docker GPU | Hoạt động bình thường |
+| 20 | Reboot lần hai | Hoạt động ổn định |
+| 21 | Kernel Log | Không phát sinh Xid/SXid mới |
+
+# 16. Phương án rollback
+
+Với R620, tôi ưu tiên khôi phục bản backup OS trước nâng cấp nếu có lỗi nghiêm trọng.
+
+NVIDIA đã thay đổi kiến trúc package Fabric Manager từ R620, nên việc chỉ chuyển lại pinning R580 và downgrade driver có thể để lại package Fabric Manager không tương thích. [NVIDIA Driver Installation Guide](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/620/optional-components.html?utm_source=chatgpt.com)
+
+Nếu cần rollback bằng package, phải xử lý đồng bộ:
+
+1. Khôi phục driver pinning cũ.
+2. Khôi phục đúng NVIDIA Open Driver R580 ban đầu.
+3. Khôi phục Fabric Manager thuộc R580.
+4. Xử lý các package `-direct` và compatibility library của R620.
+5. Khôi phục NVLSM và libnvsdm tương thích.
+6. Build lại DKMS và initramfs.
+7. Reboot và kiểm tra toàn bộ GPU.
+
+Không nên sử dụng một lệnh downgrade chung khi chưa xác định đúng danh sách package R580 ban đầu của node.
+
+---
+
+# 17. Tài liệu chính thức NVIDIA tham chiếu
+
+| STT | Tài liệu | Nội dung |
+|---|---|---|
+| 1 | [DGX OS 7 – Current Software Versions](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html#current-software-versions) | Driver 620.70.10 cho OS 7 |
+| 2 | [DGX OS 7 – Changing Your GPU Driver Branch](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html#changing-your-gpu-driver-branch) | Quy trình thay đổi driver |
+| 3 | [DGX OS 7 – Managing OS and Software Updates](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html) | Cài đặt CUDA Toolkit |
+| 4 | [Driver 620.70.10 Release Notes](https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-620-70-10/index.html) | Hỗ trợ Ubuntu 24.04 và B300 |
+| 5 | [Driver R620 – Optional Components](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/620/optional-components.html) | Fabric Manager R620 |
+| 6 | [NVIDIA Ubuntu 24.04 Repository](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/) | Download package DEB |
+| 7 | [CUDA Toolkit 13.4.3 Release Notes](https://docs.nvidia.com/cuda/archive/13.4.3/cuda-toolkit-release-notes/index.html) | CUDA Toolkit 13.4.3 |
+
+---
+
+**Khuyến nghị khi bắt đầu thực tế:** Trước mắt, bạn chỉ cần thực hiện từ **Bước 1 đến hết Bước 4**, chưa thay đổi driver pinning. Sau khi có thông tin package, repository và DOCA thực tế trên node standalone, có thể xác định chính xác câu lệnh nâng R580 lên R620 và xử lý dependency phù hợp.
+
+Nếu POC thành công, đây sẽ là phương án ít thay đổi nhất để áp dụng cho BCM Software Image Ubuntu 24.04 hiện tại, tránh phải đồng thời nâng cấp Ubuntu, Kubernetes Operator và môi trường Run:AI.
