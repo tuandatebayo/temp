@@ -1,204 +1,103 @@
-**Driver 620.70.10 đã cài thành công. Bây giờ bạn có thể reboot DGX05** nếu không còn workload đang chạy.
+**PASS – DGX05 đã nâng cấp thành công Driver 620.70.10 và CUDA 13.5.1 trên DGX OS 7.5.** Tôi đã kiểm tra toàn bộ log bạn gửi.
 
-Tôi đã kiểm tra log của bạn:
+## 1. Kết quả nâng cấp
 
-| Thành phần | Kết quả |
-|---|---|
-| NVIDIA Driver 620.70.10 | ✅ PASS |
-| Kernel 6.8.0-106-generic | ✅ Giữ nguyên |
-| NVIDIA DKMS | ✅ Installed |
-| NVIDIA Peermem | ✅ Đã build và ký module |
-| MLNX OFED | ✅ Installed |
-| NVIDIA Fabric Manager | ✅ Đã cài đặt |
-| Initramfs | ✅ Đã tạo lại |
-| `dpkg --audit` | ✅ Không lỗi |
-| `apt-get check` | ✅ Không lỗi |
+| Thành phần | Kết quả thực tế | Đánh giá |
+|---|---|---|
+| NVIDIA Driver | 620.70.10 | ✅ PASS |
+| NVIDIA Kernel Module | 620.70.10 | ✅ PASS |
+| CUDA UMD | 13.5 | ✅ PASS |
+| CUDA Compiler | 13.5.1-1 | ✅ PASS |
+| CUDA Libraries | 13.5.1-1 | ✅ PASS |
+| CUDA Libraries Dev | 13.5.1-1 | ✅ PASS |
+| NVCC | 13.5.79 | ✅ PASS |
+| CUDA Runtime API | 13050 | ✅ PASS |
+| GPU Detection | 8/8 B300 | ✅ PASS |
+| Fabric Manager | Active | ✅ PASS |
+| GPU Fabric | 8/8 Completed, Success | ✅ PASS |
+| NVLink Topology | NV18 giữa tất cả GPU | ✅ PASS |
+| DCGM Service | Active | ✅ PASS |
+| CUDA Device Test | 8/8 GPU | ✅ PASS |
+| Xid/SXid | Chưa kiểm tra được do thiếu quyền | ⏳ |
+| NCCL Performance | Chưa kiểm thử | ⏳ |
+| GPUDirect RDMA | Chưa kiểm thử | ⏳ |
 
-## 1. Lỗi nvidia-smi hiện tại
-
-```text
-Failed to initialize NVML: Driver/library version mismatch
-NVML library version: 620.70
-```
-
-Đây là hiện tượng thường gặp trước khi reboot sau nâng cấp driver.
-
-- Kernel có khả năng vẫn đang nạp module R580 cũ.
-- Thư viện NVML đã chuyển sang R620.
-- Module R620 đã được build thành công trên ổ đĩa.
-
-NVIDIA cũng yêu cầu reboot sau khi thay đổi driver branch để nạp driver mới. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
-
-## 2. Reboot luôn
-
-```bash
-reboot
-```
-
-## 3. Sau khi reboot, chạy đoạn sau
-
-```bash
-echo "========== DRIVER =========="
-nvidia-smi
-
-echo "========== KERNEL DRIVER =========="
-cat /proc/driver/nvidia/version
-
-echo "========== FABRIC MANAGER =========="
-systemctl is-active nvidia-fabricmanager
-
-echo "========== GPU FABRIC =========="
-nvidia-smi -q | grep -A 6 'Fabric'
-
-echo "========== NVLINK =========="
-nvidia-smi topo -m
-
-echo "========== DCGM =========="
-systemctl is-active nvidia-dcgm
-
-echo "========== ERROR =========="
-dmesg -T | grep -Ei 'NVRM|Xid|SXid'
-```
-
-Kết quả mong muốn:
+## 2. Kết quả CUDA thực tế
 
 ```text
-NVIDIA-SMI 620.70.10
-Driver Version: 620.70.10
-CUDA Version: 13.5
+CUDA Driver  : 13050
+CUDA Runtime : 13050
+GPU Count    : 8
+
+GPU 0-7: NVIDIA B300 SXM6 AC - 267.70 GiB
 ```
 
-```text
-Fabric
-    State  : Completed
-    Status : Success
-```
+Driver và CUDA Runtime đã đồng bộ phiên bản. Chương trình CUDA đã biên dịch thành công và nhận diện đầy đủ 8 GPU.
 
-**Chưa cần cài CUDA Toolkit lúc này.** Sau khi xác nhận đủ 8 GPU và NVLink hoạt động bình thường, chúng ta xử lý tiếp CUDA Toolkit 13.5.1 offline và phần dependency Nsight còn thiếu.
+Việc `nvcc` hiển thị `13.5.79` và `cuda-cudart` là `13.5.76` hoàn toàn bình thường vì từng component có version riêng trong bộ CUDA 13.5.1.
 
-Sau khi reboot, nếu `nvidia-smi` nhận đủ 8 GPU và Fabric Manager `active` thì cài tiếp CUDA luôn.
+## 3. Kiểm tra bổ sung cuối cùng
 
-Do DGX05 đang offline và thiếu dependency của Nsight Systems, tôi đề xuất cài CUDA 13.5.1 theo từng thành phần, bỏ qua bộ công cụ profiling.
-
-## Bước 1. Cài CUDA 13.5.1
+Chạy bằng root:
 
 ```bash
 sudo -i
+
+echo "========== DGX OS =========="
+grep DGX_OTA_VERSION /etc/dgx-release | tail -1
+
+echo "========== KERNEL =========="
+uname -r
+
+echo "========== GPU ERROR =========="
+dmesg -T | grep -Ei 'NVRM: Xid|SXid'
+
+echo "========== DKMS =========="
+dkms status | grep nvidia
+
+echo "========== RDMA =========="
+ibdev2netdev
+
+echo "========== PEERMEM =========="
+lsmod | grep nvidia_peermem
+
+echo "========== DCGM =========="
+dcgmi discovery -l
+
+echo "========== FABRIC MANAGER =========="
+nv-fabricmanager -v
 ```
+
+Sau đó chạy DCGM Diagnostics khi GPU không có workload:
 
 ```bash
-apt install --no-install-recommends \
-    cuda-compiler-13-5=13.5.1-1 \
-    cuda-libraries-13-5=13.5.1-1 \
-    cuda-libraries-dev-13-5=13.5.1-1
+dcgmi diag -r 2
 ```
 
-Các package compiler và development libraries phiên bản 13.5.1-1 đã có trong repository NVIDIA. [developer.download.nvidia.com](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/?utm_source=chatgpt.com)
-
-Kiểm tra danh sách package trước khi nhấn `Y`. Không cần `apt update` lại.
-
-## Bước 2. Cấu hình CUDA mặc định
+Nếu PASS thì chạy tiếp:
 
 ```bash
-update-alternatives --list cuda
+dcgmi diag -r 3
 ```
 
-```bash
-update-alternatives --set cuda /usr/local/cuda-13.5
-```
+## 4. Đánh giá phương án áp dụng cho BCM
 
-```bash
-cat > /etc/profile.d/cuda.sh <<'EOF'
-export CUDA_HOME=/usr/local/cuda-13.5
-export PATH="${CUDA_HOME}/bin:${PATH}"
-EOF
+Với kết quả thực tế này, tôi **ưu tiên giữ nguyên DGX OS 7.5 và Ubuntu 24.04 cho cụm hiện tại**, chưa cần chuyển sang DGX OS 8.1.1 chỉ để đáp ứng yêu cầu Driver và CUDA.
 
-source /etc/profile.d/cuda.sh
-```
-
-## Bước 3. Kiểm tra kết quả
-
-```bash
-echo "========== DRIVER =========="
-nvidia-smi
-
-echo "========== CUDA =========="
-nvcc --version
-
-echo "========== CUDA PATH =========="
-which nvcc
-readlink -f /usr/local/cuda
-
-echo "========== CUDA PACKAGES =========="
-dpkg -l | grep -E 'cuda-compiler|cuda-libraries|cuda-cudart'
-
-echo "========== FABRIC =========="
-systemctl is-active nvidia-fabricmanager
-
-echo "========== GPU =========="
-nvidia-smi -L
-```
-
-## Bước 4. Test biên dịch và nhận diện GPU bằng CUDA
-
-```bash
-cat > /tmp/test_cuda.cu <<'EOF'
-#include <stdio.h>
-#include <cuda_runtime.h>
-
-int main() {
-    int count = 0;
-    int driver = 0;
-    int runtime = 0;
-
-    cudaError_t err = cudaGetDeviceCount(&count);
-
-    if (err != cudaSuccess) {
-        printf("ERROR: %s\n", cudaGetErrorString(err));
-        return 1;
-    }
-
-    cudaDriverGetVersion(&driver);
-    cudaRuntimeGetVersion(&runtime);
-
-    printf("CUDA Driver  : %d\n", driver);
-    printf("CUDA Runtime : %d\n", runtime);
-    printf("GPU Count    : %d\n", count);
-
-    for (int i = 0; i < count; i++) {
-        cudaDeviceProp prop;
-
-        if (cudaGetDeviceProperties(&prop, i) != cudaSuccess)
-            return 1;
-
-        printf("GPU %d: %s - %.2f GiB\n",
-            i, prop.name,
-            prop.totalGlobalMem / 1073741824.0);
-    }
-
-    return count == 8 ? 0 : 1;
-}
-EOF
-```
-
-```bash
-nvcc -arch=native /tmp/test_cuda.cu -o /tmp/test_cuda
-
-/tmp/test_cuda
-```
-
-Kết quả mong muốn:
-
-| Thành phần | Kết quả |
+| Thành phần | Phương án triển khai |
 |---|---|
-| NVIDIA Driver | 620.70.10 |
-| CUDA Driver API | 13050 |
-| CUDA Runtime | 13050 |
-| CUDA Compiler | 13.5 |
-| CUDA Packages | 13.5.1-1 |
-| GPU Count | 8 |
-| Fabric Manager | Active |
+| BCM 11.34.1 | Giữ nguyên |
+| Ubuntu 24.04 Headnode | Giữ nguyên |
+| Ubuntu 24.04 Master | Giữ nguyên |
+| DGX OS 7.5 Worker | Giữ nguyên |
+| Kernel | Giữ nguyên |
+| Kubernetes 1.36.6 | Giữ nguyên |
+| GPU Operator 26.3.3 | Giữ nguyên |
+| Network Operator 26.1.2 | Giữ nguyên trong đợt nâng cấp này |
+| Run:AI 2.26.81 | Giữ nguyên |
+| NVIDIA Driver | **620.70.10** |
+| CUDA | **13.5.1** |
 
-**Không cần reboot thêm sau khi cài CUDA.**
+Kết quả standalone đã chứng minh khả năng hoạt động cơ bản của tổ hợp này. Vẫn cần kiểm thử NCCL, RDMA và workload Run:AI trên hai node BCM trước khi rollout toàn cụm.
 
-Với phương án này, bạn có CUDA Compiler, Runtime và Development Libraries để biên dịch, chạy ứng dụng CUDA. Riêng Nsight Systems và các công cụ profiling đầy đủ có thể bổ sung sau khi có đủ dependency Ubuntu.
+**Đặc biệt, hiện tại bạn đã có quy trình cài đặt offline bằng hai file DEB mà không cần mở Internet cho các thành phần CUDA chính.** Chỉ còn thiếu bộ công cụ profiling Nsight do dependency Ubuntu, không ảnh hưởng đến kết quả nhận diện GPU và CUDA hiện tại.
