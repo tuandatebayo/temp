@@ -1,0 +1,137 @@
+Log fleet-20261224-110227-239051/fleet.log mode fast
+PASS 8 IPPool, rdma-fabric=b300
+=== hl3-dgx-b300-02g ===
+11:02:28 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+Boot ID 7656e62e-68af-4ab6-94d1-8effd70ef4cd GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+PASS hl3-dgx-b300-02g 8 x 16 VF đã bind. Chưa kết luận NCCL.
+=== hl3-dgx-b300-02h ===
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+NOTICE time="2026-12-24T11:02:33+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:02:33+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2 CACHED
+NOTICE time="2026-12-24T11:02:34+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:02:34+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/ib-sriov-cni:network-operator-v26.1.2 CACHED
+NOTICE time="2026-12-24T11:02:34+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:02:34+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/sriov-cni:network-operator-v26.1.2 CACHED
+Boot ID 4b1578ab-d28a-4fd3-89d5-a84b47bfe8c3 GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+SLURM hl3-dgx-b300-02h infinity PID ['22213'] other step PIDs []
+Slurm OK hl3-dgx-b300-02h không có allocation đang chạy
+knative-serving/knative-gateway-5bd9496d56-6dhkd ReplicaSet readyReplicas=3 no PDB
+knative-serving/knative-local-gateway-76bbc9f7d8-ctld9 ReplicaSet readyReplicas=3 no PDB
+knative-serving/net-gateway-api-webhook-58f7d44cb7-g9xfm ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+loki/loki-results-cache-0 StatefulSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+prometheus/kube-prometheus-stack-operator-854c8b94cb-4zwpk ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai-backend/runai-backend-notifications-proxy-5f9898bb85-xlrh2 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai-backend/runai-backend-temp-backend-settings-c46d9f6c5-4dgbl ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai-backend/runai-backend-workloads-manager-75ffb8587f-qj827 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/cluster-api-564d9c4d5d-5hhwj ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/cluster-sync-c999844b5-j8s2j ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/nodepool-controller-5dc6944555-l4bsk ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/prometheus-runai-0 StatefulSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:config-out emptyDir:prometheus-runai-db no PDB
+runai/runai-agent-67d58cc4bc-hkjz6 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+PASS 8 IPPool, rdma-fabric=b300
+11:03:52 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+node/hl3-dgx-b300-02h labeled (server dry run)
+SLURM hl3-dgx-b300-02h infinity PID ['22213'] other step PIDs []
+Slurm OK hl3-dgx-b300-02h không có allocation đang chạy
+node/hl3-dgx-b300-02h labeled
+11:03:52 hl3-dgx-b300-02h selected True Ready True cordon False sync Succeeded plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:04:07 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:04:23 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:04:38 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:04:53 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:05:08 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:05:23 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:05:39 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:05:54 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:06:09 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:06:24 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:06:39 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:06:55 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:07:10 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:07:25 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:07:40 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:07:55 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:08:11 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:08:26 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:08:41 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:08:56 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:09:11 hl3-dgx-b300-02h selected True Ready True cordon False sync InProgress plugin False A-H [0, 0, 0, 0, 0, 0, 0, 0] err 
+11:09:27 hl3-dgx-b300-02h selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+Boot ID 4b1578ab-d28a-4fd3-89d5-a84b47bfe8c3 GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+PASS hl3-dgx-b300-02h 8 x 16 VF đã bind. Chưa kết luận NCCL.
+=== hl3-dgx-b300-02a ===
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+NOTICE time="2026-12-24T11:09:31+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:09:31+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02a nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2 PULLED
+NOTICE time="2026-12-24T11:09:38+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:09:38+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02a nvcr.io/nvidia/mellanox/ib-sriov-cni:network-operator-v26.1.2 CACHED
+NOTICE time="2026-12-24T11:09:39+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:09:39+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02a nvcr.io/nvidia/mellanox/sriov-cni:network-operator-v26.1.2 CACHED
+Boot ID 4ad82e44-896a-4106-8509-5cc661edc5b3 GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+SLURM hl3-dgx-b300-02a infinity PID ['22302'] other step PIDs []
+Slurm OK hl3-dgx-b300-02a không có allocation đang chạy
+cm/cm-jupyter-kernel-operator-controller-manager-76445f5587-g57ps ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+cm/local-path-provisioner-688c494ddb-p27gt ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+cm/mpi-operator-5b988b864f-6x6hq ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+cmkpm-system/cmkpm-controller-manager-85f68bbbc6-2b9db ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/eventing-controller-ff6fd9b54-vs924 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/eventing-webhook-5d78d97d5b-dc5f6 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ PDB eventing-webhook allowed=0
+knative-eventing/imc-controller-757f4f4f6f-7klhl ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/imc-dispatcher-76b4589c76-5ldwh ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/job-sink-6f4477b997-fdv6h ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/mt-broker-controller-b5647dc8c-krdsj ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/mt-broker-filter-5dfd6d47d6-v64v4 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-eventing/mt-broker-ingress-9c4f7759c-xc5tc ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-operator/knative-operator-b56968d5-ht7q2 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-operator/operator-webhook-748d5d45c4-tlvfl ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-serving/activator-b5779f444-n7g8q ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ PDB activator-pdb allowed=0
+knative-serving/webhook-6c9fb55455-w6xg6 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ PDB webhook-pdb allowed=0
+kube-system/metrics-server-7694b9ffc7-xsvkm ReplicaSet readyReplicas=2 emptyDir:tmp no PDB
+kubeflow/training-operator-7854c55668-ggkl9 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+lws-system/lws-controller-manager-6dd8fbfb5c-wmqjh ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai-backend/runai-backend-nats-2 StatefulSet readyReplicas=3 persistentVolumeClaim:data-runai-backend-nats-2 emptyDir:empty-dir PDB runai-backend-nats allowed=1
+runai/binder-55d64d4f7b-hhsgf ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/engine-admission-6554f4cbc4-ncldm ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/pod-group-assigner-f5979c7d8-b6c6s ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/pod-grouper-6fc8cd6cbf-frk9t ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/queue-controller-76554558fd-gtw7l ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/workload-controller-78765d6788-pvxm5 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+DỪNG hl3-dgx-b300-02a BLOCK ['PDB hết budget/chưa đồng bộ knative-eventing/eventing-webhook-5d78d97d5b-dc5f6', 'PDB hết budget/chưa đồng bộ knative-serving/activator-b5779f444-n7g8q', 'PDB hết budget/chưa đồng bộ knative-serving/webhook-6c9fb55455-w6xg6'] Không tự gỡ nhãn hoặc ép drain. Dùng status để kiểm tra.

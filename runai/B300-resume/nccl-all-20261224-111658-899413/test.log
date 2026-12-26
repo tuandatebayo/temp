@@ -1,0 +1,14 @@
+Log nccl-all-20261224-111658-899413
+Pair gh Run:ai scheduler runai-test-project queue (namespace default) image nvcr.io/nvidia/pytorch:26.04-py3
+PASS 8 IPPool, rdma-fabric=b300
+11:16:59 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+NOTICE time="2026-12-24T11:17:01+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:17:01+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02g nvcr.io/nvidia/pytorch:26.04-py3 MISSING
+Chưa có image. Kubelet sẽ dùng IfNotPresent qua registry/mirror.
+11:17:02 hl3-dgx-b300-02h selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+NOTICE time="2026-12-24T11:17:04+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:17:04+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/pytorch:26.04-py3 MISSING
+Chưa có image. Kubelet sẽ dùng IfNotPresent qua registry/mirror.
+TEST FAILED Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "runai-admission-controller.runai.svc": failed to call webhook: an error on the server ("project test-project does not exist. Use a valid Project name or contact your administrator to create a new Project") has prevented the request from succeeding

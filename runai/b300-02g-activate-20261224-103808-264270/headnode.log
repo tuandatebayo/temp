@@ -1,0 +1,39 @@
+Log b300-02g-activate-20261224-103808-264270/headnode.log activate
+PASS 8 IPPool, rdma-fabric=b300
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+Boot ID 7656e62e-68af-4ab6-94d1-8effd70ef4cd GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0}
+grafana/grafana-operator-5f9d5475d5-cjtjx ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:dashboards-dir no PDB
+kgateway-system/kgateway-65f9fb45dc-pnwlz ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+knative-serving/knative-gateway-5bd9496d56-npgbz ReplicaSet readyReplicas=3 no PDB
+knative-serving/knative-local-gateway-76bbc9f7d8-hlhws ReplicaSet readyReplicas=3 no PDB
+kube-system/kube-state-metrics-668f68f87c-psxq5 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+loki/loki-gateway-5f95f95f96-j49xk ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:tmp emptyDir:docker-entrypoint-d-override no PDB
+metallb-system/metallb-controller-bc9cbb54b-kqppl ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+prometheus/alertmanager-kube-prometheus-stack-alertmanager-0 StatefulSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:config-out emptyDir:alertmanager-kube-prometheus-stack-alertmanager-db no PDB
+prometheus/prometheus-adapter-798445d67d-txknl ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:tmp no PDB
+prometheus/prometheus-kube-prometheus-stack-prometheus-0 StatefulSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ emptyDir:config-out emptyDir:prometheus-kube-prometheus-stack-prometheus-db no PDB
+runai-backend/runai-backend-nats-0 StatefulSet readyReplicas=3 persistentVolumeClaim:data-runai-backend-nats-0 emptyDir:empty-dir PDB runai-backend-nats allowed=1
+runai/cluster-redis-5556d89cfd-x5r64 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/engine-operator-55575b595-fhgtk ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/external-workload-integrator-849dd8cf7b-8nh7w ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/metrics-exporter-6f59466c4-8vck4 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/runai-job-controller-748c564486-b6nhz ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/runai-operator-6fb88d4d7b-fr2x4 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/shared-objects-controller-5d5cc8c5cf-d4cq8 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/status-updater-557d756456-lhsxs ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/workload-exporter-596bdb9df-stqbj ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+runai/workload-overseer-6b77cfdd46-plvs7 ReplicaSet readyReplicas=1 REVIEW replicas<2 hoặc chưa rõ no PDB
+REVIEW Slurm. Xác nhận node đã ngừng nhận job từ Slurm và không còn job.
+REVIEW Kiểm tra replica, data emptyDir/PVC, khả năng chuyển Pod, Slurm và UFM. Không bảo đảm drain thành công.
+node/hl3-dgx-b300-02g labeled (server dry run)
+PASS kiểm tra tự động và dry-run label 02g. Cần đánh giá REVIEW trước bảo trì.
+node/hl3-dgx-b300-02g labeled
+Đã gửi hai nhãn cho 02g. Theo dõi bằng wait. Không gỡ label khi đang xử lý.

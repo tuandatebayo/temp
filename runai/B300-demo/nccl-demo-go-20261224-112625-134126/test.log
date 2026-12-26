@@ -1,0 +1,116 @@
+Log nccl-demo-go-20261224-112625-134126
+Pair gh Run:ai scheduler runai-demo queue demo image nvcr.io/nvidia/pytorch:26.04-py3
+ADMISSION_OK demo (GPU dry-run)
+PASS 8 IPPool, rdma-fabric=b300
+Demo CR 0 /8 NAD 0 /8. Dry-run OK, cần thêm 8
+CREATED ('SriovIBNetwork', 'demo-ib-a')
+CREATED ('SriovIBNetwork', 'demo-ib-b')
+CREATED ('SriovIBNetwork', 'demo-ib-c')
+CREATED ('SriovIBNetwork', 'demo-ib-d')
+CREATED ('SriovIBNetwork', 'demo-ib-e')
+CREATED ('SriovIBNetwork', 'demo-ib-f')
+CREATED ('SriovIBNetwork', 'demo-ib-g')
+CREATED ('SriovIBNetwork', 'demo-ib-h')
+DEMO_NETWORKS_OK 8/8 runai-demo
+11:26:27 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+NOTICE time="2026-12-24T11:26:29+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:26:29+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02g nvcr.io/nvidia/pytorch:26.04-py3 MISSING
+Chưa có image. Kubelet sẽ dùng IfNotPresent qua registry/mirror.
+11:26:30 hl3-dgx-b300-02h selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+NOTICE time="2026-12-24T11:26:32+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T11:26:32+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/pytorch:26.04-py3 MISSING
+Chưa có image. Kubelet sẽ dùng IfNotPresent qua registry/mirror.
+POD b300-nccl-1e4a1515fc-0
+POD b300-nccl-1e4a1515fc-1
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Pending Pending
+Chờ quota/scheduler, image hoặc CNI Running Pending
+Chờ quota/scheduler, image hoặc CNI Running Pending
+Chờ quota/scheduler, image hoặc CNI Running Pending
+Chờ quota/scheduler, image hoặc CNI Running Pending
+Chờ quota/scheduler, image hoặc CNI Running Pending
+NETWORK_OK hl3-dgx-b300-02g eth0 10.126.50.104 VF 172.28.0.1 172.28.8.1 172.28.16.1 172.28.24.1 172.28.32.1 172.28.40.1 172.28.48.1 172.28.56.1
+NETWORK_OK hl3-dgx-b300-02h eth0 10.126.178.173 VF 172.28.0.33 172.28.8.33 172.28.16.33 172.28.24.33 172.28.32.33 172.28.40.33 172.28.48.33 172.28.56.33
+Worker 1 nccl-demo-go-20261224-112625-134126/node-1.log ranks [8, 9, 10, 11, 12, 13, 14, 15] GDRDMA log lines 512
+VF mlx5_130 4: ACTIVE LID 0x56 PKey 0xffff
+VF mlx5_89 4: ACTIVE LID 0x55 PKey 0xffff
+VF mlx5_119 4: ACTIVE LID 0x54 PKey 0xffff
+VF mlx5_108 4: ACTIVE LID 0x5b PKey 0xffff
+VF mlx5_26 4: ACTIVE LID 0x5a PKey 0xffff
+VF mlx5_64 4: ACTIVE LID 0x5e PKey 0xffff
+VF mlx5_43 4: ACTIVE LID 0x60 PKey 0xffff
+VF mlx5_62 4: ACTIVE LID 0x5f PKey 0xffff
+HCA filter =mlx5_130:1,mlx5_89:1,mlx5_119:1,mlx5_108:1,mlx5_26:1,mlx5_64:1,mlx5_43:1,mlx5_62:1
+COUNTER_DELTA mlx5_130 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_89 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_119 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_108 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_26 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_64 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_43 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_62 tx/rx (raw) NA NA
+WORKER_OK 1
+Worker 0 nccl-demo-go-20261224-112625-134126/node-0.log ranks [0, 1, 2, 3, 4, 5, 6, 7] GDRDMA log lines 512
+VF mlx5_135 4: ACTIVE LID 0x53 PKey 0xffff
+VF mlx5_93 4: ACTIVE LID 0x58 PKey 0xffff
+VF mlx5_122 4: ACTIVE LID 0x59 PKey 0xffff
+VF mlx5_110 4: ACTIVE LID 0x57 PKey 0xffff
+VF mlx5_18 4: ACTIVE LID 0x5c PKey 0xffff
+VF mlx5_76 4: ACTIVE LID 0x5d PKey 0xffff
+VF mlx5_37 4: ACTIVE LID 0x62 PKey 0xffff
+VF mlx5_58 4: ACTIVE LID 0x61 PKey 0xffff
+HCA filter =mlx5_135:1,mlx5_93:1,mlx5_122:1,mlx5_110:1,mlx5_18:1,mlx5_76:1,mlx5_37:1,mlx5_58:1
+COUNTER_DELTA mlx5_135 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_93 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_122 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_110 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_18 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_76 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_37 tx/rx (raw) NA NA
+COUNTER_DELTA mlx5_58 tx/rx (raw) NA NA
+WORKER_OK 0
+PASS NCCL/IB gh 16/16 ranks sum=136. Kiểm tra riêng GDRDMA và lưu lượng trên từng rail.
+pod "b300-nccl-1e4a1515fc-0" deleted from runai-demo namespace
+pod "b300-nccl-1e4a1515fc-1" deleted from runai-demo namespace

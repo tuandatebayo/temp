@@ -1,0 +1,35 @@
+Log fleet-20261224-105251-831678/fleet.log mode fast
+PASS 8 IPPool, rdma-fabric=b300
+=== hl3-dgx-b300-02g ===
+10:52:52 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+Boot ID 7656e62e-68af-4ab6-94d1-8effd70ef4cd GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+PASS hl3-dgx-b300-02g 8 x 16 VF đã bind. Chưa kết luận NCCL.
+=== hl3-dgx-b300-02h ===
+Device plugin nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2
+NOTICE time="2026-12-24T10:52:57+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:52:57+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/sriov-network-device-plugin:network-operator-v26.1.2 CACHED
+NOTICE time="2026-12-24T10:52:59+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:52:59+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/ib-sriov-cni:network-operator-v26.1.2 CACHED
+NOTICE time="2026-12-24T10:53:00+07:00" level=warning msg="Config \"/etc/crictl.yaml\" does not exist, trying next: \"/usr/bin/crictl.yaml\""
+time="2026-12-24T10:53:00+07:00" level=warning msg="Image connect using default endpoints: [unix:///run/containerd/containerd.sock unix:///run/crio/crio.sock unix://
+IMAGE hl3-dgx-b300-02h nvcr.io/nvidia/mellanox/sriov-cni:network-operator-v26.1.2 CACHED
+Boot ID 4b1578ab-d28a-4fd3-89d5-a84b47bfe8c3 GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '0', 'limit': '16', 'virtfn': 0, 'bound': 0, 'firmware': {'NUM_OF_VFS': ['16', '16'], 'SRIOV_EN': ['True', 'True'], 'LINK_TYPE_P1': ['IB', 'IB']}}
+DỪNG hl3-dgx-b300-02h GPU hoặc Slurm job đang hoạt động trên hl3-dgx-b300-02h Không tự gỡ nhãn hoặc ép drain. Dùng status để kiểm tra.

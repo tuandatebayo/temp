@@ -1,0 +1,34 @@
+Log b300-02g-wait-20261224-103828-970266/headnode.log wait
+10:38:29 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:38:44 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:38:59 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:39:15 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:39:30 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:39:45 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:40:00 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:40:15 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:40:31 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:40:46 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:41:01 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:41:16 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:41:32 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:41:47 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:42:02 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:42:17 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:42:33 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:42:48 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:43:03 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:43:18 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:43:34 selected ['hl3-dgx-b300-02g'] ready True cordon False sync InProgress device-plugin False allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:43:49 selected ['hl3-dgx-b300-02g'] ready True cordon False sync Succeeded device-plugin True allocatable A-H [0, 0, 0, 0, 0, 0, 0, 0] lastError 
+10:44:04 selected ['hl3-dgx-b300-02g'] ready True cordon False sync Succeeded device-plugin True allocatable A-H [16, 16, 16, 16, 16, 16, 16, 16] lastError 
+Boot ID 7656e62e-68af-4ab6-94d1-8effd70ef4cd GPU compute PIDs [] Slurm process True IB storage mounts [] LNet []
+ibo6 {'bdf': '0000:ed:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo7 {'bdf': '0000:97:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo8 {'bdf': '0000:dc:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo9 {'bdf': '0000:b9:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo10 {'bdf': '0000:17:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo11 {'bdf': '0000:70:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo12 {'bdf': '0000:39:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+ibo13 {'bdf': '0000:5f:00.0', 'device': '0x1023', 'vendor': '0x15b3', 'layer': 'InfiniBand', 'state': '4: ACTIVE', 'rate': '800 Gb/sec (4X XDR)', 'pkey': '0xffff', 'count': '16', 'limit': '16', 'virtfn': 16, 'bound': 16}
+PASS 02g: 8 PF Active, 128 VF PCI đã bind, 16 resource/rail, 8 GPU. Chưa kiểm chứng VF Active trong Pod, UFM hoặc NCCL.

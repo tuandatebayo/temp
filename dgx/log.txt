@@ -1,0 +1,183 @@
+root@localhost:/home/dgx05# ls
+cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb  cuda-ubuntu2404.pin  nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+root@localhost:/home/dgx05# dpkg -i ./nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb
+Selecting previously unselected package nvidia-driver-local-repo-ubuntu2404-620.70.10.
+(Reading database ... 112255 files and directories currently installed.)
+Preparing to unpack .../nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb ...
+Unpacking nvidia-driver-local-repo-ubuntu2404-620.70.10 (1.0-1) ...
+Setting up nvidia-driver-local-repo-ubuntu2404-620.70.10 (1.0-1) ...
+
+The public nvidia-driver-local-repo-ubuntu2404-620.70.10 GPG key does not appear to be installed.
+To install the key, run this command:
+sudo cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/nvidia-driver-local-8387382E-keyring.gpg /usr/share/keyrings/
+
+root@localhost:/home/dgx05# dpkg -i ./cuda-repo-ubuntu2404-13-5-local_13.5.1*.deb
+Selecting previously unselected package cuda-repo-ubuntu2404-13-5-local.
+(Reading database ... 112337 files and directories currently installed.)
+Preparing to unpack .../cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb ...
+Unpacking cuda-repo-ubuntu2404-13-5-local (13.5.1-1) ...
+Setting up cuda-repo-ubuntu2404-13-5-local (13.5.1-1) ...
+
+The public cuda-repo-ubuntu2404-13-5-local GPG key does not appear to be installed.
+To install the key, run this command:
+sudo cp /var/cuda-repo-ubuntu2404-13-5-local/cuda-34FC00C9-keyring.gpg /usr/share/keyrings/
+
+root@localhost:/home/dgx05# sudo cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/nvidia-driver-local-8387382E-keyring.gpg /usr/share/keyrings/
+root@localhost:/home/dgx05# sudo cp /var/cuda-repo-ubuntu2404-13-5-local/cuda-34FC00C9-keyring.gpg /usr/share/keyrings/
+root@localhost:/home/dgx05# apt update
+Get:1 file:/var/cuda-repo-ubuntu2404-13-5-local  InRelease [1572 B]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  InRelease [1572 B]
+Get:1 file:/var/cuda-repo-ubuntu2404-13-5-local  InRelease [1572 B]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  InRelease [1572 B]
+Get:3 file:/var/cuda-repo-ubuntu2404-13-5-local  Packages [18.9 kB]
+Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  Packages [21.4 kB]
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Err:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+  Could not connect to repo.download.nvidia.com:443 (23.205.151.187), connection timed out Could not connect to repo.download.nvidia.com:443 (23.205.151.162), connection timed out
+Err:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+  Unable to connect to repo.download.nvidia.com:https:
+Err:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+  Could not connect to developer.download.nvidia.com:443 (23.205.151.165), connection timed out Could not connect to developer.download.nvidia.com:443 (23.205.151.163), connection timed out
+Err:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+  Unable to connect to developer.download.nvidia.com:https:
+Err:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+  Could not connect to linux.mellanox.com:443 (23.53.6.112), connection timed out Could not connect to linux.mellanox.com:443 (23.53.6.100), connection timed out
+Err:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+  Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::17). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::16). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::18). - connect (101: Network is unreachable) Could not connect to security.ubuntu.com:80 (185.125.190.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.81), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.82), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.23), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.22), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.24), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.81), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.82), connection timed out
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Err:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+  Cannot initiate the connection to ubuntu-mirror-2.ps6.canonical.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps6.canonical.com:80 (91.189.91.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps6.canonical.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps6.canonical.com:80 (91.189.91.81), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps6.canonical.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps6.canonical.com:80 (91.189.91.83), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps5.canonical.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps5.canonical.com:80 (185.125.190.83), connection timed out Cannot initiate the connection to ubuntu-mirror-2.ps5.canonical.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps5.canonical.com:80 (185.125.190.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps5.canonical.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps5.canonical.com:80 (185.125.190.81), connection timed out Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Err:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Err:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+W: Failed to fetch https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease  Could not connect to developer.download.nvidia.com:443 (23.205.151.165), connection timed out Could not connect to developer.download.nvidia.com:443 (23.205.151.163), connection timed out
+W: Failed to fetch https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dists/noble/InRelease  Could not connect to repo.download.nvidia.com:443 (23.205.151.187), connection timed out Could not connect to repo.download.nvidia.com:443 (23.205.151.162), connection timed out
+W: Failed to fetch https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dists/noble-updates/InRelease  Unable to connect to repo.download.nvidia.com:https:
+W: Failed to fetch https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64/InRelease  Could not connect to linux.mellanox.com:443 (23.53.6.112), connection timed out Could not connect to linux.mellanox.com:443 (23.53.6.100), connection timed out
+W: Failed to fetch https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64/InRelease  Unable to connect to developer.download.nvidia.com:https:
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble/InRelease  Cannot initiate the connection to ubuntu-mirror-2.ps6.canonical.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps6.canonical.com:80 (91.189.91.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps6.canonical.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps6.canonical.com:80 (91.189.91.81), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps6.canonical.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps6.canonical.com:80 (91.189.91.83), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps5.canonical.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps5.canonical.com:80 (185.125.190.83), connection timed out Cannot initiate the connection to ubuntu-mirror-2.ps5.canonical.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps5.canonical.com:80 (185.125.190.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps5.canonical.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps5.canonical.com:80 (185.125.190.81), connection timed out Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://security.ubuntu.com/ubuntu/dists/noble-security/InRelease  Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::17). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::16). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::18). - connect (101: Network is unreachable) Could not connect to security.ubuntu.com:80 (185.125.190.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.81), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.82), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.23), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.22), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.24), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.81), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.82), connection timed out
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+root@localhost:/home/dgx05# dpkg -l | grep nvidia-driver-pinning
+ii  nvidia-driver-pinning-580                     580-1ubuntu3                                  all          APT driver pinning file for driver branch 580
+root@localhost:/home/dgx05# apt install nvidia-driver-pinning-620.70.10
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages will be REMOVED:
+  nvidia-driver-pinning-580
+The following NEW packages will be installed:
+  nvidia-driver-pinning-620.70.10
+0 upgraded, 1 newly installed, 1 to remove and 5 not upgraded.
+Need to get 0 B/12.6 kB of archives.
+After this operation, 28.7 kB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-pinning-620.70.10 620.70.10-1ubuntu1 [12.6 kB]
+(Reading database ... 112424 files and directories currently installed.)
+Removing nvidia-driver-pinning-580 (580-1ubuntu3) ...
+Selecting previously unselected package nvidia-driver-pinning-620.70.10.
+(Reading database ... 112422 files and directories currently installed.)
+Preparing to unpack .../nvidia-driver-pinning-620.70.10_620.70.10-1ubuntu1_all.deb ...
+Unpacking nvidia-driver-pinning-620.70.10 (620.70.10-1ubuntu1) ...
+Setting up nvidia-driver-pinning-620.70.10 (620.70.10-1ubuntu1) ...
+Installing new version of config file /etc/apt/preferences.d/nvidia-driver-pin ...
+Scanning processes...
+Scanning processor microcode...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@localhost:/home/dgx05# dpkg -l | grep nvidia-driver-pinning
+rc  nvidia-driver-pinning-580                     580-1ubuntu3                                  all          APT driver pinning file for driver branch 580
+ii  nvidia-driver-pinning-620.70.10               620.70.10-1ubuntu1                            all          APT driver pinning file for driver version 620.70.10
+root@localhost:/home/dgx05# apt-cache policy nvidia-driver-open cuda-toolkit-13-5
+nvidia-driver-open:
+  Installed: (none)
+  Candidate: 620.70.10-1ubuntu1
+  Version table:
+     620.70.10-1ubuntu1 1000
+        580 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  Packages
+cuda-toolkit-13-5:
+  Installed: (none)
+  Candidate: 13.5.1-1
+  Version table:
+     13.5.1-1 580
+        580 file:/var/cuda-repo-ubuntu2404-13-5-local  Packages
+root@localhost:/home/dgx05# apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    cuda-toolkit-13-5=13.5.1-1
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ libnvidia-compute-580 : Conflicts: libnvidia-compute
+ libnvidia-decode-580 : Conflicts: libnvidia-decode
+ libnvidia-gpucomp-580 : Conflicts: libnvidia-gpucomp
+ nsight-systems-2026.5.2 : Depends: libxcb-xinerama0 but it is not installable
+                           Depends: libxcb-icccm4 but it is not installable
+                           Depends: libxcb-image0 but it is not installable
+                           Depends: libxcb-keysyms1 but it is not installable
+                           Depends: libxcb-render-util0 but it is not installable
+                           Depends: libxcb-shape0 but it is not installable
+                           Depends: libxkbcommon-x11-0 but it is not installable
+                           Depends: libxcb-xinput0 but it is not installable
+                           Depends: libxcb-cursor0 but it is not installable
+                           Depends: libxcomposite1 but it is not installable
+                           Depends: libxdamage1 but it is not installable
+                           Depends: libxtst6 but it is not installable
+                           Depends: libopengl0 but it is not installable
+                           Depends: libxi6 but it is not installable
+                           Depends: libxcb-dri2-0 but it is not installable
+E: Error, pkgProblemResolver

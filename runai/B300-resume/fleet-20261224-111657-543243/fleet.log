@@ -1,0 +1,8 @@
+Log fleet-20261224-111657-543243/fleet.log mode status
+11:16:57 hl3-dgx-b300-02g selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+11:16:58 hl3-dgx-b300-02h selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+11:16:58 hl3-dgx-b300-02a selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+11:16:58 hl3-dgx-b300-02c selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+11:16:58 hl3-dgx-b300-02d selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+11:16:58 hl3-dgx-b300-02f selected True Ready True cordon False sync Succeeded plugin True A-H [16, 16, 16, 16, 16, 16, 16, 16] err 
+Ready 6 / 6
