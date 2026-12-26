@@ -1,0 +1,874 @@
+Last login: Sat Dec 26 09:33:06 2026 from 172.16.206.120
+dgx05@localhost:~$ nvidia-smi
+Sat Dec 26 10:14:53 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:1A:00.0 Off |                    0 |
+| N/A   30C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:3C:00.0 Off |                    0 |
+| N/A   28C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:62:00.0 Off |                    0 |
+| N/A   31C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA B300 SXM6 AC            On  |   00000000:73:00.0 Off |                    0 |
+| N/A   32C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA B300 SXM6 AC            On  |   00000000:9A:00.0 Off |                    0 |
+| N/A   27C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA B300 SXM6 AC            On  |   00000000:BC:00.0 Off |                    0 |
+| N/A   30C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA B300 SXM6 AC            On  |   00000000:DF:00.0 Off |                    0 |
+| N/A   31C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA B300 SXM6 AC            On  |   00000000:F0:00.0 Off |                    0 |
+| N/A   30C    P0            179W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+dgx05@localhost:~$ echo "========== DRIVER =========="
+nvidia-smi
+
+echo "========== KERNEL DRIVER =========="
+cat /proc/driver/nvidia/version
+
+echo "========== FABRIC MANAGER =========="
+systemctl is-active nvidia-fabricmanager
+
+echo "========== GPU FABRIC =========="
+nvidia-smi -q | grep -A 6 'Fabric'
+
+echo "========== NVLINK =========="
+nvidia-smi topo -m
+
+echo "========== DCGM =========="
+systemctl is-active nvidia-dcgm
+
+echo "========== ERROR =========="
+dmesg -T | grep -Ei 'NVRM|Xid|SXid'
+========== DRIVER ==========
+Sat Dec 26 10:16:30 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:1A:00.0 Off |                    0 |
+| N/A   30C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:3C:00.0 Off |                    0 |
+| N/A   28C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:62:00.0 Off |                    0 |
+| N/A   32C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA B300 SXM6 AC            On  |   00000000:73:00.0 Off |                    0 |
+| N/A   33C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA B300 SXM6 AC            On  |   00000000:9A:00.0 Off |                    0 |
+| N/A   27C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA B300 SXM6 AC            On  |   00000000:BC:00.0 Off |                    0 |
+| N/A   30C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA B300 SXM6 AC            On  |   00000000:DF:00.0 Off |                    0 |
+| N/A   32C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA B300 SXM6 AC            On  |   00000000:F0:00.0 Off |                    0 |
+| N/A   31C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+========== KERNEL DRIVER ==========
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.70.10  Release Build  (dvs-builder@U22-A24-27-2)  Sat Nov 14 01:30:56 UTC 2026
+GCC version:  gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+========== FABRIC MANAGER ==========
+active
+========== GPU FABRIC ==========
+        GPU Fabric GUID                                : 0x4863310003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0x5221300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0xd81f300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0x5a43300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0x6421300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0x34bd300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0x962b300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+--
+        GPU Fabric GUID                                : 0xdad7300003063148
+    Inforom Version
+        Image Version                                  : G540.0216.00.03
+        OEM Object                                     : 2.1
+        ECC Object                                     : 7.16
+        Power Management Object                        : N/A
+    Inforom BBX Object Flush
+--
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        CliqueId                                       : 0 [Deprecated; see field Cliques]
+        ClusterUUID                                    : fb52b605-4dbb-4fb0-8ea5-5ec365988f11
+        Health
+            Summary                                    : Healthy
+--
+            Global Fabric Manager State                : N/A
+        Cliques
+            Unicast Pointer                            : 0
+            Multicast Pointer                          : 0
+            Unicast LE                                 : 0
+            Multicast LE                               : 0
+    Processes                                          : None
+========== NVLINK ==========
+        GPU0    GPU1    GPU2    GPU3    GPU4    GPU5    GPU6    GPU7    NIC0    NIC1    NIC2    NIC3    NIC4    NIC5    NIC6    NIC7    NIC8    NIC9    NIC10   NIC11   NIC12      NIC13   NIC14   NIC15   CPU Affinity    NUMA Affinity   GPU NUMA ID
+GPU0     X      NV18    NV18    NV18    NV18    NV18    NV18    NV18    PXB     NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS     0-63,128-191    0               N/A
+GPU1    NV18     X      NV18    NV18    NV18    NV18    NV18    NV18    NODE    NODE    NODE    NODE    NODE    PXB     NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS     0-63,128-191    0               N/A
+GPU2    NV18    NV18     X      NV18    NV18    NV18    NV18    NV18    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    PXB     NODE    SYS     SYS     SYSSYS     SYS     SYS     0-63,128-191    0               N/A
+GPU3    NV18    NV18    NV18     X      NV18    NV18    NV18    NV18    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    PXB     SYS     SYS     SYSSYS     SYS     SYS     0-63,128-191    0               N/A
+GPU4    NV18    NV18    NV18    NV18     X      NV18    NV18    NV18    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     PXB     NODE    NODE       NODE    NODE    NODE    64-127,192-255  1               N/A
+GPU5    NV18    NV18    NV18    NV18    NV18     X      NV18    NV18    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    PXB     NODE       NODE    NODE    NODE    64-127,192-255  1               N/A
+GPU6    NV18    NV18    NV18    NV18    NV18    NV18     X      NV18    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE    NODE       NODE    PXB     NODE    64-127,192-255  1               N/A
+GPU7    NV18    NV18    NV18    NV18    NV18    NV18    NV18     X      SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE    NODE       NODE    NODE    PXB     64-127,192-255  1               N/A
+NIC0    PXB     NODE    NODE    NODE    SYS     SYS     SYS     SYS      X      NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC1    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE     X      PIX     PIX     PIX     NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC2    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE    PIX      X      PIX     PIX     NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC3    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE    PIX     PIX      X      PIX     NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC4    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE    PIX     PIX     PIX      X      NODE    NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC5    NODE    PXB     NODE    NODE    SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    NODE     X      NODE    NODE    NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC6    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    NODE    NODE     X      PIX     NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC7    NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    NODE    NODE    PIX      X      NODE    NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC8    NODE    NODE    PXB     NODE    SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE     X      NODE    SYS     SYS     SYSSYS     SYS     SYS
+NIC9    NODE    NODE    NODE    PXB     SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE    NODE     X      SYS     SYS     SYSSYS     SYS     SYS
+NIC10   SYS     SYS     SYS     SYS     PXB     NODE    NODE    NODE    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS      X      NODE    NODE       NODE    NODE    NODE
+NIC11   SYS     SYS     SYS     SYS     NODE    PXB     NODE    NODE    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE     X      NODE       NODE    NODE    NODE
+NIC12   SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE     X PIX     NODE    NODE
+NIC13   SYS     SYS     SYS     SYS     NODE    NODE    NODE    NODE    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE    PIX X      NODE    NODE
+NIC14   SYS     SYS     SYS     SYS     NODE    NODE    PXB     NODE    SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE    NODE       NODE     X      NODE
+NIC15   SYS     SYS     SYS     SYS     NODE    NODE    NODE    PXB     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     SYS     NODE    NODE    NODE       NODE    NODE     X
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+  NIC2: mlx5_2
+  NIC3: mlx5_3
+  NIC4: mlx5_4
+  NIC5: mlx5_5
+  NIC6: mlx5_6
+  NIC7: mlx5_7
+  NIC8: mlx5_8
+  NIC9: mlx5_9
+  NIC10: mlx5_10
+  NIC11: mlx5_11
+  NIC12: mlx5_12
+  NIC13: mlx5_13
+  NIC14: mlx5_14
+  NIC15: mlx5_15
+
+========== DCGM ==========
+active
+========== ERROR ==========
+dmesg: read kernel buffer failed: Operation not permitted
+dgx05@localhost:~$ sudo -i
+[sudo] password for dgx05:
+root@localhost:~# apt install --no-install-recommends \
+    cuda-compiler-13-5=13.5.1-1 \
+    cuda-libraries-13-5=13.5.1-1 \
+    cuda-libraries-dev-13-5=13.5.1-1
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libnvidia-egl-wayland1 libwayland-server0
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  cccl-13-5 cuda-crt-13-5 cuda-ctadvisor-13-5 cuda-cudart-13-5 cuda-cudart-dev-13-5 cuda-culibos-dev-13-5 cuda-cuobjdump-13-5 cuda-cuxxfilt-13-5 cuda-driver-dev-13-5
+  cuda-nvcc-13-5 cuda-nvprune-13-5 cuda-nvrtc-13-5 cuda-nvrtc-dev-13-5 cuda-opencl-13-5 cuda-opencl-dev-13-5 cuda-profiler-api-13-5 cuda-sandbox-dev-13-5
+  cuda-tileiras-13-5 cuda-toolkit-13-5-config-common cuda-toolkit-13-config-common cuda-toolkit-config-common libcublas-13-5 libcublas-dev-13-5 libcufft-13-5
+  libcufft-dev-13-5 libcufile-13-5 libcufile-dev-13-5 libcuobjclient-13-5 libcuobjclient-dev-13-5 libcurand-13-5 libcurand-dev-13-5 libcusolver-13-5 libcusolver-dev-13-5
+  libcusparse-13-5 libcusparse-dev-13-5 libnpp-13-5 libnpp-dev-13-5 libnvfatbin-13-5 libnvfatbin-dev-13-5 libnvjitlink-13-5 libnvjitlink-dev-13-5 libnvjpeg-13-5
+  libnvjpeg-dev-13-5 libnvptxcompiler-13-5 libnvptxcompiler-dev-13-5 libnvvm-13-5
+Recommended packages:
+  cuda-nvdisasm-13-5
+The following NEW packages will be installed:
+  cccl-13-5 cuda-compiler-13-5 cuda-crt-13-5 cuda-ctadvisor-13-5 cuda-cudart-13-5 cuda-cudart-dev-13-5 cuda-culibos-dev-13-5 cuda-cuobjdump-13-5 cuda-cuxxfilt-13-5
+  cuda-driver-dev-13-5 cuda-libraries-13-5 cuda-libraries-dev-13-5 cuda-nvcc-13-5 cuda-nvprune-13-5 cuda-nvrtc-13-5 cuda-nvrtc-dev-13-5 cuda-opencl-13-5
+  cuda-opencl-dev-13-5 cuda-profiler-api-13-5 cuda-sandbox-dev-13-5 cuda-tileiras-13-5 cuda-toolkit-13-5-config-common cuda-toolkit-13-config-common
+  cuda-toolkit-config-common libcublas-13-5 libcublas-dev-13-5 libcufft-13-5 libcufft-dev-13-5 libcufile-13-5 libcufile-dev-13-5 libcuobjclient-13-5
+  libcuobjclient-dev-13-5 libcurand-13-5 libcurand-dev-13-5 libcusolver-13-5 libcusolver-dev-13-5 libcusparse-13-5 libcusparse-dev-13-5 libnpp-13-5 libnpp-dev-13-5
+  libnvfatbin-13-5 libnvfatbin-dev-13-5 libnvjitlink-13-5 libnvjitlink-dev-13-5 libnvjpeg-13-5 libnvjpeg-dev-13-5 libnvptxcompiler-13-5 libnvptxcompiler-dev-13-5
+  libnvvm-13-5
+0 upgraded, 49 newly installed, 0 to remove and 4 not upgraded.
+Need to get 0 B/2642 MB of archives.
+After this operation, 5891 MB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 file:/var/cuda-repo-ubuntu2404-13-5-local  cccl-13-5 13.3.5.0.6-1 [1550 kB]
+Get:2 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-cuobjdump-13-5 13.5.76-1 [248 kB]
+Get:3 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-cuxxfilt-13-5 13.5.76-1 [55.9 kB]
+Get:4 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-toolkit-config-common 13.5.76-1 [21.1 kB]
+Get:5 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-toolkit-13-config-common 13.5.76-1 [21.2 kB]
+Get:6 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-toolkit-13-5-config-common 13.5.76-1 [21.2 kB]
+Get:7 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-cudart-13-5 13.5.76-1 [193 kB]
+Get:8 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-culibos-dev-13-5 13.5.76-1 [27.6 kB]
+Get:9 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-driver-dev-13-5 13.5.76-1 [35.1 kB]
+Get:10 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-cudart-dev-13-5 13.5.76-1 [1584 kB]
+Get:11 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvvm-13-5 13.5.79-1 [52.8 MB]
+Get:12 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-crt-13-5 13.5.79-1 [112 kB]
+Get:13 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvptxcompiler-13-5 13.5.79-1 [21.6 kB]
+Get:14 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-nvcc-13-5 13.5.79-1 [32.8 MB]
+Get:15 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvptxcompiler-dev-13-5 13.5.79-1 [13.8 MB]
+Get:16 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-nvprune-13-5 13.5.76-1 [10.9 MB]
+Get:17 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvjitlink-13-5 13.5.79-1 [33.3 MB]
+Get:18 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-tileiras-13-5 13.5.79-1 [29.7 MB]
+Get:19 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-ctadvisor-13-5 13.5.76-1 [851 kB]
+Get:20 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-compiler-13-5 13.5.1-1 [2550 B]
+Get:21 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-nvrtc-13-5 13.5.79-1 [41.3 MB]
+Get:22 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-opencl-13-5 13.5.76-1 [28.7 kB]
+Get:23 file:/var/cuda-repo-ubuntu2404-13-5-local  libcublas-13-5 13.11.0.59-1 [369 MB]
+Get:24 file:/var/cuda-repo-ubuntu2404-13-5-local  libcufft-13-5 12.5.0.65-1 [128 MB]
+Get:25 file:/var/cuda-repo-ubuntu2404-13-5-local  libcufile-13-5 1.20.1.14-1 [1106 kB]
+Get:26 file:/var/cuda-repo-ubuntu2404-13-5-local  libcuobjclient-13-5 1.4.0.109-1 [81.8 kB]
+Get:27 file:/var/cuda-repo-ubuntu2404-13-5-local  libcurand-13-5 10.4.5.76-1 [43.1 MB]
+Get:28 file:/var/cuda-repo-ubuntu2404-13-5-local  libcusolver-13-5 12.4.2.4-1 [245 MB]
+Get:29 file:/var/cuda-repo-ubuntu2404-13-5-local  libcusparse-13-5 12.9.8.2-1 [112 MB]
+Get:30 file:/var/cuda-repo-ubuntu2404-13-5-local  libnpp-13-5 13.3.0.6-1 [280 MB]
+Get:31 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvfatbin-13-5 13.5.76-1 [442 kB]
+Get:32 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvjpeg-13-5 13.3.3.94-1 [3818 kB]
+Get:33 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-libraries-13-5 13.5.1-1 [2626 B]
+Get:34 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-profiler-api-13-5 13.5.76-1 [23.3 kB]
+Get:35 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-nvrtc-dev-13-5 13.5.79-1 [35.2 MB]
+Get:36 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-opencl-dev-13-5 13.5.76-1 [94.2 kB]
+Get:37 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-sandbox-dev-13-5 13.5.76-1 [36.5 kB]
+Get:38 file:/var/cuda-repo-ubuntu2404-13-5-local  libcublas-dev-13-5 13.11.0.59-1 [437 MB]
+Get:39 file:/var/cuda-repo-ubuntu2404-13-5-local  libcufft-dev-13-5 12.5.0.65-1 [128 MB]
+Get:40 file:/var/cuda-repo-ubuntu2404-13-5-local  libcufile-dev-13-5 1.20.1.14-1 [3269 kB]
+Get:41 file:/var/cuda-repo-ubuntu2404-13-5-local  libcuobjclient-dev-13-5 1.4.0.109-1 [23.5 kB]
+Get:42 file:/var/cuda-repo-ubuntu2404-13-5-local  libcurand-dev-13-5 10.4.5.76-1 [43.1 MB]
+Get:43 file:/var/cuda-repo-ubuntu2404-13-5-local  libcusolver-dev-13-5 12.4.2.4-1 [162 MB]
+Get:44 file:/var/cuda-repo-ubuntu2404-13-5-local  libcusparse-dev-13-5 12.9.8.2-1 [113 MB]
+Get:45 file:/var/cuda-repo-ubuntu2404-13-5-local  libnpp-dev-13-5 13.3.0.6-1 [284 MB]
+Get:46 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvjitlink-dev-13-5 13.5.79-1 [30.0 MB]
+Get:47 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvfatbin-dev-13-5 13.5.76-1 [305 kB]
+Get:48 file:/var/cuda-repo-ubuntu2404-13-5-local  libnvjpeg-dev-13-5 13.3.3.94-1 [3489 kB]
+Get:49 file:/var/cuda-repo-ubuntu2404-13-5-local  cuda-libraries-dev-13-5 13.5.1-1 [2686 B]
+Extracting templates from packages: 100%
+Selecting previously unselected package cccl-13-5.
+(Reading database ... 112491 files and directories currently installed.)
+Preparing to unpack .../00-cccl-13-5_13.3.5.0.6-1_amd64.deb ...
+Unpacking cccl-13-5 (13.3.5.0.6-1) ...
+Selecting previously unselected package cuda-cuobjdump-13-5.
+Preparing to unpack .../01-cuda-cuobjdump-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-cuobjdump-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-cuxxfilt-13-5.
+Preparing to unpack .../02-cuda-cuxxfilt-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-cuxxfilt-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-toolkit-config-common.
+Preparing to unpack .../03-cuda-toolkit-config-common_13.5.76-1_all.deb ...
+Unpacking cuda-toolkit-config-common (13.5.76-1) ...
+Selecting previously unselected package cuda-toolkit-13-config-common.
+Preparing to unpack .../04-cuda-toolkit-13-config-common_13.5.76-1_all.deb ...
+Unpacking cuda-toolkit-13-config-common (13.5.76-1) ...
+Selecting previously unselected package cuda-toolkit-13-5-config-common.
+Preparing to unpack .../05-cuda-toolkit-13-5-config-common_13.5.76-1_all.deb ...
+Unpacking cuda-toolkit-13-5-config-common (13.5.76-1) ...
+Selecting previously unselected package cuda-cudart-13-5.
+Preparing to unpack .../06-cuda-cudart-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-cudart-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-culibos-dev-13-5.
+Preparing to unpack .../07-cuda-culibos-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-culibos-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-driver-dev-13-5.
+Preparing to unpack .../08-cuda-driver-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-driver-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-cudart-dev-13-5.
+Preparing to unpack .../09-cuda-cudart-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-cudart-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package libnvvm-13-5.
+Preparing to unpack .../10-libnvvm-13-5_13.5.79-1_amd64.deb ...
+Unpacking libnvvm-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-crt-13-5.
+Preparing to unpack .../11-cuda-crt-13-5_13.5.79-1_amd64.deb ...
+Unpacking cuda-crt-13-5 (13.5.79-1) ...
+Selecting previously unselected package libnvptxcompiler-13-5.
+Preparing to unpack .../12-libnvptxcompiler-13-5_13.5.79-1_amd64.deb ...
+Unpacking libnvptxcompiler-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-nvcc-13-5.
+Preparing to unpack .../13-cuda-nvcc-13-5_13.5.79-1_amd64.deb ...
+Unpacking cuda-nvcc-13-5 (13.5.79-1) ...
+Selecting previously unselected package libnvptxcompiler-dev-13-5.
+Preparing to unpack .../14-libnvptxcompiler-dev-13-5_13.5.79-1_amd64.deb ...
+Unpacking libnvptxcompiler-dev-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-nvprune-13-5.
+Preparing to unpack .../15-cuda-nvprune-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-nvprune-13-5 (13.5.76-1) ...
+Selecting previously unselected package libnvjitlink-13-5.
+Preparing to unpack .../16-libnvjitlink-13-5_13.5.79-1_amd64.deb ...
+Unpacking libnvjitlink-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-tileiras-13-5.
+Preparing to unpack .../17-cuda-tileiras-13-5_13.5.79-1_amd64.deb ...
+Unpacking cuda-tileiras-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-ctadvisor-13-5.
+Preparing to unpack .../18-cuda-ctadvisor-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-ctadvisor-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-compiler-13-5.
+Preparing to unpack .../19-cuda-compiler-13-5_13.5.1-1_amd64.deb ...
+Unpacking cuda-compiler-13-5 (13.5.1-1) ...
+Selecting previously unselected package cuda-nvrtc-13-5.
+Preparing to unpack .../20-cuda-nvrtc-13-5_13.5.79-1_amd64.deb ...
+Unpacking cuda-nvrtc-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-opencl-13-5.
+Preparing to unpack .../21-cuda-opencl-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-opencl-13-5 (13.5.76-1) ...
+Selecting previously unselected package libcublas-13-5.
+Preparing to unpack .../22-libcublas-13-5_13.11.0.59-1_amd64.deb ...
+Unpacking libcublas-13-5 (13.11.0.59-1) ...
+Selecting previously unselected package libcufft-13-5.
+Preparing to unpack .../23-libcufft-13-5_12.5.0.65-1_amd64.deb ...
+Unpacking libcufft-13-5 (12.5.0.65-1) ...
+Selecting previously unselected package libcufile-13-5.
+Preparing to unpack .../24-libcufile-13-5_1.20.1.14-1_amd64.deb ...
+Unpacking libcufile-13-5 (1.20.1.14-1) ...
+Selecting previously unselected package libcuobjclient-13-5.
+Preparing to unpack .../25-libcuobjclient-13-5_1.4.0.109-1_amd64.deb ...
+Unpacking libcuobjclient-13-5 (1.4.0.109-1) ...
+Selecting previously unselected package libcurand-13-5.
+Preparing to unpack .../26-libcurand-13-5_10.4.5.76-1_amd64.deb ...
+Unpacking libcurand-13-5 (10.4.5.76-1) ...
+Selecting previously unselected package libcusolver-13-5.
+Preparing to unpack .../27-libcusolver-13-5_12.4.2.4-1_amd64.deb ...
+Unpacking libcusolver-13-5 (12.4.2.4-1) ...
+Selecting previously unselected package libcusparse-13-5.
+Preparing to unpack .../28-libcusparse-13-5_12.9.8.2-1_amd64.deb ...
+Unpacking libcusparse-13-5 (12.9.8.2-1) ...
+Selecting previously unselected package libnpp-13-5.
+Preparing to unpack .../29-libnpp-13-5_13.3.0.6-1_amd64.deb ...
+Unpacking libnpp-13-5 (13.3.0.6-1) ...
+Selecting previously unselected package libnvfatbin-13-5.
+Preparing to unpack .../30-libnvfatbin-13-5_13.5.76-1_amd64.deb ...
+Unpacking libnvfatbin-13-5 (13.5.76-1) ...
+Selecting previously unselected package libnvjpeg-13-5.
+Preparing to unpack .../31-libnvjpeg-13-5_13.3.3.94-1_amd64.deb ...
+Unpacking libnvjpeg-13-5 (13.3.3.94-1) ...
+Selecting previously unselected package cuda-libraries-13-5.
+Preparing to unpack .../32-cuda-libraries-13-5_13.5.1-1_amd64.deb ...
+Unpacking cuda-libraries-13-5 (13.5.1-1) ...
+Selecting previously unselected package cuda-profiler-api-13-5.
+Preparing to unpack .../33-cuda-profiler-api-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-profiler-api-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-nvrtc-dev-13-5.
+Preparing to unpack .../34-cuda-nvrtc-dev-13-5_13.5.79-1_amd64.deb ...
+Unpacking cuda-nvrtc-dev-13-5 (13.5.79-1) ...
+Selecting previously unselected package cuda-opencl-dev-13-5.
+Preparing to unpack .../35-cuda-opencl-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-opencl-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package cuda-sandbox-dev-13-5.
+Preparing to unpack .../36-cuda-sandbox-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking cuda-sandbox-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package libcublas-dev-13-5.
+Preparing to unpack .../37-libcublas-dev-13-5_13.11.0.59-1_amd64.deb ...
+Unpacking libcublas-dev-13-5 (13.11.0.59-1) ...
+Selecting previously unselected package libcufft-dev-13-5.
+Preparing to unpack .../38-libcufft-dev-13-5_12.5.0.65-1_amd64.deb ...
+Unpacking libcufft-dev-13-5 (12.5.0.65-1) ...
+Selecting previously unselected package libcufile-dev-13-5.
+Preparing to unpack .../39-libcufile-dev-13-5_1.20.1.14-1_amd64.deb ...
+Unpacking libcufile-dev-13-5 (1.20.1.14-1) ...
+Selecting previously unselected package libcuobjclient-dev-13-5.
+Preparing to unpack .../40-libcuobjclient-dev-13-5_1.4.0.109-1_amd64.deb ...
+Unpacking libcuobjclient-dev-13-5 (1.4.0.109-1) ...
+Selecting previously unselected package libcurand-dev-13-5.
+Preparing to unpack .../41-libcurand-dev-13-5_10.4.5.76-1_amd64.deb ...
+Unpacking libcurand-dev-13-5 (10.4.5.76-1) ...
+Selecting previously unselected package libcusolver-dev-13-5.
+Preparing to unpack .../42-libcusolver-dev-13-5_12.4.2.4-1_amd64.deb ...
+Unpacking libcusolver-dev-13-5 (12.4.2.4-1) ...
+Selecting previously unselected package libcusparse-dev-13-5.
+Preparing to unpack .../43-libcusparse-dev-13-5_12.9.8.2-1_amd64.deb ...
+Unpacking libcusparse-dev-13-5 (12.9.8.2-1) ...
+Selecting previously unselected package libnpp-dev-13-5.
+Preparing to unpack .../44-libnpp-dev-13-5_13.3.0.6-1_amd64.deb ...
+Unpacking libnpp-dev-13-5 (13.3.0.6-1) ...
+Selecting previously unselected package libnvjitlink-dev-13-5.
+Preparing to unpack .../45-libnvjitlink-dev-13-5_13.5.79-1_amd64.deb ...
+Unpacking libnvjitlink-dev-13-5 (13.5.79-1) ...
+Selecting previously unselected package libnvfatbin-dev-13-5.
+Preparing to unpack .../46-libnvfatbin-dev-13-5_13.5.76-1_amd64.deb ...
+Unpacking libnvfatbin-dev-13-5 (13.5.76-1) ...
+Selecting previously unselected package libnvjpeg-dev-13-5.
+Preparing to unpack .../47-libnvjpeg-dev-13-5_13.3.3.94-1_amd64.deb ...
+Unpacking libnvjpeg-dev-13-5 (13.3.3.94-1) ...
+Selecting previously unselected package cuda-libraries-dev-13-5.
+Preparing to unpack .../48-cuda-libraries-dev-13-5_13.5.1-1_amd64.deb ...
+Unpacking cuda-libraries-dev-13-5 (13.5.1-1) ...
+Setting up cuda-toolkit-config-common (13.5.76-1) ...
+Setting up cuda-driver-dev-13-5 (13.5.76-1) ...
+Setting up cuda-toolkit-13-5-config-common (13.5.76-1) ...
+Setting alternatives
+update-alternatives: using /usr/local/cuda-13.5 to provide /usr/local/cuda (cuda) in auto mode
+update-alternatives: using /usr/local/cuda-13.5 to provide /usr/local/cuda-13 (cuda-13) in auto mode
+Setting up cuda-cuxxfilt-13-5 (13.5.76-1) ...
+Setting up cuda-ctadvisor-13-5 (13.5.76-1) ...
+Setting up cuda-cuobjdump-13-5 (13.5.76-1) ...
+Setting up cuda-toolkit-13-config-common (13.5.76-1) ...
+Setting up cuda-culibos-dev-13-5 (13.5.76-1) ...
+Setting up cuda-opencl-13-5 (13.5.76-1) ...
+Setting up cuda-nvrtc-13-5 (13.5.79-1) ...
+Setting up cuda-opencl-dev-13-5 (13.5.76-1) ...
+Setting up cuda-nvprune-13-5 (13.5.76-1) ...
+Setting up cccl-13-5 (13.3.5.0.6-1) ...
+Setting up cuda-nvrtc-dev-13-5 (13.5.79-1) ...
+Setting up cuda-profiler-api-13-5 (13.5.76-1) ...
+Setting up libnpp-13-5 (13.3.0.6-1) ...
+Setting up libnvvm-13-5 (13.5.79-1) ...
+Setting up libcufft-13-5 (12.5.0.65-1) ...
+Setting up cuda-sandbox-dev-13-5 (13.5.76-1) ...
+Setting up libnvptxcompiler-13-5 (13.5.79-1) ...
+Setting up libcurand-13-5 (10.4.5.76-1) ...
+Setting up libnvfatbin-13-5 (13.5.76-1) ...
+Setting up libcusparse-13-5 (12.9.8.2-1) ...
+Setting up cuda-cudart-13-5 (13.5.76-1) ...
+Setting up libcufile-13-5 (1.20.1.14-1) ...
+Setting alternatives
+update-alternatives: using /usr/local/cuda-13.5/gds/cufile.json to provide /etc/cufile.json (cufile.json) in auto mode
+Setting up cuda-cudart-dev-13-5 (13.5.76-1) ...
+Setting up libnvptxcompiler-dev-13-5 (13.5.79-1) ...
+Setting up libcuobjclient-13-5 (1.4.0.109-1) ...
+Setting alternatives
+update-alternatives: using /usr/local/cuda-13.5/gds/cuobject/cuobj.json to provide /etc/cuobj.json (cuobj.json) in auto mode
+Setting up libnvjitlink-13-5 (13.5.79-1) ...
+Setting up libnvjpeg-13-5 (13.3.3.94-1) ...
+Setting up libcublas-13-5 (13.11.0.59-1) ...
+Setting up libcusolver-13-5 (12.4.2.4-1) ...
+Setting up libnpp-dev-13-5 (13.3.0.6-1) ...
+Setting up cuda-libraries-13-5 (13.5.1-1) ...
+Setting up libcuobjclient-dev-13-5 (1.4.0.109-1) ...
+Setting up libcurand-dev-13-5 (10.4.5.76-1) ...
+Setting up libcufft-dev-13-5 (12.5.0.65-1) ...
+Setting up libnvfatbin-dev-13-5 (13.5.76-1) ...
+Setting up libnvjitlink-dev-13-5 (13.5.79-1) ...
+Setting up libcusparse-dev-13-5 (12.9.8.2-1) ...
+Setting up libcufile-dev-13-5 (1.20.1.14-1) ...
+Setting up cuda-crt-13-5 (13.5.79-1) ...
+Setting up libnvjpeg-dev-13-5 (13.3.3.94-1) ...
+Setting up libcusolver-dev-13-5 (12.4.2.4-1) ...
+Setting up libcublas-dev-13-5 (13.11.0.59-1) ...
+Setting up cuda-libraries-dev-13-5 (13.5.1-1) ...
+Setting up cuda-nvcc-13-5 (13.5.79-1) ...
+Setting up cuda-tileiras-13-5 (13.5.79-1) ...
+Setting up cuda-compiler-13-5 (13.5.1-1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+Scanning processes...
+Scanning processor microcode...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@localhost:~# update-alternatives --list cuda
+/usr/local/cuda-13.5
+root@localhost:~# update-alternatives --set cuda /usr/local/cuda-13.5
+root@localhost:~# update-alternatives --set cuda /usr/local/cuda-13.5
+root@localhost:~# cat > /etc/profile.d/cuda.sh <<'EOF'
+export CUDA_HOME=/usr/local/cuda-13.5
+export PATH="${CUDA_HOME}/bin:${PATH}"
+EOF
+
+source /etc/profile.d/cuda.sh
+root@localhost:~# echo "========== DRIVER =========="
+nvidia-smi
+
+echo "========== CUDA =========="
+nvcc --version
+
+echo "========== CUDA PATH =========="
+which nvcc
+readlink -f /usr/local/cuda
+
+echo "========== CUDA PACKAGES =========="
+dpkg -l | grep -E 'cuda-compiler|cuda-libraries|cuda-cudart'
+
+echo "========== FABRIC =========="
+systemctl is-active nvidia-fabricmanager
+
+echo "========== GPU =========="
+nvidia-smi -L
+========== DRIVER ==========
+Sat Dec 26 10:19:12 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:1A:00.0 Off |                    0 |
+| N/A   32C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:3C:00.0 Off |                    0 |
+| N/A   30C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:62:00.0 Off |                    0 |
+| N/A   34C    P0            184W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA B300 SXM6 AC            On  |   00000000:73:00.0 Off |                    0 |
+| N/A   34C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA B300 SXM6 AC            On  |   00000000:9A:00.0 Off |                    0 |
+| N/A   29C    P0            180W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA B300 SXM6 AC            On  |   00000000:BC:00.0 Off |                    0 |
+| N/A   31C    P0            182W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA B300 SXM6 AC            On  |   00000000:DF:00.0 Off |                    0 |
+| N/A   33C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA B300 SXM6 AC            On  |   00000000:F0:00.0 Off |                    0 |
+| N/A   34C    P0            181W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+========== CUDA ==========
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Thu_Nov_26_13:04:48_PST_2026
+Cuda compilation tools, release 13.5, V13.5.79
+Build cuda_13.5.r13.5/compiler.39514324_0
+========== CUDA PATH ==========
+/usr/local/cuda-13.5/bin/nvcc
+/usr/local/cuda-13.5
+========== CUDA PACKAGES ==========
+ii  cuda-compiler-13-5                            13.5.1-1                                      amd64        CUDA compiler
+ii  cuda-cudart-13-5                              13.5.76-1                                     amd64        CUDA Runtime native Libraries
+ii  cuda-cudart-dev-13-5                          13.5.76-1                                     amd64        CUDA Runtime native dev links, headers
+ii  cuda-libraries-13-5                           13.5.1-1                                      amd64        CUDA Libraries 13.5 meta-package
+ii  cuda-libraries-dev-13-5                       13.5.1-1                                      amd64        CUDA Libraries 13.5 development meta-package
+========== FABRIC ==========
+active
+========== GPU ==========
+GPU 0: NVIDIA B300 SXM6 AC (UUID: GPU-7210004b-5481-4594-9688-0099eaf78627)
+GPU 1: NVIDIA B300 SXM6 AC (UUID: GPU-5e290553-7610-254b-35d2-89cc796a59a8)
+GPU 2: NVIDIA B300 SXM6 AC (UUID: GPU-4a33c053-ea4d-b82e-be54-e67cab420ad7)
+GPU 3: NVIDIA B300 SXM6 AC (UUID: GPU-a13f366a-637a-a80a-aedc-2f042242401b)
+GPU 4: NVIDIA B300 SXM6 AC (UUID: GPU-74a7a495-fc5c-6833-1d1f-ada28080a6c2)
+GPU 5: NVIDIA B300 SXM6 AC (UUID: GPU-3146a79b-9b5a-4978-68c5-92e1b7a2399f)
+GPU 6: NVIDIA B300 SXM6 AC (UUID: GPU-06a47d27-a9f1-6536-e82e-46a5f7996102)
+GPU 7: NVIDIA B300 SXM6 AC (UUID: GPU-9c95ece9-eb5e-70db-2a95-0570cd4e8a68)
+root@localhost:~# cat > /tmp/test_cuda.cu <<'EOF'
+#include <stdio.h>
+#include <cuda_runtime.h>
+
+int main() {
+    int count = 0;
+    int driver = 0;
+    int runtime = 0;
+
+    cudaError_t err = cudaGetDeviceCount(&count);
+
+    if (err != cudaSuccess) {
+        printf("ERROR: %s\n", cudaGetErrorString(err));
+        return 1;
+    }
+
+    cudaDriverGetVersion(&driver);
+    cudaRuntimeGetVersion(&runtime);
+
+    printf("CUDA Driver  : %d\n", driver);
+    printf("CUDA Runtime : %d\n", runtime);
+    printf("GPU Count    : %d\n", count);
+
+    for (int i = 0; i < count; i++) {
+        cudaDeviceProp prop;
+
+        if (cudaGetDeviceProperties(&prop, i) != cudaSuccess)
+            return 1;
+
+        printf("GPU %d: %s - %.2f GiB\n",
+            i, prop.name,
+            prop.totalGlobalMem / 1073741824.0);
+    }
+
+    return count == 8 ? 0 : 1;
+}
+>
+> ^C
+root@localhost:~# cat > /tmp/test_cuda.cu <<'EOF'
+#include <stdio.h>
+#include <cuda_runtime.h>
+
+int main() {
+    int count = 0;
+    int driver = 0;
+    int runtime = 0;
+
+    cudaError_t err = cudaGetDeviceCount(&count);
+
+    if (err != cudaSuccess) {
+        printf("ERROR: %s\n", cudaGetErrorString(err));
+        return 1;
+    }
+
+    cudaDriverGetVersion(&driver);
+    cudaRuntimeGetVersion(&runtime);
+
+    printf("CUDA Driver  : %d\n", driver);
+    printf("CUDA Runtime : %d\n", runtime);
+    printf("GPU Count    : %d\n", count);
+
+    for (int i = 0; i < count; i++) {
+        cudaDeviceProp prop;
+
+        if (cudaGetDeviceProperties(&prop, i) != cudaSuccess)
+            return 1;
+
+        printf("GPU %d: %s - %.2f GiB\n",
+            i, prop.name,
+            prop.totalGlobalMem / 1073741824.0);
+    }
+
+    return count == 8 ? 0 : 1;
+}
+EOF
+root@localhost:~# nvcc -arch=native /tmp/test_cuda.cu -o /tmp/test_cuda
+/tmp/test_cuda
+
+root@localhost:~# /tmp/test_cuda
+CUDA Driver  : 13050
+CUDA Runtime : 13050
+GPU Count    : 8
+GPU 0: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 1: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 2: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 3: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 4: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 5: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 6: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 7: NVIDIA B300 SXM6 AC - 267.70 GiB
+root@localhost:~#
+root@localhost:~#

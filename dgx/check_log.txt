@@ -1,0 +1,712 @@
+dgx05@localhost:~$ ls
+cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb  cuda-ubuntu2404.pin  nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+dgx05@localhost:~$ pwwd
+Command 'pwwd' not found, did you mean:
+  command 'pwd' from deb coreutils (9.4-3ubuntu6.1)
+Try: sudo apt install <deb name>
+dgx05@localhost:~$ pwd
+/home/dgx05
+dgx05@localhost:~$ ls -lh *.deb
+-rw-r--r-- 1 dgx05 dgx05 3.5G Dec 26 09:30 cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb
+-rw-r--r-- 1 dgx05 dgx05 560M Dec 26 09:29 nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+dgx05@localhost:~$ dpkg -i ./nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb
+dpkg: error: requested operation requires superuser privilege
+dgx05@localhost:~$ mkdir: cannot create directory ‘/run/needrestart’: Permission denied
+^C
+dgx05@localhost:~$ sudo -i
+[sudo] password for dgx05:
+root@localhost:~# ls
+root@localhost:~# cd /home/
+dgx05/       llm_release/ sre_release/
+root@localhost:~# cd /home/dgx05/
+root@localhost:/home/dgx05# ls
+cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb  cuda-ubuntu2404.pin  nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+root@localhost:/home/dgx05# dpkg -i ./nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb
+Selecting previously unselected package nvidia-driver-local-repo-ubuntu2404-620.70.10.
+(Reading database ... 112255 files and directories currently installed.)
+Preparing to unpack .../nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb ...
+Unpacking nvidia-driver-local-repo-ubuntu2404-620.70.10 (1.0-1) ...
+Setting up nvidia-driver-local-repo-ubuntu2404-620.70.10 (1.0-1) ...
+
+The public nvidia-driver-local-repo-ubuntu2404-620.70.10 GPG key does not appear to be installed.
+To install the key, run this command:
+sudo cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/nvidia-driver-local-8387382E-keyring.gpg /usr/share/keyrings/
+
+root@localhost:/home/dgx05# dpkg -i ./cuda-repo-ubuntu2404-13-5-local_13.5.1*.deb
+Selecting previously unselected package cuda-repo-ubuntu2404-13-5-local.
+(Reading database ... 112337 files and directories currently installed.)
+Preparing to unpack .../cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb ...
+Unpacking cuda-repo-ubuntu2404-13-5-local (13.5.1-1) ...
+Setting up cuda-repo-ubuntu2404-13-5-local (13.5.1-1) ...
+
+The public cuda-repo-ubuntu2404-13-5-local GPG key does not appear to be installed.
+To install the key, run this command:
+sudo cp /var/cuda-repo-ubuntu2404-13-5-local/cuda-34FC00C9-keyring.gpg /usr/share/keyrings/
+
+root@localhost:/home/dgx05# sudo cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/nvidia-driver-local-8387382E-keyring.gpg /usr/share/keyrings/
+root@localhost:/home/dgx05# sudo cp /var/cuda-repo-ubuntu2404-13-5-local/cuda-34FC00C9-keyring.gpg /usr/share/keyrings/
+root@localhost:/home/dgx05# apt update
+Get:1 file:/var/cuda-repo-ubuntu2404-13-5-local  InRelease [1572 B]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  InRelease [1572 B]
+Get:1 file:/var/cuda-repo-ubuntu2404-13-5-local  InRelease [1572 B]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  InRelease [1572 B]
+Get:3 file:/var/cuda-repo-ubuntu2404-13-5-local  Packages [18.9 kB]
+Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  Packages [21.4 kB]
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Ign:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+Ign:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+Ign:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+Ign:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+Ign:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+Ign:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Err:5 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble InRelease
+  Could not connect to repo.download.nvidia.com:443 (23.205.151.187), connection timed out Could not connect to repo.download.nvidia.com:443 (23.205.151.162), connection timed out
+Err:6 https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64 noble-updates InRelease
+  Unable to connect to repo.download.nvidia.com:https:
+Err:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
+  Could not connect to developer.download.nvidia.com:443 (23.205.151.165), connection timed out Could not connect to developer.download.nvidia.com:443 (23.205.151.163), connection timed out
+Err:8 https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64  InRelease
+  Unable to connect to developer.download.nvidia.com:https:
+Err:9 https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64  InRelease
+  Could not connect to linux.mellanox.com:443 (23.53.6.112), connection timed out Could not connect to linux.mellanox.com:443 (23.53.6.100), connection timed out
+Err:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+  Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::17). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::16). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::18). - connect (101: Network is unreachable) Could not connect to security.ubuntu.com:80 (185.125.190.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.81), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.82), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.23), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.22), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.24), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.81), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.82), connection timed out
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+Ign:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+Err:11 http://us.archive.ubuntu.com/ubuntu noble InRelease
+  Cannot initiate the connection to ubuntu-mirror-2.ps6.canonical.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps6.canonical.com:80 (91.189.91.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps6.canonical.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps6.canonical.com:80 (91.189.91.81), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps6.canonical.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps6.canonical.com:80 (91.189.91.83), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps5.canonical.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps5.canonical.com:80 (185.125.190.83), connection timed out Cannot initiate the connection to ubuntu-mirror-2.ps5.canonical.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps5.canonical.com:80 (185.125.190.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps5.canonical.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps5.canonical.com:80 (185.125.190.81), connection timed out Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Err:12 http://us.archive.ubuntu.com/ubuntu noble-updates InRelease
+  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Err:13 http://us.archive.ubuntu.com/ubuntu noble-backports InRelease
+  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+5 packages can be upgraded. Run 'apt list --upgradable' to see them.
+W: Failed to fetch https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease  Could not connect to developer.download.nvidia.com:443 (23.205.151.165), connection timed out Could not connect to developer.download.nvidia.com:443 (23.205.151.163), connection timed out
+W: Failed to fetch https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dists/noble/InRelease  Could not connect to repo.download.nvidia.com:443 (23.205.151.187), connection timed out Could not connect to repo.download.nvidia.com:443 (23.205.151.162), connection timed out
+W: Failed to fetch https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dists/noble-updates/InRelease  Unable to connect to repo.download.nvidia.com:https:
+W: Failed to fetch https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64/InRelease  Could not connect to linux.mellanox.com:443 (23.53.6.112), connection timed out Could not connect to linux.mellanox.com:443 (23.53.6.100), connection timed out
+W: Failed to fetch https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64/InRelease  Unable to connect to developer.download.nvidia.com:https:
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble/InRelease  Cannot initiate the connection to ubuntu-mirror-2.ps6.canonical.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps6.canonical.com:80 (91.189.91.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps6.canonical.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps6.canonical.com:80 (91.189.91.81), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps6.canonical.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps6.canonical.com:80 (91.189.91.83), connection timed out Cannot initiate the connection to ubuntu-mirror-3.ps5.canonical.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-3.ps5.canonical.com:80 (185.125.190.83), connection timed out Cannot initiate the connection to ubuntu-mirror-2.ps5.canonical.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-2.ps5.canonical.com:80 (185.125.190.82), connection timed out Cannot initiate the connection to ubuntu-mirror-1.ps5.canonical.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Could not connect to ubuntu-mirror-1.ps5.canonical.com:80 (185.125.190.81), connection timed out Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://us.archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to us.archive.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable)
+W: Failed to fetch http://security.ubuntu.com/ubuntu/dists/noble-security/InRelease  Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4000:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::17). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::16). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::103). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::101). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2620:2d:4002:1::102). - connect (101: Network is unreachable) Cannot initiate the connection to security.ubuntu.com:80 (2a06:bc80:0:1000::18). - connect (101: Network is unreachable) Could not connect to security.ubuntu.com:80 (185.125.190.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.81), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.82), connection timed out Could not connect to security.ubuntu.com:80 (91.189.91.83), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.23), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.22), connection timed out Could not connect to security.ubuntu.com:80 (91.189.92.24), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.81), connection timed out Could not connect to security.ubuntu.com:80 (185.125.190.82), connection timed out
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+root@localhost:/home/dgx05# dpkg -l | grep nvidia-driver-pinning
+ii  nvidia-driver-pinning-580                     580-1ubuntu3                                  all          APT driver pinning file for driver branch 580
+root@localhost:/home/dgx05# apt install nvidia-driver-pinning-620.70.10
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages will be REMOVED:
+  nvidia-driver-pinning-580
+The following NEW packages will be installed:
+  nvidia-driver-pinning-620.70.10
+0 upgraded, 1 newly installed, 1 to remove and 5 not upgraded.
+Need to get 0 B/12.6 kB of archives.
+After this operation, 28.7 kB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-pinning-620.70.10 620.70.10-1ubuntu1 [12.6 kB]
+(Reading database ... 112424 files and directories currently installed.)
+Removing nvidia-driver-pinning-580 (580-1ubuntu3) ...
+Selecting previously unselected package nvidia-driver-pinning-620.70.10.
+(Reading database ... 112422 files and directories currently installed.)
+Preparing to unpack .../nvidia-driver-pinning-620.70.10_620.70.10-1ubuntu1_all.deb ...
+Unpacking nvidia-driver-pinning-620.70.10 (620.70.10-1ubuntu1) ...
+Setting up nvidia-driver-pinning-620.70.10 (620.70.10-1ubuntu1) ...
+Installing new version of config file /etc/apt/preferences.d/nvidia-driver-pin ...
+Scanning processes...
+Scanning processor microcode...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@localhost:/home/dgx05# dpkg -l | grep nvidia-driver-pinning
+rc  nvidia-driver-pinning-580                     580-1ubuntu3                                  all          APT driver pinning file for driver branch 580
+ii  nvidia-driver-pinning-620.70.10               620.70.10-1ubuntu1                            all          APT driver pinning file for driver version 620.70.10
+root@localhost:/home/dgx05# apt-cache policy nvidia-driver-open cuda-toolkit-13-5
+nvidia-driver-open:
+  Installed: (none)
+  Candidate: 620.70.10-1ubuntu1
+  Version table:
+     620.70.10-1ubuntu1 1000
+        580 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  Packages
+cuda-toolkit-13-5:
+  Installed: (none)
+  Candidate: 13.5.1-1
+  Version table:
+     13.5.1-1 580
+        580 file:/var/cuda-repo-ubuntu2404-13-5-local  Packages
+root@localhost:/home/dgx05# apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    cuda-toolkit-13-5=13.5.1-1
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ libnvidia-compute-580 : Conflicts: libnvidia-compute
+ libnvidia-decode-580 : Conflicts: libnvidia-decode
+ libnvidia-gpucomp-580 : Conflicts: libnvidia-gpucomp
+ nsight-systems-2026.5.2 : Depends: libxcb-xinerama0 but it is not installable
+                           Depends: libxcb-icccm4 but it is not installable
+                           Depends: libxcb-image0 but it is not installable
+                           Depends: libxcb-keysyms1 but it is not installable
+                           Depends: libxcb-render-util0 but it is not installable
+                           Depends: libxcb-shape0 but it is not installable
+                           Depends: libxkbcommon-x11-0 but it is not installable
+                           Depends: libxcb-xinput0 but it is not installable
+                           Depends: libxcb-cursor0 but it is not installable
+                           Depends: libxcomposite1 but it is not installable
+                           Depends: libxdamage1 but it is not installable
+                           Depends: libxtst6 but it is not installable
+                           Depends: libopengl0 but it is not installable
+                           Depends: libxi6 but it is not installable
+                           Depends: libxcb-dri2-0 but it is not installable
+E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.
+root@localhost:/home/dgx05# apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-encode-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gl-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-compute-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-extra-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-encode-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
+Note, selecting 'xserver-xorg-video-nvidia-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-decode-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-fbc1-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gl-580:i386' for glob '*nvidia*580*'
+Note, selecting 'nvidia-driver-580-open' for glob '*nvidia*580*'
+Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
+Package 'nvidia-compute-utils-580' is not installed, so not removed
+Package 'nvidia-utils-580' is not installed, so not removed
+Package 'libnvidia-extra-580' is not installed, so not removed
+Package 'libnvidia-compute-580:i386' is not installed, so not removed
+Package 'libnvidia-decode-580:i386' is not installed, so not removed
+Package 'libnvidia-encode-580:i386' is not installed, so not removed
+Package 'libnvidia-fbc1-580:i386' is not installed, so not removed
+Package 'libnvidia-gl-580:i386' is not installed, so not removed
+Package 'nvidia-firmware-580-server' is not installed, so not removed
+Package 'nvidia-driver-pinning-580' is not installed, so not removed
+The following packages were automatically installed and are no longer required:
+  libnvidia-egl-wayland1 libwayland-server0
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
+Suggested packages:
+  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
+Recommended packages:
+  switcheroo-control nvidia-settings
+The following packages will be REMOVED:
+  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-compute-580 libnvidia-decode-580 libnvidia-encode-580 libnvidia-fbc1-580 libnvidia-gl-580 libnvidia-gpucomp-580
+  nvidia-dkms-580-open nvidia-driver-580-open nvidia-firmware-580 nvidia-kernel-common-580 nvidia-kernel-source-580-open xserver-xorg-video-nvidia-580
+The following NEW packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
+The following packages will be upgraded:
+  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
+6 upgraded, 15 newly installed, 14 to remove and 4 not upgraded.
+Remv nvidia-driver-580-open [580.126.20-1ubuntu1]
+Remv xserver-xorg-video-nvidia-580 [580.126.20-1ubuntu1]
+Remv libnvidia-gl-580 [580.126.20-1ubuntu1]
+Remv libnvidia-encode-580 [580.126.20-1ubuntu1]
+Remv libnvidia-decode-580 [580.126.20-1ubuntu1] [libnvidia-compute-580:amd64 ]
+Remv libnvidia-compute-580 [580.126.20-1ubuntu1]
+Inst libnvidia-cfg1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Remv libnvidia-cfg1-580 [580.126.20-1ubuntu1]
+Remv libnvidia-common-580 [580.126.20-1ubuntu1]
+Remv libnvidia-fbc1-580 [580.126.20-1ubuntu1]
+Remv libnvidia-gpucomp-580 [580.126.20-1ubuntu1]
+Remv nvidia-dkms-580-open [580.126.20-1ubuntu1] [nvidia-fs-dkms:amd64 ]
+Inst nvidia-dkms-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Remv nvidia-kernel-common-580 [580.126.20-1ubuntu1] []
+Remv nvidia-firmware-580 [580.126.20-1ubuntu1] []
+Inst nvidia-firmware (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Inst nvidia-modprobe [580.126.20-1ubuntu1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Inst nvidia-kernel-common (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Remv nvidia-kernel-source-580-open [580.126.20-1ubuntu1]
+Inst libnvidia-decode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Inst libnvidia-gpucomp (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Inst nvidia-persistenced [580.126.20-1ubuntu1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
+Inst libnvidia-compute (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-egl-wayland21 (1.0.2-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-encode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-fbc1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-fmdrv1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-gl (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvidia-nscq [580.126.20-1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst libnvsdm [580.126.20-1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst nvidia-driver-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Inst nvidia-fabricmanager [580.126.20-1] (620-1 NVIDIA CUDA:localhost [amd64]) []
+Inst nvidia-fabricmanager-direct (2.0.0.rel106-1 NVIDIA CUDA:localhost [amd64])
+Inst nvlsm [2025.10.11-1] (2025.12.211-1 NVIDIA CUDA:localhost [amd64])
+Inst xserver-xorg-video-nvidia (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-cfg1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-dkms-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-firmware (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-modprobe (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-kernel-common (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-decode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-gpucomp (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-persistenced (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-compute (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-egl-wayland21 (1.0.2-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-encode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-fbc1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-fmdrv1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-gl (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvidia-nscq (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf libnvsdm (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-driver-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-fabricmanager (620-1 NVIDIA CUDA:localhost [amd64])
+Conf nvidia-fabricmanager-direct (2.0.0.rel106-1 NVIDIA CUDA:localhost [amd64])
+Conf nvlsm (2025.12.211-1 NVIDIA CUDA:localhost [amd64])
+Conf xserver-xorg-video-nvidia (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
+root@localhost:/home/dgx05# apt install \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-encode-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gl-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-compute-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-extra-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-encode-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
+Note, selecting 'xserver-xorg-video-nvidia-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-decode-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-fbc1-580:i386' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gl-580:i386' for glob '*nvidia*580*'
+Note, selecting 'nvidia-driver-580-open' for glob '*nvidia*580*'
+Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
+Package 'nvidia-compute-utils-580' is not installed, so not removed
+Package 'nvidia-utils-580' is not installed, so not removed
+Package 'libnvidia-extra-580' is not installed, so not removed
+Package 'libnvidia-compute-580:i386' is not installed, so not removed
+Package 'libnvidia-decode-580:i386' is not installed, so not removed
+Package 'libnvidia-encode-580:i386' is not installed, so not removed
+Package 'libnvidia-fbc1-580:i386' is not installed, so not removed
+Package 'libnvidia-gl-580:i386' is not installed, so not removed
+Package 'nvidia-firmware-580-server' is not installed, so not removed
+Package 'nvidia-driver-pinning-580' is not installed, so not removed
+The following packages were automatically installed and are no longer required:
+  libnvidia-egl-wayland1 libwayland-server0
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
+Suggested packages:
+  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
+Recommended packages:
+  switcheroo-control nvidia-settings
+The following packages will be REMOVED:
+  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-compute-580 libnvidia-decode-580 libnvidia-encode-580 libnvidia-fbc1-580 libnvidia-gl-580 libnvidia-gpucomp-580
+  nvidia-dkms-580-open nvidia-driver-580-open nvidia-firmware-580 nvidia-kernel-common-580 nvidia-kernel-source-580-open xserver-xorg-video-nvidia-580
+The following NEW packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
+The following packages will be upgraded:
+  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
+6 upgraded, 15 newly installed, 14 to remove and 4 not upgraded.
+Need to get 0 B/377 MB of archives.
+After this operation, 132 MB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-cfg1 620.70.10-1ubuntu1 [159 kB]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-dkms-open 620.70.10-1ubuntu1 [8935 kB]
+Get:3 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-firmware 620.70.10-1ubuntu1 [62.0 MB]
+Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-modprobe 620.70.10-1ubuntu1 [15.6 kB]
+Get:5 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-kernel-common 620.70.10-1ubuntu1 [1253 kB]
+Get:6 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-decode 620.70.10-1ubuntu1 [2864 kB]
+Get:7 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gpucomp 620.70.10-1ubuntu1 [28.7 MB]
+Get:8 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-persistenced 620.70.10-1ubuntu1 [24.5 kB]
+Get:9 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-compute 620.70.10-1ubuntu1 [84.8 MB]
+Get:10 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-egl-wayland21 1.0.2-1ubuntu1 [36.7 kB]
+Get:11 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-encode 620.70.10-1ubuntu1 [116 kB]
+Get:12 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fbc1 620.70.10-1ubuntu1 [102 kB]
+Get:13 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fmdrv1 620.70.10-1ubuntu1 [147 kB]
+Get:14 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gl 620.70.10-1ubuntu1 [164 MB]
+Get:15 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-nscq 620.70.10-1ubuntu1 [436 kB]
+Get:16 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvsdm 620.70.10-1ubuntu1 [606 kB]
+Get:17 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-open 620.70.10-1ubuntu1 [505 kB]
+Get:18 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager 620-1 [11.2 kB]
+Get:19 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager-direct 2.0.0.rel106-1 [10.1 MB]
+Get:20 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvlsm 2025.12.211-1 [10.7 MB]
+Get:21 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  xserver-xorg-video-nvidia 620.70.10-1ubuntu1 [1398 kB]
+(Reading database ... 112425 files and directories currently installed.)
+Removing nvidia-driver-580-open (580.126.20-1ubuntu1) ...
+Removing xserver-xorg-video-nvidia-580 (580.126.20-1ubuntu1) ...
+Removing libnvidia-gl-580:amd64 (580.126.20-1ubuntu1) ...
+Removing libnvidia-encode-580:amd64 (580.126.20-1ubuntu1) ...
+Removing libnvidia-compute-580:amd64 (580.126.20-1ubuntu1) ...
+Removing libnvidia-decode-580:amd64 (580.126.20-1ubuntu1) ...
+Selecting previously unselected package libnvidia-cfg1:amd64.
+(Reading database ... 112322 files and directories currently installed.)
+Preparing to unpack .../libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
+dpkg: error processing archive /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/./libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb (--unpack):
+ trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1', which is also in package libnvidia-cfg1-580:amd64 580.126.20-1ubuntu1
+Errors were encountered while processing:
+ /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/./libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+root@localhost:/home/dgx05# apt install \
+    -o Dpkg::Options::=--force-overwrite \
+    --allow-downgrades \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
+Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
+Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
+Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
+Package 'libnvidia-decode-580' is not installed, so not removed
+Package 'nvidia-compute-utils-580' is not installed, so not removed
+Package 'nvidia-utils-580' is not installed, so not removed
+Package 'nvidia-firmware-580-server' is not installed, so not removed
+Package 'libnvidia-compute-580' is not installed, so not removed
+Package 'nvidia-driver-pinning-580' is not installed, so not removed
+The following packages were automatically installed and are no longer required:
+  libnvidia-egl-wayland1 libwayland-server0
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
+Suggested packages:
+  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
+Recommended packages:
+  switcheroo-control nvidia-settings
+The following packages will be REMOVED:
+  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-fbc1-580 libnvidia-gpucomp-580 nvidia-dkms-580-open nvidia-firmware-580 nvidia-kernel-common-580
+  nvidia-kernel-source-580-open
+The following NEW packages will be installed:
+  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
+  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
+The following packages will be upgraded:
+  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
+6 upgraded, 15 newly installed, 8 to remove and 4 not upgraded.
+Need to get 0 B/377 MB of archives.
+After this operation, 984 MB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-cfg1 620.70.10-1ubuntu1 [159 kB]
+Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-dkms-open 620.70.10-1ubuntu1 [8935 kB]
+Get:3 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-firmware 620.70.10-1ubuntu1 [62.0 MB]
+Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-modprobe 620.70.10-1ubuntu1 [15.6 kB]
+Get:5 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-kernel-common 620.70.10-1ubuntu1 [1253 kB]
+Get:6 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-decode 620.70.10-1ubuntu1 [2864 kB]
+Get:7 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gpucomp 620.70.10-1ubuntu1 [28.7 MB]
+Get:8 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-persistenced 620.70.10-1ubuntu1 [24.5 kB]
+Get:9 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-compute 620.70.10-1ubuntu1 [84.8 MB]
+Get:10 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-egl-wayland21 1.0.2-1ubuntu1 [36.7 kB]
+Get:11 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-encode 620.70.10-1ubuntu1 [116 kB]
+Get:12 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fbc1 620.70.10-1ubuntu1 [102 kB]
+Get:13 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fmdrv1 620.70.10-1ubuntu1 [147 kB]
+Get:14 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gl 620.70.10-1ubuntu1 [164 MB]
+Get:15 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-nscq 620.70.10-1ubuntu1 [436 kB]
+Get:16 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvsdm 620.70.10-1ubuntu1 [606 kB]
+Get:17 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-open 620.70.10-1ubuntu1 [505 kB]
+Get:18 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager 620-1 [11.2 kB]
+Get:19 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager-direct 2.0.0.rel106-1 [10.1 MB]
+Get:20 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvlsm 2025.12.211-1 [10.7 MB]
+Get:21 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  xserver-xorg-video-nvidia 620.70.10-1ubuntu1 [1398 kB]
+(Reading database ... 112322 files and directories currently installed.)
+Preparing to unpack .../libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1', which is also in package libnvidia-cfg1-580:amd64 580.126.20-1ubuntu1
+(Reading database ... 112326 files and directories currently installed.)
+Removing libnvidia-common-580 (580.126.20-1ubuntu1) ...
+Removing libnvidia-fbc1-580:amd64 (580.126.20-1ubuntu1) ...
+Removing libnvidia-gpucomp-580:amd64 (580.126.20-1ubuntu1) ...
+dpkg: nvidia-dkms-580-open: dependency problems, but removing anyway as you requested:
+ nvidia-fs-dkms depends on nvidia-prebuilt-kernel | nvidia-dkms-kernel | nvidia-kernel-dkms | nvidia-kernel-open-dkms; however:
+  Package nvidia-prebuilt-kernel is not installed.
+  Package nvidia-dkms-kernel is not installed.
+  Package nvidia-dkms-580-open which provides nvidia-dkms-kernel is to be removed.
+  Package nvidia-kernel-dkms is not installed.
+  Package nvidia-kernel-open-dkms is not installed.
+
+Removing nvidia-dkms-580-open (580.126.20-1ubuntu1) ...
+Removing all DKMS Modules
+Done.
+INFO:Disable nvidia
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/lenovo_thinkpad
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/dell_latitude
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/put_your_quirks_here
+update-initramfs: deferring update (trigger activated)
+dpkg: libnvidia-cfg1-580:amd64: dependency problems, but removing anyway as you requested:
+ nvidia-persistenced depends on libnvidia-cfg1; however:
+  Package libnvidia-cfg1:amd64 is not configured yet.
+  Package libnvidia-cfg1-580:amd64 which provides libnvidia-cfg1 is to be removed.
+
+Removing libnvidia-cfg1-580:amd64 (580.126.20-1ubuntu1) ...
+Selecting previously unselected package nvidia-dkms-open.
+(Reading database ... 112303 files and directories currently installed.)
+Preparing to unpack .../nvidia-dkms-open_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-dkms-open (620.70.10-1ubuntu1) ...
+dpkg: nvidia-kernel-common-580: dependency problems, but removing anyway as you requested:
+ nvidia-dkms-open depends on nvidia-kernel-common (= 620.70.10-1ubuntu1); however:
+  Package nvidia-kernel-common is not installed.
+  Package nvidia-kernel-common-580 which provides nvidia-kernel-common is to be removed.
+
+(Reading database ... 112801 files and directories currently installed.)
+Removing nvidia-kernel-common-580 (580.126.20-1ubuntu1) ...
+update-initramfs: deferring update (trigger activated)
+Removing nvidia-firmware-580 (580.126.20-1ubuntu1) ...
+Selecting previously unselected package nvidia-firmware.
+(Reading database ... 112778 files and directories currently installed.)
+Preparing to unpack .../nvidia-firmware_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-firmware (620.70.10-1ubuntu1) ...
+Preparing to unpack .../nvidia-modprobe_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-modprobe (620.70.10-1ubuntu1) over (580.126.20-1ubuntu1) ...
+Selecting previously unselected package nvidia-kernel-common.
+Preparing to unpack .../nvidia-kernel-common_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-kernel-common (620.70.10-1ubuntu1) ...
+(Reading database ... 112801 files and directories currently installed.)
+Removing nvidia-kernel-source-580-open (580.126.20-1ubuntu1) ...
+Selecting previously unselected package libnvidia-decode:amd64.
+(Reading database ... 112300 files and directories currently installed.)
+Preparing to unpack .../00-libnvidia-decode_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-decode:amd64 (620.70.10-1ubuntu1) ...
+Selecting previously unselected package libnvidia-gpucomp:amd64.
+Preparing to unpack .../01-libnvidia-gpucomp_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-gpucomp:amd64 (620.70.10-1ubuntu1) ...
+Preparing to unpack .../02-nvidia-persistenced_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-persistenced (620.70.10-1ubuntu1) over (580.126.20-1ubuntu1) ...
+Selecting previously unselected package libnvidia-compute:amd64.
+Preparing to unpack .../03-libnvidia-compute_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-compute:amd64 (620.70.10-1ubuntu1) ...
+Selecting previously unselected package libnvidia-egl-wayland21:amd64.
+Preparing to unpack .../04-libnvidia-egl-wayland21_1.0.2-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-egl-wayland21:amd64 (1.0.2-1ubuntu1) ...
+Selecting previously unselected package libnvidia-encode:amd64.
+Preparing to unpack .../05-libnvidia-encode_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-encode:amd64 (620.70.10-1ubuntu1) ...
+Selecting previously unselected package libnvidia-fbc1:amd64.
+Preparing to unpack .../06-libnvidia-fbc1_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-fbc1:amd64 (620.70.10-1ubuntu1) ...
+Selecting previously unselected package libnvidia-fmdrv1:amd64.
+Preparing to unpack .../07-libnvidia-fmdrv1_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-fmdrv1:amd64 (620.70.10-1ubuntu1) ...
+Selecting previously unselected package libnvidia-gl:amd64.
+Preparing to unpack .../08-libnvidia-gl_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-gl:amd64 (620.70.10-1ubuntu1) ...
+Preparing to unpack .../09-libnvidia-nscq_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvidia-nscq (620.70.10-1ubuntu1) over (580.126.20-1) ...
+Preparing to unpack .../10-libnvsdm_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking libnvsdm (620.70.10-1ubuntu1) over (580.126.20-1) ...
+Selecting previously unselected package nvidia-driver-open.
+Preparing to unpack .../11-nvidia-driver-open_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking nvidia-driver-open (620.70.10-1ubuntu1) ...
+Preparing to unpack .../12-nvidia-fabricmanager_620-1_amd64.deb ...
+Unpacking nvidia-fabricmanager (620-1) over (580.126.20-1) ...
+Selecting previously unselected package nvidia-fabricmanager-direct.
+Preparing to unpack .../13-nvidia-fabricmanager-direct_2.0.0.rel106-1_amd64.deb ...
+Unpacking nvidia-fabricmanager-direct (2.0.0.rel106-1) ...
+Preparing to unpack .../14-nvlsm_2025.12.211-1_amd64.deb ...
+Unpacking nvlsm (2025.12.211-1) over (2025.10.11-1) ...
+Selecting previously unselected package xserver-xorg-video-nvidia.
+Preparing to unpack .../15-xserver-xorg-video-nvidia_620.70.10-1ubuntu1_amd64.deb ...
+Unpacking xserver-xorg-video-nvidia (620.70.10-1ubuntu1) ...
+Setting up libnvidia-egl-wayland21:amd64 (1.0.2-1ubuntu1) ...
+Setting up libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
+Setting up nvlsm (2025.12.211-1) ...
+Setting up nvidia-modprobe (620.70.10-1ubuntu1) ...
+Setting up libnvsdm (620.70.10-1ubuntu1) ...
+Setting up libnvidia-fbc1:amd64 (620.70.10-1ubuntu1) ...
+Setting up nvidia-firmware (620.70.10-1ubuntu1) ...
+Setting up libnvidia-fmdrv1:amd64 (620.70.10-1ubuntu1) ...
+Setting up libnvidia-gpucomp:amd64 (620.70.10-1ubuntu1) ...
+Setting up libnvidia-nscq (620.70.10-1ubuntu1) ...
+Setting up nvidia-persistenced (620.70.10-1ubuntu1) ...
+Could not execute systemctl:  at /usr/bin/deb-systemd-invoke line 148.
+Setting up nvidia-kernel-common (620.70.10-1ubuntu1) ...
+update-initramfs: deferring update (trigger activated)
+Setting up nvidia-dkms-open (620.70.10-1ubuntu1) ...
+update-initramfs: deferring update (trigger activated)
+INFO:Enable nvidia
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/lenovo_thinkpad
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/dell_latitude
+DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/put_your_quirks_here
+Loading new nvidia/620.70.10 DKMS files...
+Building for 6.8.0-106-generic
+
+Building initial module nvidia/620.70.10 for 6.8.0-106-generic
+Sign command: /usr/bin/kmodsign
+Signing key: /var/lib/shim-signed/mok/MOK.priv
+Public certificate (MOK): /var/lib/shim-signed/mok/MOK.der
+
+Building module(s)............ done.
+Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-modeset.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-drm.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-uvm.ko
+Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-peermem.ko
+Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia.ko.zst
+Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-modeset.ko.zst
+Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-drm.ko.zst
+Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-uvm.ko.zst
+Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-peermem.ko.zst
+Running depmod... done.
+Setting up nvidia-fabricmanager-direct (2.0.0.rel106-1) ...
+Setting up nvidia-fabricmanager (620-1) ...
+Setting up libnvidia-decode:amd64 (620.70.10-1ubuntu1) ...
+Setting up libnvidia-encode:amd64 (620.70.10-1ubuntu1) ...
+Setting up libnvidia-compute:amd64 (620.70.10-1ubuntu1) ...
+Setting up libnvidia-gl:amd64 (620.70.10-1ubuntu1) ...
+Setting up nvidia-driver-open (620.70.10-1ubuntu1) ...
+Setting up xserver-xorg-video-nvidia (620.70.10-1ubuntu1) ...
+Processing triggers for dbus (1.14.10-4ubuntu4.1) ...
+Processing triggers for initramfs-tools (0.142ubuntu25.8) ...
+update-initramfs: Generating /boot/initrd.img-6.8.0-106-generic
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Scanning processes...
+Scanning candidates...
+Scanning processor microcode...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+Restarting services...
+ systemctl restart nvidia-dcgm.service nvidia-fabricmanager.service nvsm-core.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@localhost:/home/dgx05# dpkg --configure -a
+root@localhost:/home/dgx05# systemctl daemon-reload
+root@localhost:/home/dgx05# systemctl enable nvidia-fabricmanager
+root@localhost:/home/dgx05# dkms status
+iser/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+isert/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+kernel-mft-dkms/4.34.1.12, 6.8.0-106-generic, x86_64: installed
+knem/1.1.4.90mlnx4, 6.8.0-106-generic, x86_64: installed
+mlnx-nfsrdma/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+mlnx-nvme/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+mlnx-ofed-kernel/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+nvidia-fs/2.28.2, 6.8.0-106-generic, x86_64: installed
+nvidia/620.70.10, 6.8.0-106-generic, x86_64: installed
+srp/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
+xpmem/2510.0.16, 6.8.0-106-generic, x86_64: installed
+root@localhost:/home/dgx05# modinfo -F version nvidia
+620.70.10
+root@localhost:/home/dgx05# dpkg --audit
+root@localhost:/home/dgx05# apt-get check
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+root@localhost:/home/dgx05# nvidia-smi
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 620.70
+root@localhost:/home/dgx05# reboot
+
+Broadcast message from root@localhost on pts/5 (Sat 2026-12-26 10:09:52 +07):
+
+The system will reboot now!
+
+root@localhost:/home/dgx05#
+
