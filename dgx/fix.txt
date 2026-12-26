@@ -1,0 +1,213 @@
+Tôi đã xem log. **Hai file DEB đã được cài repository thành công và Driver Pinning đã chuyển sang 620.70.10 đúng yêu cầu.**
+
+Hiện tại có hai lỗi độc lập.
+
+## 1. Phân tích trạng thái hiện tại
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Driver Local Repository | ✅ OK |
+| CUDA Local Repository | ✅ OK |
+| GPG Key | ✅ OK |
+| Driver Pinning 620.70.10 | ✅ OK |
+| Driver Candidate 620.70.10 | ✅ OK |
+| CUDA Candidate 13.5.1 | ✅ OK |
+| Kết nối Internet | ❌ Timeout |
+| Conflict Driver 580 | ❌ |
+| CUDA Nsight dependency | ❌ |
+
+### Lỗi thứ nhất – Conflict Driver R580
+
+```text
+libnvidia-compute-580 : Conflicts: libnvidia-compute
+libnvidia-decode-580 : Conflicts: libnvidia-decode
+libnvidia-gpucomp-580 : Conflicts: libnvidia-gpucomp
+```
+
+Cần chỉ định loại bỏ các package thuộc R580 trong cùng giao dịch cài R620, đúng theo hướng dẫn NVIDIA dành cho DGX B300. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+
+### Lỗi thứ hai – CUDA Toolkit thiếu dependency
+
+```text
+nsight-systems-2026.5.2 : Depends: libxcb-xinerama0
+                          Depends: libxcb-icccm4
+                          Depends: libxcb-image0
+                          ...
+```
+
+Do node không kết nối được Ubuntu Repository nên thiếu các thư viện giao diện đồ họa của Nsight Systems.
+
+**Tôi đề xuất tách riêng việc cài Driver và CUDA để xử lý.**
+
+---
+
+# 2. Xử lý Driver R620 trước
+
+Bạn đang ở quyền root rồi, chạy luôn đoạn này.
+
+## Bước 1. Dry-run Driver
+
+```bash
+apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+Dấu `-` cuối cùng yêu cầu APT loại bỏ các package R580 trong cùng giao dịch nâng cấp.
+
+Nếu vẫn báo conflict, chạy dry-run với danh sách package cũ cụ thể:
+
+```bash
+apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    libnvidia-compute-580- \
+    libnvidia-decode-580- \
+    libnvidia-gpucomp-580-
+```
+
+## Bước 2. Cài Driver
+
+Nếu dry-run đầu tiên thành công và không gỡ các package DGX, DOCA, Container Toolkit ngoài dự kiến, dừng workload GPU rồi chạy:
+
+```bash
+apt install \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+## Bước 3. Kiểm tra trước reboot
+
+```bash
+systemctl daemon-reload
+systemctl enable nvidia-fabricmanager
+
+dkms status
+modinfo -F version nvidia
+dpkg --audit
+```
+
+Nếu driver đã build thành công:
+
+```bash
+reboot
+```
+
+---
+
+# 3. Xử lý CUDA 13.5.1 offline
+
+Hiện tại có hai phương án.
+
+### Phương án A – Cài CUDA không bao gồm Nsight (tôi khuyến nghị cho POC)
+
+Với DGX Server chạy AI, chưa cần cài các công cụ profiling có giao diện đồ họa như Nsight Systems.
+
+Chạy thử:
+
+```bash
+apt install --dry-run \
+    cuda-compiler-13-5 \
+    cuda-libraries-13-5 \
+    cuda-libraries-dev-13-5 \
+    cuda-cudart-13-5 \
+    cuda-cudart-dev-13-5
+```
+
+Nếu thành công:
+
+```bash
+apt install \
+    cuda-compiler-13-5 \
+    cuda-libraries-13-5 \
+    cuda-libraries-dev-13-5 \
+    cuda-cudart-13-5 \
+    cuda-cudart-dev-13-5
+```
+
+Sau đó:
+
+```bash
+export CUDA_HOME=/usr/local/cuda-13.5
+export PATH=$CUDA_HOME/bin:$PATH
+
+nvcc --version
+```
+
+Phương án này cài các thành phần CUDA phục vụ biên dịch và chạy ứng dụng, chưa bao gồm toàn bộ CUDA Toolkit và bộ profiling.
+
+### Phương án B – Cài đầy đủ CUDA Toolkit 13.5.1
+
+Cần tải thêm các dependency Ubuntu 24.04 đang thiếu.
+
+Trên một máy Ubuntu 24.04 x86_64 có Internet:
+
+```bash
+mkdir -p ~/cuda-deps
+cd ~/cuda-deps
+
+apt download \
+    libxcb-xinerama0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-render-util0 \
+    libxcb-shape0 \
+    libxkbcommon-x11-0 \
+    libxcb-xinput0 \
+    libxcb-cursor0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxtst6 \
+    libopengl0 \
+    libxi6 \
+    libxcb-dri2-0
+```
+
+Copy các file DEB về `/home/dgx05/cuda-deps/` rồi chạy:
+
+```bash
+cd /home/dgx05/cuda-deps
+
+apt install --dry-run ./*.deb cuda-toolkit-13-5=13.5.1-1
+```
+
+Có thể còn thiếu dependency cấp tiếp theo, cần kiểm tra kết quả dry-run trước khi cài.
+
+---
+
+**Trước mắt bạn chỉ cần chạy hai lệnh dry-run dưới đây rồi gửi kết quả cho tôi. Chưa cần tải thêm file nào và chưa reboot.**
+
+```bash
+apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+```bash
+apt install --dry-run \
+    cuda-compiler-13-5 \
+    cuda-libraries-13-5 \
+    cuda-libraries-dev-13-5
+```
+
+Nếu cả hai thành công thì có khả năng xử lý được ngay bằng hai bộ DEB local hiện tại mà không cần mở Internet.
