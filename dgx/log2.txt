@@ -1,4 +1,22 @@
-root@localhost:/home/dgx05# apt install --dry-run \
+Đã xác định được lỗi. **Không cần tải thêm DEB cho phần Driver.** Toàn bộ 377 MB package R620 đã có sẵn trong local repository.
+
+Lỗi xảy ra khi `dpkg` thực hiện ghi đè thư viện cũ:
+
+```text
+trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1',
+which is also in package libnvidia-cfg1-580:amd64
+```
+
+Đây chính là trường hợp cần sử dụng `--force-overwrite` theo hướng dẫn chính thức của NVIDIA dành cho DGX B300. Lệnh trước của tôi đã thiếu tùy chọn này. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+
+**Hiện tại chưa reboot vì một số package R580 đã bị gỡ nhưng R620 chưa cài xong.**
+
+## Bước 1. Chạy lại lệnh cài Driver
+
+```bash
+apt install \
+    -o Dpkg::Options::=--force-overwrite \
+    --allow-downgrades \
     nvidia-driver-open=620.70.10-1ubuntu1 \
     nvidia-modprobe \
     libnvidia-nscq \
@@ -6,121 +24,13 @@ root@localhost:/home/dgx05# apt install --dry-run \
     nvlsm \
     libnvsdm \
     "*nvidia*580*-"
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-encode-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gl-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-compute-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-extra-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-encode-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
-Note, selecting 'xserver-xorg-video-nvidia-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-decode-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-fbc1-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gl-580:i386' for glob '*nvidia*580*'
-Note, selecting 'nvidia-driver-580-open' for glob '*nvidia*580*'
-Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
-Package 'nvidia-compute-utils-580' is not installed, so not removed
-Package 'nvidia-utils-580' is not installed, so not removed
-Package 'libnvidia-extra-580' is not installed, so not removed
-Package 'libnvidia-compute-580:i386' is not installed, so not removed
-Package 'libnvidia-decode-580:i386' is not installed, so not removed
-Package 'libnvidia-encode-580:i386' is not installed, so not removed
-Package 'libnvidia-fbc1-580:i386' is not installed, so not removed
-Package 'libnvidia-gl-580:i386' is not installed, so not removed
-Package 'nvidia-firmware-580-server' is not installed, so not removed
-Package 'nvidia-driver-pinning-580' is not installed, so not removed
-The following packages were automatically installed and are no longer required:
-  libnvidia-egl-wayland1 libwayland-server0
-Use 'apt autoremove' to remove them.
-The following additional packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
-Suggested packages:
-  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
-Recommended packages:
-  switcheroo-control nvidia-settings
-The following packages will be REMOVED:
-  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-compute-580 libnvidia-decode-580 libnvidia-encode-580 libnvidia-fbc1-580 libnvidia-gl-580 libnvidia-gpucomp-580
-  nvidia-dkms-580-open nvidia-driver-580-open nvidia-firmware-580 nvidia-kernel-common-580 nvidia-kernel-source-580-open xserver-xorg-video-nvidia-580
-The following NEW packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
-The following packages will be upgraded:
-  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
-6 upgraded, 15 newly installed, 14 to remove and 4 not upgraded.
-Remv nvidia-driver-580-open [580.126.20-1ubuntu1]
-Remv xserver-xorg-video-nvidia-580 [580.126.20-1ubuntu1]
-Remv libnvidia-gl-580 [580.126.20-1ubuntu1]
-Remv libnvidia-encode-580 [580.126.20-1ubuntu1]
-Remv libnvidia-decode-580 [580.126.20-1ubuntu1] [libnvidia-compute-580:amd64 ]
-Remv libnvidia-compute-580 [580.126.20-1ubuntu1]
-Inst libnvidia-cfg1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Remv libnvidia-cfg1-580 [580.126.20-1ubuntu1]
-Remv libnvidia-common-580 [580.126.20-1ubuntu1]
-Remv libnvidia-fbc1-580 [580.126.20-1ubuntu1]
-Remv libnvidia-gpucomp-580 [580.126.20-1ubuntu1]
-Remv nvidia-dkms-580-open [580.126.20-1ubuntu1] [nvidia-fs-dkms:amd64 ]
-Inst nvidia-dkms-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Remv nvidia-kernel-common-580 [580.126.20-1ubuntu1] []
-Remv nvidia-firmware-580 [580.126.20-1ubuntu1] []
-Inst nvidia-firmware (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Inst nvidia-modprobe [580.126.20-1ubuntu1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Inst nvidia-kernel-common (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Remv nvidia-kernel-source-580-open [580.126.20-1ubuntu1]
-Inst libnvidia-decode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Inst libnvidia-gpucomp (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Inst nvidia-persistenced [580.126.20-1ubuntu1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64]) []
-Inst libnvidia-compute (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-egl-wayland21 (1.0.2-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-encode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-fbc1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-fmdrv1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-gl (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvidia-nscq [580.126.20-1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst libnvsdm [580.126.20-1] (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst nvidia-driver-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Inst nvidia-fabricmanager [580.126.20-1] (620-1 NVIDIA CUDA:localhost [amd64]) []
-Inst nvidia-fabricmanager-direct (2.0.0.rel106-1 NVIDIA CUDA:localhost [amd64])
-Inst nvlsm [2025.10.11-1] (2025.12.211-1 NVIDIA CUDA:localhost [amd64])
-Inst xserver-xorg-video-nvidia (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-cfg1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-dkms-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-firmware (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-modprobe (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-kernel-common (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-decode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-gpucomp (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-persistenced (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-compute (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-egl-wayland21 (1.0.2-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-encode (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-fbc1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-fmdrv1 (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-gl (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvidia-nscq (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf libnvsdm (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-driver-open (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-fabricmanager (620-1 NVIDIA CUDA:localhost [amd64])
-Conf nvidia-fabricmanager-direct (2.0.0.rel106-1 NVIDIA CUDA:localhost [amd64])
-Conf nvlsm (2025.12.211-1 NVIDIA CUDA:localhost [amd64])
-Conf xserver-xorg-video-nvidia (620.70.10-1ubuntu1 NVIDIA CUDA:localhost [amd64])
-root@localhost:/home/dgx05# apt install \
+```
+
+Nếu APT báo unmet dependencies và yêu cầu `--fix-broken`, chạy:
+
+```bash
+apt --fix-broken install \
+    -o Dpkg::Options::=--force-overwrite \
     nvidia-driver-open=620.70.10-1ubuntu1 \
     nvidia-modprobe \
     libnvidia-nscq \
@@ -128,102 +38,51 @@ root@localhost:/home/dgx05# apt install \
     nvlsm \
     libnvsdm \
     "*nvidia*580*-"
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-encode-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gl-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-compute-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-extra-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-encode-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
-Note, selecting 'xserver-xorg-video-nvidia-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-decode-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-fbc1-580:i386' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gl-580:i386' for glob '*nvidia*580*'
-Note, selecting 'nvidia-driver-580-open' for glob '*nvidia*580*'
-Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
-Package 'nvidia-compute-utils-580' is not installed, so not removed
-Package 'nvidia-utils-580' is not installed, so not removed
-Package 'libnvidia-extra-580' is not installed, so not removed
-Package 'libnvidia-compute-580:i386' is not installed, so not removed
-Package 'libnvidia-decode-580:i386' is not installed, so not removed
-Package 'libnvidia-encode-580:i386' is not installed, so not removed
-Package 'libnvidia-fbc1-580:i386' is not installed, so not removed
-Package 'libnvidia-gl-580:i386' is not installed, so not removed
-Package 'nvidia-firmware-580-server' is not installed, so not removed
-Package 'nvidia-driver-pinning-580' is not installed, so not removed
-The following packages were automatically installed and are no longer required:
-  libnvidia-egl-wayland1 libwayland-server0
-Use 'apt autoremove' to remove them.
-The following additional packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
-Suggested packages:
-  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
-Recommended packages:
-  switcheroo-control nvidia-settings
-The following packages will be REMOVED:
-  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-compute-580 libnvidia-decode-580 libnvidia-encode-580 libnvidia-fbc1-580 libnvidia-gl-580 libnvidia-gpucomp-580
-  nvidia-dkms-580-open nvidia-driver-580-open nvidia-firmware-580 nvidia-kernel-common-580 nvidia-kernel-source-580-open xserver-xorg-video-nvidia-580
-The following NEW packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
-The following packages will be upgraded:
-  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
-6 upgraded, 15 newly installed, 14 to remove and 4 not upgraded.
-Need to get 0 B/377 MB of archives.
-After this operation, 132 MB of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-cfg1 620.70.10-1ubuntu1 [159 kB]
-Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-dkms-open 620.70.10-1ubuntu1 [8935 kB]
-Get:3 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-firmware 620.70.10-1ubuntu1 [62.0 MB]
-Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-modprobe 620.70.10-1ubuntu1 [15.6 kB]
-Get:5 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-kernel-common 620.70.10-1ubuntu1 [1253 kB]
-Get:6 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-decode 620.70.10-1ubuntu1 [2864 kB]
-Get:7 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gpucomp 620.70.10-1ubuntu1 [28.7 MB]
-Get:8 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-persistenced 620.70.10-1ubuntu1 [24.5 kB]
-Get:9 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-compute 620.70.10-1ubuntu1 [84.8 MB]
-Get:10 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-egl-wayland21 1.0.2-1ubuntu1 [36.7 kB]
-Get:11 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-encode 620.70.10-1ubuntu1 [116 kB]
-Get:12 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fbc1 620.70.10-1ubuntu1 [102 kB]
-Get:13 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fmdrv1 620.70.10-1ubuntu1 [147 kB]
-Get:14 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gl 620.70.10-1ubuntu1 [164 MB]
-Get:15 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-nscq 620.70.10-1ubuntu1 [436 kB]
-Get:16 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvsdm 620.70.10-1ubuntu1 [606 kB]
-Get:17 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-open 620.70.10-1ubuntu1 [505 kB]
-Get:18 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager 620-1 [11.2 kB]
-Get:19 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager-direct 2.0.0.rel106-1 [10.1 MB]
-Get:20 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvlsm 2025.12.211-1 [10.7 MB]
-Get:21 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  xserver-xorg-video-nvidia 620.70.10-1ubuntu1 [1398 kB]
-(Reading database ... 112425 files and directories currently installed.)
-Removing nvidia-driver-580-open (580.126.20-1ubuntu1) ...
-Removing xserver-xorg-video-nvidia-580 (580.126.20-1ubuntu1) ...
-Removing libnvidia-gl-580:amd64 (580.126.20-1ubuntu1) ...
-Removing libnvidia-encode-580:amd64 (580.126.20-1ubuntu1) ...
-Removing libnvidia-compute-580:amd64 (580.126.20-1ubuntu1) ...
-Removing libnvidia-decode-580:amd64 (580.126.20-1ubuntu1) ...
-Selecting previously unselected package libnvidia-cfg1:amd64.
-(Reading database ... 112322 files and directories currently installed.)
-Preparing to unpack .../libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
-dpkg: error processing archive /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/./libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb (--unpack):
- trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1', which is also in package libnvidia-cfg1-580:amd64 580.126.20-1ubuntu1
-Errors were encountered while processing:
- /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/./libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb
-E: Sub-process /usr/bin/dpkg returned an error code (1)
-root@localhost:/home/dgx05#
+```
+
+Kiểm tra danh sách package trước khi xác nhận `Y`.
+
+## Bước 2. Sau khi cài thành công
+
+```bash
+dpkg --configure -a
+
+systemctl daemon-reload
+
+systemctl enable nvidia-fabricmanager
+```
+
+## Bước 3. Kiểm tra trước reboot
+
+```bash
+dkms status
+
+modinfo -F version nvidia
+
+dpkg --audit
+
+apt-get check
+```
+
+Kết quả mong muốn:
+
+```text
+620.70.10
+```
+
+Nếu DKMS đã `installed` cho kernel hiện tại và không có lỗi dependency thì reboot.
+
+## Đánh giá log hiện tại
+
+| Thành phần | Trạng thái |
+|---|---|
+| Local Repository | ✅ OK |
+| Driver Pinning 620.70.10 | ✅ OK |
+| Driver dependency resolution | ✅ OK |
+| Fabric Manager 2.0.0.rel106 | ✅ Có package |
+| NVLSM 2025.12.211 | ✅ Có package |
+| Internet cho giao dịch Driver | ✅ Không cần |
+| Dpkg overwrite | ❌ Đang xử lý |
+| CUDA Toolkit | Chưa cài |
+
+**Bạn chạy bước 1 trước rồi gửi tôi log kết quả.** Phần CUDA 13.5.1 sẽ xử lý riêng sau khi Driver R620 hoạt động ổn định.
