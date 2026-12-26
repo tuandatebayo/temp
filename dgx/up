@@ -1,0 +1,213 @@
+Vậy cấu hình mục tiêu của bạn đúng với cặp phiên bản NVIDIA đang công bố trong **DGX OS 7 – Current Software Versions**. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html?utm_source=chatgpt.com)
+
+| Thành phần | Phiên bản |
+|---|---|
+| DGX OS | 7.5 – giữ nguyên |
+| Ubuntu | 24.04 – giữ nguyên |
+| NVIDIA Driver | **620.70.10 LTS** |
+| CUDA Toolkit | **13.5.1** |
+| CUDA trên nvidia-smi | 13.5 |
+| Kernel | Giữ nguyên nếu tương thích |
+| Thư mục chứa DEB | `/home/dgx05` |
+
+Thực hiện trực tiếp trên DGX B300 standalone như sau.
+
+## Bước 1. Kiểm tra file DEB
+
+```bash
+sudo -i
+
+cd /home/dgx05
+
+ls -lh *.deb
+```
+
+Dự kiến có hai file dạng:
+
+```text
+nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+cuda-repo-ubuntu2404-13-5-local_13.5.1-*_amd64.deb
+```
+
+## Bước 2. Cài cả hai Local Repository
+
+Nếu tên file khớp với các mẫu trên:
+
+```bash
+dpkg -i ./nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb
+```
+
+```bash
+dpkg -i ./cuda-repo-ubuntu2404-13-5-local_13.5.1*.deb
+```
+
+Copy keyring:
+
+```bash
+cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/nvidia-driver-*-keyring.gpg \
+    /usr/share/keyrings/
+```
+
+```bash
+cp /var/cuda-repo-ubuntu2404-13-5-local/cuda-*-keyring.gpg \
+    /usr/share/keyrings/
+```
+
+Cập nhật repository:
+
+```bash
+apt update
+```
+
+Đây là phương thức cài đặt Local Repository theo hướng dẫn NVIDIA. [docs.nvidia.com](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/620/ubuntu.html?utm_source=chatgpt.com)
+
+## Bước 3. Cài Driver Pinning
+
+Kiểm tra pinning hiện tại:
+
+```bash
+dpkg -l | grep nvidia-driver-pinning
+```
+
+Cài pinning mới:
+
+```bash
+apt install nvidia-driver-pinning-620.70.10
+```
+
+Nếu bị conflict với `nvidia-driver-pinning-580`:
+
+```bash
+apt install nvidia-driver-pinning-620.70.10 \
+    nvidia-driver-pinning-580-
+```
+
+Kiểm tra version:
+
+```bash
+apt-cache policy nvidia-driver-open cuda-toolkit-13-5
+```
+
+Mong muốn:
+
+```text
+nvidia-driver-open:
+  Candidate: 620.70.10-1ubuntu1
+
+cuda-toolkit-13-5:
+  Candidate: 13.5.1-1
+```
+
+## Bước 4. Dry-run cài Driver và CUDA cùng lúc
+
+```bash
+apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    cuda-toolkit-13-5=13.5.1-1
+```
+
+Nếu không có dependency error, không gỡ DOCA-OFED hoặc thay đổi kernel ngoài dự kiến thì tiếp tục.
+
+## Bước 5. Cài Driver và CUDA
+
+Đảm bảo không có workload GPU đang chạy.
+
+```bash
+systemctl stop nvidia-fabricmanager
+```
+
+```bash
+apt install \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    cuda-toolkit-13-5=13.5.1-1
+```
+
+Không cần chủ động purge Driver 580 trước.
+
+## Bước 6. Enable Fabric Manager và cấu hình CUDA
+
+```bash
+systemctl daemon-reload
+systemctl enable nvidia-fabricmanager
+```
+
+```bash
+update-alternatives --set cuda /usr/local/cuda-13.5
+```
+
+```bash
+cat > /etc/profile.d/cuda.sh <<'EOF'
+export CUDA_HOME=/usr/local/cuda-13.5
+export PATH="${CUDA_HOME}/bin:${PATH}"
+EOF
+```
+
+```bash
+source /etc/profile.d/cuda.sh
+```
+
+## Bước 7. Kiểm tra trước reboot
+
+```bash
+dkms status
+modinfo -F version nvidia
+nvcc --version
+dpkg --audit
+```
+
+Nếu module NVIDIA trả về `620.70.10`, DKMS thành công và không có lỗi package:
+
+```bash
+reboot
+```
+
+## Bước 8. Kiểm tra sau reboot
+
+```bash
+nvidia-smi
+
+nvcc --version
+
+systemctl is-active nvidia-fabricmanager
+
+nvidia-smi -q | grep -A 5 'Fabric'
+
+nvidia-smi topo -m
+
+dpkg-query -W cuda-toolkit-13-5
+```
+
+Kết quả mong muốn:
+
+| Hạng mục | Kết quả |
+|---|---|
+| NVIDIA Driver | 620.70.10 |
+| NVIDIA-SMI | 620.70.10 |
+| CUDA Version | 13.5 |
+| CUDA Toolkit | 13.5.1 |
+| GPU | 8/8 |
+| Fabric Manager | Active |
+| Fabric State | Completed |
+| Fabric Status | Success |
+
+**Lưu ý:** Hai file Local Repository DEB chưa chắc đã chứa đầy đủ mọi dependency của Ubuntu, DOCA và Fabric Manager R620 nếu node hoàn toàn offline. Quy trình trên giả định DOCA hiện tại tương thích và APT có đủ dependency.
+
+Trước mắt bạn chạy ba lệnh này và gửi output cho tôi để xác định chính xác câu lệnh cài đặt theo các file thực tế trên DGX05:
+
+```bash
+ls -lh /home/dgx05/*.deb
+
+dpkg -l | grep -Ei 'nvidia-driver|driver-pinning|fabricmanager|nvlsm|libnvsdm|doca-ofed'
+
+uname -r
+```
