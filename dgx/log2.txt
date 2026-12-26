@@ -1,88 +1,204 @@
-Đã xác định được lỗi. **Không cần tải thêm DEB cho phần Driver.** Toàn bộ 377 MB package R620 đã có sẵn trong local repository.
+**Driver 620.70.10 đã cài thành công. Bây giờ bạn có thể reboot DGX05** nếu không còn workload đang chạy.
 
-Lỗi xảy ra khi `dpkg` thực hiện ghi đè thư viện cũ:
+Tôi đã kiểm tra log của bạn:
+
+| Thành phần | Kết quả |
+|---|---|
+| NVIDIA Driver 620.70.10 | ✅ PASS |
+| Kernel 6.8.0-106-generic | ✅ Giữ nguyên |
+| NVIDIA DKMS | ✅ Installed |
+| NVIDIA Peermem | ✅ Đã build và ký module |
+| MLNX OFED | ✅ Installed |
+| NVIDIA Fabric Manager | ✅ Đã cài đặt |
+| Initramfs | ✅ Đã tạo lại |
+| `dpkg --audit` | ✅ Không lỗi |
+| `apt-get check` | ✅ Không lỗi |
+
+## 1. Lỗi nvidia-smi hiện tại
 
 ```text
-trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1',
-which is also in package libnvidia-cfg1-580:amd64
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 620.70
 ```
 
-Đây chính là trường hợp cần sử dụng `--force-overwrite` theo hướng dẫn chính thức của NVIDIA dành cho DGX B300. Lệnh trước của tôi đã thiếu tùy chọn này. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+Đây là hiện tượng thường gặp trước khi reboot sau nâng cấp driver.
 
-**Hiện tại chưa reboot vì một số package R580 đã bị gỡ nhưng R620 chưa cài xong.**
+- Kernel có khả năng vẫn đang nạp module R580 cũ.
+- Thư viện NVML đã chuyển sang R620.
+- Module R620 đã được build thành công trên ổ đĩa.
 
-## Bước 1. Chạy lại lệnh cài Driver
+NVIDIA cũng yêu cầu reboot sau khi thay đổi driver branch để nạp driver mới. [NVIDIA DGX OS 7 User Guide](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html?utm_source=chatgpt.com)
+
+## 2. Reboot luôn
 
 ```bash
-apt install \
-    -o Dpkg::Options::=--force-overwrite \
-    --allow-downgrades \
-    nvidia-driver-open=620.70.10-1ubuntu1 \
-    nvidia-modprobe \
-    libnvidia-nscq \
-    nvidia-fabricmanager \
-    nvlsm \
-    libnvsdm \
-    "*nvidia*580*-"
+reboot
 ```
 
-Nếu APT báo unmet dependencies và yêu cầu `--fix-broken`, chạy:
+## 3. Sau khi reboot, chạy đoạn sau
 
 ```bash
-apt --fix-broken install \
-    -o Dpkg::Options::=--force-overwrite \
-    nvidia-driver-open=620.70.10-1ubuntu1 \
-    nvidia-modprobe \
-    libnvidia-nscq \
-    nvidia-fabricmanager \
-    nvlsm \
-    libnvsdm \
-    "*nvidia*580*-"
-```
+echo "========== DRIVER =========="
+nvidia-smi
 
-Kiểm tra danh sách package trước khi xác nhận `Y`.
+echo "========== KERNEL DRIVER =========="
+cat /proc/driver/nvidia/version
 
-## Bước 2. Sau khi cài thành công
+echo "========== FABRIC MANAGER =========="
+systemctl is-active nvidia-fabricmanager
 
-```bash
-dpkg --configure -a
+echo "========== GPU FABRIC =========="
+nvidia-smi -q | grep -A 6 'Fabric'
 
-systemctl daemon-reload
+echo "========== NVLINK =========="
+nvidia-smi topo -m
 
-systemctl enable nvidia-fabricmanager
-```
+echo "========== DCGM =========="
+systemctl is-active nvidia-dcgm
 
-## Bước 3. Kiểm tra trước reboot
-
-```bash
-dkms status
-
-modinfo -F version nvidia
-
-dpkg --audit
-
-apt-get check
+echo "========== ERROR =========="
+dmesg -T | grep -Ei 'NVRM|Xid|SXid'
 ```
 
 Kết quả mong muốn:
 
 ```text
-620.70.10
+NVIDIA-SMI 620.70.10
+Driver Version: 620.70.10
+CUDA Version: 13.5
 ```
 
-Nếu DKMS đã `installed` cho kernel hiện tại và không có lỗi dependency thì reboot.
+```text
+Fabric
+    State  : Completed
+    Status : Success
+```
 
-## Đánh giá log hiện tại
+**Chưa cần cài CUDA Toolkit lúc này.** Sau khi xác nhận đủ 8 GPU và NVLink hoạt động bình thường, chúng ta xử lý tiếp CUDA Toolkit 13.5.1 offline và phần dependency Nsight còn thiếu.
 
-| Thành phần | Trạng thái |
+Sau khi reboot, nếu `nvidia-smi` nhận đủ 8 GPU và Fabric Manager `active` thì cài tiếp CUDA luôn.
+
+Do DGX05 đang offline và thiếu dependency của Nsight Systems, tôi đề xuất cài CUDA 13.5.1 theo từng thành phần, bỏ qua bộ công cụ profiling.
+
+## Bước 1. Cài CUDA 13.5.1
+
+```bash
+sudo -i
+```
+
+```bash
+apt install --no-install-recommends \
+    cuda-compiler-13-5=13.5.1-1 \
+    cuda-libraries-13-5=13.5.1-1 \
+    cuda-libraries-dev-13-5=13.5.1-1
+```
+
+Các package compiler và development libraries phiên bản 13.5.1-1 đã có trong repository NVIDIA. [developer.download.nvidia.com](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/?utm_source=chatgpt.com)
+
+Kiểm tra danh sách package trước khi nhấn `Y`. Không cần `apt update` lại.
+
+## Bước 2. Cấu hình CUDA mặc định
+
+```bash
+update-alternatives --list cuda
+```
+
+```bash
+update-alternatives --set cuda /usr/local/cuda-13.5
+```
+
+```bash
+cat > /etc/profile.d/cuda.sh <<'EOF'
+export CUDA_HOME=/usr/local/cuda-13.5
+export PATH="${CUDA_HOME}/bin:${PATH}"
+EOF
+
+source /etc/profile.d/cuda.sh
+```
+
+## Bước 3. Kiểm tra kết quả
+
+```bash
+echo "========== DRIVER =========="
+nvidia-smi
+
+echo "========== CUDA =========="
+nvcc --version
+
+echo "========== CUDA PATH =========="
+which nvcc
+readlink -f /usr/local/cuda
+
+echo "========== CUDA PACKAGES =========="
+dpkg -l | grep -E 'cuda-compiler|cuda-libraries|cuda-cudart'
+
+echo "========== FABRIC =========="
+systemctl is-active nvidia-fabricmanager
+
+echo "========== GPU =========="
+nvidia-smi -L
+```
+
+## Bước 4. Test biên dịch và nhận diện GPU bằng CUDA
+
+```bash
+cat > /tmp/test_cuda.cu <<'EOF'
+#include <stdio.h>
+#include <cuda_runtime.h>
+
+int main() {
+    int count = 0;
+    int driver = 0;
+    int runtime = 0;
+
+    cudaError_t err = cudaGetDeviceCount(&count);
+
+    if (err != cudaSuccess) {
+        printf("ERROR: %s\n", cudaGetErrorString(err));
+        return 1;
+    }
+
+    cudaDriverGetVersion(&driver);
+    cudaRuntimeGetVersion(&runtime);
+
+    printf("CUDA Driver  : %d\n", driver);
+    printf("CUDA Runtime : %d\n", runtime);
+    printf("GPU Count    : %d\n", count);
+
+    for (int i = 0; i < count; i++) {
+        cudaDeviceProp prop;
+
+        if (cudaGetDeviceProperties(&prop, i) != cudaSuccess)
+            return 1;
+
+        printf("GPU %d: %s - %.2f GiB\n",
+            i, prop.name,
+            prop.totalGlobalMem / 1073741824.0);
+    }
+
+    return count == 8 ? 0 : 1;
+}
+EOF
+```
+
+```bash
+nvcc -arch=native /tmp/test_cuda.cu -o /tmp/test_cuda
+
+/tmp/test_cuda
+```
+
+Kết quả mong muốn:
+
+| Thành phần | Kết quả |
 |---|---|
-| Local Repository | ✅ OK |
-| Driver Pinning 620.70.10 | ✅ OK |
-| Driver dependency resolution | ✅ OK |
-| Fabric Manager 2.0.0.rel106 | ✅ Có package |
-| NVLSM 2025.12.211 | ✅ Có package |
-| Internet cho giao dịch Driver | ✅ Không cần |
-| Dpkg overwrite | ❌ Đang xử lý |
-| CUDA Toolkit | Chưa cài |
+| NVIDIA Driver | 620.70.10 |
+| CUDA Driver API | 13050 |
+| CUDA Runtime | 13050 |
+| CUDA Compiler | 13.5 |
+| CUDA Packages | 13.5.1-1 |
+| GPU Count | 8 |
+| Fabric Manager | Active |
 
-**Bạn chạy bước 1 trước rồi gửi tôi log kết quả.** Phần CUDA 13.5.1 sẽ xử lý riêng sau khi Driver R620 hoạt động ổn định.
+**Không cần reboot thêm sau khi cài CUDA.**
+
+Với phương án này, bạn có CUDA Compiler, Runtime và Development Libraries để biên dịch, chạy ứng dụng CUDA. Riêng Nsight Systems và các công cụ profiling đầy đủ có thể bổ sung sau khi có đủ dependency Ubuntu.
