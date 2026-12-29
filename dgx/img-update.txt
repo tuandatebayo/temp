@@ -1,0 +1,761 @@
+# Quy trình nâng cấp NVIDIA Driver và CUDA trên BCM 11 Software Image
+
+Dựa trên 3 file log anh gửi ngày 26/12, mình tổng hợp lại quy trình đã nâng cấp thành công trên DGX05 và điều chỉnh để thực hiện trực tiếp trên **BCM Software Image thông qua `cm-chroot-sw-img`**, sử dụng bộ cài offline.
+
+## 1. Thông tin phiên bản
+
+| Thành phần | Phiên bản |
+|---|---|
+| Hardware | NVIDIA DGX B300 |
+| OS | Ubuntu 24.04 |
+| BCM | 11 |
+| NVIDIA Driver cũ | 580.126.20 |
+| NVIDIA Driver mới | **620.70.10 Open** |
+| CUDA | **13.5.1** |
+| NVCC | V13.5.79 |
+| Fabric Manager | 620.70.10 |
+| Kernel đã test trên DGX05 | 6.8.0-106-generic |
+| Phương thức cài đặt | Offline Local Repository |
+
+**Lưu ý:** Log trước đó thực hiện trực tiếp trên DGX05. Khi thực hiện trên BCM Software Image, cần bổ sung bước build DKMS theo kernel của image và tạo lại ramdisk.
+
+---
+
+## 2. Chuẩn bị Software Image trên Headnode
+
+### 2.1. Kiểm tra danh sách image
+
+```bash
+cmsh -c "softwareimage; list"
+```
+
+Kiểm tra kernel của image hiện tại.
+
+```bash
+cmsh -c "softwareimage; use dgx-image; get kernelversion"
+```
+
+### 2.2. Clone image để dự phòng rollback
+
+Khuyến nghị giữ nguyên image hiện tại và clone sang image mới.
+
+```bash
+cmsh
+```
+
+```bash
+softwareimage
+clone dgx-image dgx-image-620
+commit
+exit
+```
+
+Kiểm tra sau khi clone hoàn tất.
+
+```bash
+cmsh -c "softwareimage; use dgx-image-620; show"
+```
+
+```bash
+du -sh /cm/images/dgx-image*
+```
+
+Ở đây sử dụng tên ví dụ `dgx-image-620`, anh thay bằng tên image thực tế.
+
+### 2.3. Copy bộ cài offline vào image
+
+Hai file cần thiết theo đúng log đã chạy.
+
+```text
+nvidia-driver-local-repo-ubuntu2404-620.70.10_1.0-1_amd64.deb
+cuda-repo-ubuntu2404-13-5-local_13.5.1-1_amd64.deb
+```
+
+Trên Headnode, tại thư mục chứa bộ cài.
+
+```bash
+IMG=/cm/images/dgx-image-620
+
+mkdir -p "$IMG/opt/nvidia-install"
+
+cp nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb \
+    "$IMG/opt/nvidia-install/"
+
+cp cuda-repo-ubuntu2404-13-5-local_13.5.1*.deb \
+    "$IMG/opt/nvidia-install/"
+```
+
+Kiểm tra.
+
+```bash
+ls -lh "$IMG/opt/nvidia-install/"
+df -h "$IMG"
+```
+
+---
+
+## 3. Truy cập Software Image
+
+Trên BCM Headnode.
+
+```bash
+cm-chroot-sw-img /cm/images/dgx-image-620
+```
+
+BCM hỗ trợ sử dụng `cm-chroot-sw-img` để quản lý các package bên trong Software Image. [docs.nvidia.com](https://docs.nvidia.com/base-command-manager/manuals/11/admin-manual.pdf?utm_source=chatgpt.com#page=529)
+
+**Từ bước 3 đến hết bước 9 thực hiện bên trong chroot.**
+
+### 3.1. Kiểm tra thông tin hiện tại
+
+```bash
+cat /etc/os-release
+
+ls /lib/modules/
+
+dkms status
+
+dpkg -l | grep -E 'nvidia-driver|nvidia-dkms|fabricmanager|cuda-toolkit'
+
+dpkg -l | grep nvidia-driver-pinning
+
+apt-mark showhold
+```
+
+### 3.2. Khai báo kernel của Software Image
+
+Ví dụ nếu kernel lấy từ `cmsh` tại bước 2 là `6.8.0-149-generic`.
+
+```bash
+KVER=6.8.0-149-generic
+```
+
+Kiểm tra kernel headers.
+
+```bash
+ls -ld /lib/modules/$KVER/build
+
+ls -l /usr/src/ | grep "$KVER"
+
+dpkg -l | grep linux-headers
+```
+
+Nếu thiếu headers, cần cài bổ sung từ repository hoặc bộ cài offline tương ứng.
+
+```bash
+apt install linux-headers-$KVER dkms build-essential
+```
+
+**Không sử dụng `uname -r` để xác định kernel trong chroot**, vì kết quả là kernel đang chạy của Headnode. NVIDIA cũng lưu ý vấn đề này trong tài liệu BCM 11. [docs.nvidia.com](https://docs.nvidia.com/base-command-manager/manuals/11/admin-manual.pdf?utm_source=chatgpt.com#page=529)
+
+---
+
+## 4. Cài đặt NVIDIA và CUDA Local Repository
+
+```bash
+cd /opt/nvidia-install
+```
+
+### 4.1. Cài NVIDIA Driver Repository
+
+```bash
+dpkg -i ./nvidia-driver-local-repo-ubuntu2404-620.70.10*.deb
+```
+
+```bash
+cp /var/nvidia-driver-local-repo-ubuntu2404-620.70.10/*keyring.gpg \
+    /usr/share/keyrings/
+```
+
+### 4.2. Cài CUDA Repository
+
+```bash
+dpkg -i ./cuda-repo-ubuntu2404-13-5-local_13.5.1*.deb
+```
+
+```bash
+cp /var/cuda-repo-ubuntu2404-13-5-local/*keyring.gpg \
+    /usr/share/keyrings/
+```
+
+### 4.3. Update repository
+
+```bash
+apt update
+```
+
+Kiểm tra.
+
+```bash
+apt-cache policy nvidia-driver-open
+
+apt-cache policy cuda-toolkit-13-5
+
+apt-cache policy nvidia-fabricmanager
+```
+
+Trong môi trường airgap, các repository Internet có thể báo timeout như log cũ. Cần bảo đảm APT đọc được hai local repository và có đủ dependency trước khi tiếp tục.
+
+---
+
+## 5. Thay đổi NVIDIA Driver Pinning
+
+Trong log trước, DGX đang sử dụng `nvidia-driver-pinning-580`, cần chuyển sang phiên bản 620.
+
+Kiểm tra.
+
+```bash
+dpkg -l | grep nvidia-driver-pinning
+```
+
+Cài đặt.
+
+```bash
+apt install nvidia-driver-pinning-620.70.10
+```
+
+APT sẽ đề xuất gỡ `nvidia-driver-pinning-580`.
+
+Kiểm tra lại.
+
+```bash
+dpkg -l | grep nvidia-driver-pinning
+```
+
+```bash
+apt-cache policy nvidia-driver-open cuda-toolkit-13-5
+```
+
+Kết quả mong muốn.
+
+```text
+nvidia-driver-open
+Candidate: 620.70.10-1ubuntu1
+
+cuda-toolkit-13-5
+Candidate: 13.5.1-1
+```
+
+---
+
+## 6. Nâng cấp NVIDIA Driver 620.70.10
+
+### 6.1. Chạy dry-run trước
+
+```bash
+apt install --dry-run \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+Tham số `"*nvidia*580*-"` được sử dụng trong lần cài trước để gỡ các package driver 580 gây xung đột với driver 620.
+
+Kiểm tra kỹ danh sách package bị remove, đặc biệt nếu có các package BCM, DOCA, OFED, DCGM hoặc DGX OS ngoài dự kiến thì dừng lại.
+
+### 6.2. Cài đặt driver
+
+```bash
+apt install \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+### 6.3. Xử lý lỗi overwrite nếu gặp như lần trước
+
+Trong log DGX05 đã gặp lỗi.
+
+```text
+trying to overwrite
+/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1
+
+which is also in package
+libnvidia-cfg1-580
+```
+
+Nếu gặp đúng lỗi này và đã xác nhận package 580 đang được thay thế, chạy lại lệnh đã sử dụng thành công trong log.
+
+```bash
+apt install \
+    -o Dpkg::Options::=--force-overwrite \
+    --allow-downgrades \
+    nvidia-driver-open=620.70.10-1ubuntu1 \
+    nvidia-modprobe \
+    libnvidia-nscq \
+    nvidia-fabricmanager \
+    nvlsm \
+    libnvsdm \
+    "*nvidia*580*-"
+```
+
+Chỉ sử dụng `--force-overwrite` cho trường hợp xung đột đã xác định.
+
+Sau đó chạy.
+
+```bash
+dpkg --configure -a
+
+dpkg --audit
+
+apt-get check
+```
+
+### 6.4. Enable NVIDIA Fabric Manager
+
+```bash
+systemctl enable nvidia-fabricmanager
+```
+
+Kiểm tra.
+
+```bash
+systemctl is-enabled nvidia-fabricmanager
+```
+
+Kết quả mong muốn.
+
+```text
+enabled
+```
+
+Trong chroot chỉ cần enable service để tự khởi động khi compute node boot.
+
+---
+
+## 7. Cài đặt CUDA 13.5.1
+
+Trong log trước, anh đã cài riêng CUDA Compiler, Libraries và Development Libraries để giảm các dependency không cần thiết.
+
+### 7.1. Cài CUDA
+
+```bash
+apt install --no-install-recommends \
+    cuda-compiler-13-5=13.5.1-1 \
+    cuda-libraries-13-5=13.5.1-1 \
+    cuda-libraries-dev-13-5=13.5.1-1
+```
+
+| Package | Chức năng |
+|---|---|
+| cuda-compiler-13-5 | NVCC và bộ công cụ biên dịch |
+| cuda-libraries-13-5 | CUDA runtime, cuBLAS và các thư viện tính toán |
+| cuda-libraries-dev-13-5 | Header và thư viện phục vụ development |
+
+### 7.2. Thiết lập CUDA mặc định
+
+```bash
+update-alternatives --list cuda
+```
+
+```bash
+update-alternatives --set cuda /usr/local/cuda-13.5
+```
+
+Kiểm tra.
+
+```bash
+readlink -f /usr/local/cuda
+```
+
+Kết quả.
+
+```text
+/usr/local/cuda-13.5
+```
+
+### 7.3. Thiết lập biến môi trường
+
+```bash
+cat > /etc/profile.d/cuda.sh <<'EOF'
+export CUDA_HOME=/usr/local/cuda-13.5
+export PATH="${CUDA_HOME}/bin:${PATH}"
+EOF
+```
+
+```bash
+chmod 644 /etc/profile.d/cuda.sh
+
+source /etc/profile.d/cuda.sh
+
+ldconfig
+```
+
+Kiểm tra.
+
+```bash
+nvcc --version
+```
+
+Kết quả theo log đã thực hiện.
+
+```text
+Cuda compilation tools, release 13.5, V13.5.79
+```
+
+---
+
+## 8. Build NVIDIA DKMS cho kernel của Software Image
+
+**Đây là bước đặc biệt quan trọng khi thực hiện qua BCM.**
+
+Kiểm tra biến kernel đã khai báo tại bước 3.
+
+```bash
+echo "$KVER"
+
+dkms status
+```
+
+Build DKMS cho đúng kernel.
+
+```bash
+dkms autoinstall -k "$KVER"
+```
+
+Nếu NVIDIA chưa được cài đặt cho kernel tương ứng, chạy.
+
+```bash
+dkms install \
+    -m nvidia \
+    -v 620.70.10 \
+    -k "$KVER"
+```
+
+Cập nhật module dependencies.
+
+```bash
+depmod -a "$KVER"
+```
+
+Kiểm tra.
+
+```bash
+dkms status | grep nvidia
+```
+
+```bash
+modinfo -k "$KVER" -F version nvidia
+```
+
+```bash
+modinfo -k "$KVER" -F filename nvidia
+```
+
+```bash
+modinfo -k "$KVER" -F version nvidia_peermem
+```
+
+Kết quả driver mong muốn.
+
+```text
+nvidia/620.70.10, 6.8.0-149-generic, x86_64: installed
+```
+
+```text
+620.70.10
+```
+
+Nếu hệ thống đang sử dụng GPUDirect Storage, kiểm tra thêm.
+
+```bash
+dkms status | grep nvidia-fs
+```
+
+---
+
+## 9. Kiểm tra tổng thể bên trong Software Image
+
+Copy nguyên block sau.
+
+```bash
+echo "========== OS =========="
+cat /etc/os-release | head -5
+
+echo "========== TARGET KERNEL =========="
+echo "$KVER"
+
+echo "========== NVIDIA DRIVER =========="
+modinfo -k "$KVER" -F version nvidia
+
+echo "========== NVIDIA DKMS =========="
+dkms status | grep nvidia
+
+echo "========== NVIDIA PACKAGES =========="
+dpkg -l | grep -E 'nvidia-driver|nvidia-dkms|fabricmanager|nvlsm|libnvsdm'
+
+echo "========== FABRIC MANAGER =========="
+systemctl is-enabled nvidia-fabricmanager
+
+echo "========== CUDA =========="
+readlink -f /usr/local/cuda
+/usr/local/cuda/bin/nvcc --version
+
+echo "========== CUDA PACKAGES =========="
+dpkg -l | grep -E 'cuda-compiler|cuda-libraries'
+
+echo "========== PEERMEM =========="
+modinfo -k "$KVER" -F filename nvidia_peermem
+
+echo "========== PACKAGE AUDIT =========="
+dpkg --audit
+apt-get check
+```
+
+Nếu tất cả đều OK, thoát khỏi chroot.
+
+```bash
+exit
+```
+
+**Không chạy các lệnh sau bên trong chroot:**
+
+- `reboot`
+- `nvidia-smi` để đánh giá driver của image
+- `modprobe nvidia`
+- `systemctl restart nvidia-fabricmanager`
+- `dcgmi diag`
+
+Các lệnh liên quan đến phần cứng và kernel đang chạy cần thực hiện trên DGX sau khi provision.
+
+---
+
+## 10. Tạo lại Ramdisk trên BCM Headnode
+
+Sau khi thoát khỏi chroot.
+
+```bash
+cmsh
+```
+
+```bash
+softwareimage
+use dgx-image-620
+get kernelversion
+createramdisk
+```
+
+Hoặc chạy trực tiếp.
+
+```bash
+cmsh -c "softwareimage; use dgx-image-620; createramdisk"
+```
+
+Chờ quá trình tạo ramdisk hoàn tất và kiểm tra trạng thái image.
+
+```bash
+cmsh -c "softwareimage; use dgx-image-620; show"
+```
+
+BCM sử dụng extended ramdisk riêng, vì vậy việc package tự chạy `update-initramfs` trong chroot chưa thay thế được bước `createramdisk` của BCM. [docs.nvidia.com](https://docs.nvidia.com/base-command-manager/manuals/11/admin-manual.pdf?utm_source=chatgpt.com#page=529)
+
+---
+
+## 11. Triển khai thử nghiệm trên một DGX
+
+Khuyến nghị thử nghiệm trước trên DGX05.
+
+Kiểm tra cấu hình hiện tại.
+
+```bash
+cmsh -c "device; use dgx05; get softwareimage; get installmode"
+```
+
+Gán image mới cho DGX05.
+
+```bash
+cmsh
+```
+
+```bash
+device
+use dgx05
+set softwareimage dgx-image-620
+commit
+```
+
+Kiểm tra lại.
+
+```bash
+cmsh -c "device; use dgx05; get softwareimage"
+```
+
+Sau đó thực hiện drain workload nếu có và reboot node qua PXE để BCM provision image mới.
+
+**Không tự động chuyển sang `FULL`**, đặc biệt với các node đang lưu model trên `/raid/model`. Cần kiểm tra `disksetup`, `installmode` và chính sách đồng bộ image trước khi reboot để tránh ảnh hưởng dữ liệu local.
+
+---
+
+## 12. Kiểm tra trên DGX sau khi boot
+
+SSH vào DGX và chạy.
+
+```bash
+echo "========== KERNEL =========="
+uname -r
+
+echo "========== DRIVER =========="
+nvidia-smi
+
+echo "========== GPU COUNT =========="
+nvidia-smi -L
+
+echo "========== DKMS =========="
+dkms status | grep nvidia
+
+echo "========== CUDA =========="
+nvcc --version
+
+echo "========== CUDA PATH =========="
+readlink -f /usr/local/cuda
+
+echo "========== FABRIC MANAGER =========="
+systemctl is-active nvidia-fabricmanager
+nv-fabricmanager -v
+
+echo "========== NVLINK =========="
+nvidia-smi nvlink -s
+
+echo "========== RDMA =========="
+ibdev2netdev
+
+echo "========== PEERMEM =========="
+lsmod | grep nvidia_peermem
+
+echo "========== DCGM =========="
+dcgmi discovery -l
+
+echo "========== GPU ERROR =========="
+dmesg -T | grep -Ei 'NVRM: Xid|SXid'
+```
+
+### 12.1. Test CUDA nhận đủ 8 GPU
+
+```bash
+cat > /tmp/test_cuda.cu <<'EOF'
+#include <stdio.h>
+#include <cuda_runtime.h>
+
+int main()
+{
+    int count = 0;
+    cudaError_t err = cudaGetDeviceCount(&count);
+
+    if (err != cudaSuccess)
+    {
+        printf("CUDA Error: %s\n", cudaGetErrorString(err));
+        return 1;
+    }
+
+    printf("Total GPUs: %d\n", count);
+
+    for (int i = 0; i < count; i++)
+    {
+        cudaDeviceProp prop;
+        err = cudaGetDeviceProperties(&prop, i);
+
+        if (err != cudaSuccess)
+        {
+            printf("GPU %d error: %s\n", i,
+                   cudaGetErrorString(err));
+            return 1;
+        }
+
+        printf("GPU %d: %s - %.2f GiB\n",
+               i, prop.name,
+               prop.totalGlobalMem / 1073741824.0);
+    }
+
+    return count == 8 ? 0 : 1;
+}
+EOF
+```
+
+```bash
+nvcc -arch=native /tmp/test_cuda.cu -o /tmp/test_cuda
+```
+
+```bash
+/tmp/test_cuda
+```
+
+Kết quả mong muốn tương ứng với log DGX05.
+
+```text
+Total GPUs: 8
+GPU 0: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 1: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 2: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 3: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 4: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 5: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 6: NVIDIA B300 SXM6 AC - 267.70 GiB
+GPU 7: NVIDIA B300 SXM6 AC - 267.70 GiB
+```
+
+### 12.2. Test DCGM
+
+Khi node không có workload sử dụng GPU.
+
+```bash
+dcgmi diag -r 2
+```
+
+```bash
+dcgmi diag -r 3
+```
+
+---
+
+## 13. Checklist trước khi triển khai toàn bộ cluster
+
+| Hạng mục | Kết quả yêu cầu |
+|---|---|
+| NVIDIA Driver | 620.70.10 |
+| NVIDIA DKMS | Installed đúng kernel |
+| CUDA | 13.5 |
+| NVCC | V13.5.79 |
+| GPU Detection | 8/8 |
+| GPU Memory | Khoảng 267.70 GiB/GPU |
+| Fabric Manager | Active |
+| NVLink | Hoạt động bình thường |
+| IB/RDMA | Các port sử dụng ở trạng thái Active |
+| GPUDirect RDMA | Kiểm tra theo cấu hình DMA-BUF hoặc PeerMem |
+| DCGM Diagnostic Level 2 | PASS |
+| DCGM Diagnostic Level 3 | PASS |
+| Xid/SXid | Không phát sinh lỗi |
+| NCCL | Test lại single-node và multi-node |
+| BCM Ramdisk | Tạo thành công |
+
+---
+
+## 14. Rollback nếu gặp lỗi
+
+Do đã clone image trước khi nâng cấp, chỉ cần gán lại image cũ.
+
+```bash
+cmsh -c "device; use dgx05; set softwareimage dgx-image; commit"
+```
+
+Sau đó thực hiện provision lại theo chính sách cài đặt của node.
+
+---
+
+**Đối với hệ thống BCM 11 của anh**, mình khuyến nghị giữ hai image độc lập.
+
+| Software Image | Mục đích |
+|---|---|
+| `dgx-image` | Driver 580 hiện tại, dự phòng rollback |
+| `dgx-image-620` | Driver 620.70.10 + CUDA 13.5.1 |
+
+Giữ nguyên kernel, DOCA, OFED và các cấu hình hiện tại trong lần nâng cấp này. Sau khi một node vượt qua DCGM, NCCL và kiểm tra RDMA mới chuyển các node còn lại sang image mới.
+
+Quy trình driver và CUDA phía trên bám theo ba file log đã thành công. Phần tích hợp vào BCM, DKMS theo kernel image và ramdisk là các bước bổ sung, chưa được kiểm chứng trực tiếp trên Software Image của anh.
