@@ -1,0 +1,150 @@
+root@hl3-dgx-b300-02f:~# bash a.txt
+===== SECURE BOOT =====
+SecureBoot disabled
+===== GRUB CONFIG =====
+total 180K
+drwxr-xr-x   2 root root 4.0K Dec 14 13:54 .
+drwxr-xr-x 178 root root  12K Dec 29 15:42 ..
+-rwxr-xr-x   1 root root  11K Mar 17  2025 00_header
+-rwxr-xr-x   1 root root 6.2K Mar 17  2025 05_debian_theme
+-rw-r--r--   1 root root  18K Mar 17  2025 10_linux
+-rw-r--r--   1 root root  19K Aug 14 04:11 10_linux_cm
+-rwxr-xr-x   1 root root  43K Mar 17  2025 10_linux_zfs
+-rwxr-xr-x   1 root root  15K Mar 17  2025 20_linux_xen
+-rwxr-xr-x   1 root root  786 Mar 17  2025 25_bli
+-rwxr-xr-x   1 root root  13K Mar 17  2025 30_os-prober
+-rwxr-xr-x   1 root root 1.2K Mar 17  2025 30_uefi-firmware
+-rwxr-xr-x   1 root root  722 Feb 10  2026 35_fwupd
+-rwxr-xr-x   1 root root  214 Mar 17  2025 40_custom
+-rwxr-xr-x   1 root root  215 Mar 17  2025 41_custom
+-rwxr-xr-x   1 root root  697 Aug 14 04:11 50_pxe
+-rw-r--r--   1 root root  483 Mar 17  2025 README
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+# For full documentation of the options in this file, see:
+#   info -f grub -n 'Simple configuration'
+
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=10
+GRUB_DISTRIBUTOR=`( . /etc/os-release; echo ${NAME:-Ubuntu} ) 2>/dev/null || echo Ubuntu`
+GRUB_CMDLINE_LINUX_DEFAULT=""
+GRUB_CMDLINE_LINUX="biosdevname=0"
+
+# If your computer has multiple operating systems installed, then you
+# probably want to run os-prober. However, if your computer is a host
+# for guest OSes installed via LVM or raw disk devices, running
+# os-prober can cause damage to those guest OSes as it mounts
+# filesystems to look for things.
+#GRUB_DISABLE_OS_PROBER=false
+
+# Uncomment to enable BadRAM filtering, modify to suit your needs
+# This works with Linux (no patch required) and with any kernel that obtains
+# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
+#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+
+# Uncomment to disable graphical terminal
+#GRUB_TERMINAL=console
+
+# The resolution used on graphical terminal
+# note that you can use only modes which your graphic card supports via VBE
+# you can see them in real GRUB with the command `vbeinfo'
+#GRUB_GFXMODE=640x480
+
+# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
+#GRUB_DISABLE_LINUX_UUID=true
+
+# Uncomment to disable generation of recovery mode menu entries
+#GRUB_DISABLE_RECOVERY="true"
+
+# Uncomment to get a beep at grub start
+#GRUB_INIT_TUNE="480 440 1"
+
+GRUB_GFXMODE="1024x768,800x600,auto"
+GRUB_BACKGROUND="/boot/grub/bcm.png"
+===== BCM GRUB =====
+#! /bin/sh
+set -e
+
+# grub-mkconfig helper script.
+#
+
+pxe_image="/boot/ipxe.lkrn"
+if grep -q 'cmopenstack=' /proc/cmdline; then
+  pxe_image="/boot/ipxe.openstack.lkrn"
+fi
+prefix="/usr"
+exec_prefix="/usr"
+datarootdir="/usr/share"
+
+. "/usr/share/grub/grub-mkconfig_lib"
+
+export TEXTDOMAIN=grub
+export TEXTDOMAINDIR="${datarootdir}/locale"
+
+prepare_boot_cache="$(prepare_grub_to_access_device ${GRUB_DEVICE_BOOT} | sed -e "s/^/\t/")"
+
+if test -e "$pxe_image" ; then
+  IPXEPATH=$( make_system_path_relative_to_its_root "$pxe_image" )
+  echo "Found iPXE image: $pxe_image" >&2
+  cat << EOF
+menuentry "Network boot (iPXE)" --users "" --class network {
+${prepare_boot_cache}
+  linux16 $IPXEPATH
+}
+EOF
+fi
+
+===== EFI FILES =====
+total 4.7M
+drwxr-xr-x   3 root root 4.0K Mar 24  2026 .
+drwxr-xr-x 104 root root  12K Dec 17 11:45 ..
+-rw-r--r--   1 root root  108 Apr  4  2024 BOOTX64.CSV
+-rw-r--r--   1 root root  87K Apr  4  2024 fbx64.efi
+-rwxr-xr-x   1 root root 1.6K Jan 24  2024 is-not-revoked
+-rw-r--r--   1 root root 837K Apr  4  2024 mmx64.efi
+drwxr-xr-x   2 root root 4.0K Mar 24  2026 mok
+-rw-r--r--   1 root root 935K Apr  4  2024 shimx64.efi
+-rw-r--r--   1 root root 946K Apr  4  2024 shimx64.efi.dualsigned
+lrwxrwxrwx   1 root root   36 Apr  4  2024 shimx64.efi.signed -> /etc/alternatives/shimx64.efi.signed
+-rw-r--r--   1 root root 945K Apr  4  2024 shimx64.efi.signed.latest
+-rw-r--r--   1 root root 934K Apr  4  2024 shimx64.efi.signed.previous
+total 6.9M
+drwxr-xr-x 2 root root 4.0K Mar 24  2026 .
+drwxr-xr-x 5 root root 4.0K Dec 14 13:47 ..
+-rw-r--r-- 1 root root 2.3M Mar 28  2025 gcdx64.efi.signed
+-rw-r--r-- 1 root root 2.3M Mar 28  2025 grubnetx64.efi.signed
+-rw-r--r-- 1 root root 2.6M Mar 28  2025 grubx64.efi.signed
+-rw-r--r-- 1 root root   16 Mar 28  2025 version
+===== RAID STATUS =====
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10]
+md2 : active raid0 nvme0n1p1[0] nvme8n1p1[7] nvme7n1p1[6] nvme4n1p1[5] nvme6n1p1[4] nvme2n1p1[3] nvme9n1p1[2] nvme1n1p1[1]
+      30004822016 blocks super 1.2 64k chunks
+
+md1 : active raid1 nvme5n1p3[0] nvme3n1p3[1]
+      1870940160 blocks super 1.2 [2/2] [UU]
+      [=====>...............]  resync = 28.5% (534506112/1870940160) finish=111.3min speed=200039K/sec
+      bitmap: 12/14 pages [48KB], 65536KB chunk
+
+md0 : active raid1 nvme5n1p2[0] nvme3n1p2[1]
+      4194240 blocks [2/2] [UU]
+
+unused devices: <none>
+===== INITRAMFS =====
+usr/lib/modules/6.8.0-149-generic/kernel/drivers/md/raid1.ko.zst
+usr/lib/modules/6.8.0-149-generic/kernel/drivers/nvme/host/nvme.ko.zst
+etc/mdadm
+etc/mdadm/mdadm.conf
+etc/modprobe.d/mdadm.conf
+scripts/local-block/mdadm
+scripts/local-bottom/mdadm
+usr/sbin/mdadm
+===== CURRENT KERNEL =====
+6.8.0-149-generic
+BOOT_IMAGE=images/dgx-image-standalone/vmlinuz initrd=images/dgx-image-standalone/initrd  rd.driver.blacklist=nouveau iommu=pt console=tty0 ip=10.64.106.24:10.64.106.101:10.64.106.100:255.255.255.0 BOOTIF=01-4c-bb-47-c5-35-70
+===== GRUB PROBE =====
+9ac13d62-8f29-4989-b5e8-45dbe939e7d4
+e9049c51-ebd1-4723-beed-06e7b35ead52
+diskfilter
+mdraid09
+root@hl3-dgx-b300-02f:~#
