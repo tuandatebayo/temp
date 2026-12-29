@@ -1,148 +1,85 @@
-Vậy thì phải tách riêng **Control Plane và Data Plane**:
+Dùng tạm **Internal Network 10.64.105.31** luôn đi anh. Trước đây anh đã test `iperf3` đạt khoảng 188 Gbps trên mạng này, đủ nhanh để copy model Kimi.
 
-- **SSH/Internal Network:** `10.64.105.31` để điều khiển node đích.
-- **InfiniBand:** `10.65.1.19` đến `10.65.8.19` để truyền dữ liệu model.
+IB có thể xử lý sau, chưa cần thay đổi cấu hình BCM hay SR-IOV.
 
-`rsync` thông thường qua SSH sẽ truyền dữ liệu trên chính kết nối SSH. Do đó, trường hợp này nên sử dụng **rsync daemon qua IPoIB**, khởi tạo daemon bằng SSH qua Internal Network.
+## 1. Copy song song 16 luồng qua Internal Network
 
-SSH qua Internal Network, dữ liệu truyền trực tiếp qua 8 rail IB, không qua SSH.
-
-## **1. Khởi tạo rsync daemon trên DGX01**
-
-Chạy trên **DGX07**. Đoạn lệnh sẽ tự SSH qua `10.64.105.31` để tạo daemon lắng nghe trên 8 IP InfiniBand, port `18730`.
+Chạy trên DGX07:
 
 ```bash
-PASS=$(openssl rand -hex 24)
-PWFILE=$(mktemp)
-printf '%s\n' "$PASS" > "$PWFILE"
-
-ALLOW=$(for i in {1..8}; do
-    ip route get 10.65.$i.19
-done | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' \
-    | sort -u | xargs)
-
-echo "Allowed source IPs: $ALLOW"
-
-ssh root@10.64.105.31 "bash -s -- '$ALLOW' '$PASS'" <<'EOF'
-set -e
-
-mkdir -p /raid/models/kimi
-mkdir -m 700 /run/kimi-rsync
-
-printf 'transfer:%s\n' "$2" > /run/kimi-rsync/secrets
-chmod 600 /run/kimi-rsync/secrets
-
-cat > /run/kimi-rsync/rsyncd.conf <<CONF
-uid = root
-gid = root
-use chroot = yes
-max connections = 16
-
-[kimi]
-    path = /raid/models/kimi
-    read only = no
-    auth users = transfer
-    secrets file = /run/kimi-rsync/secrets
-    hosts allow = $1
-    hosts deny = *
-CONF
-
-for rail in {1..8}; do
-    nohup rsync --daemon --no-detach \
-        --address=10.65.${rail}.19 \
-        --port=18730 \
-        --config=/run/kimi-rsync/rsyncd.conf \
-        > /run/kimi-rsync/rail${rail}.log 2>&1 \
-        < /dev/null &
-
-    echo $! > /run/kimi-rsync/rail${rail}.pid
-done
-
-sleep 2
-ss -lntp | grep 18730
-EOF
+ssh root@10.64.105.31 'df -h /raid && mkdir -p /raid/models/kimi'
 ```
 
-## **2. Copy đồng thời qua 8 rail IB**
-
-Tiếp tục chạy trên DGX07, trong cùng phiên terminal:
-
 ```bash
-cd /raid/models/kimi
+cd /raid/models/kimi || exit 1
 
-mkdir -p /tmp/kimi-copy
+mkdir -p /tmp/kimi-internal
 
-pids=()
-
-for rail in {1..8}; do
+for i in {1..16}; do
     (
-        set -o pipefail
-        seq "$rail" 8 96 | \
+        seq "$i" 16 96 | \
         awk '{printf "model-%05d-of-000096.safetensors\n", $1}' | \
-        rsync -ah --numeric-ids \
+        rsync -ah \
             --partial-dir=.rsync-partial \
             --info=progress2 \
-            --password-file="$PWFILE" \
             --files-from=- \
-            ./ \
-            rsync://transfer@10.65.${rail}.19:18730/kimi/
-    ) > /tmp/kimi-copy/rail${rail}.log 2>&1 &
-
-    pids+=("$!")
+            -e "ssh -T -o Compression=no -c aes128-gcm@openssh.com" \
+            ./ root@10.64.105.31:/raid/models/kimi/
+    ) > /tmp/kimi-internal/thread${i}.log 2>&1 &
 done
 
-failed=0
-for pid in "${pids[@]}"; do
-    wait "$pid" || failed=1
-done
+wait
 
-if [ "$failed" -eq 0 ]; then
-    echo "COPY DONE"
-else
-    echo "COPY FAILED - CHECK LOGS"
-fi
-```
-
-## **3. Đồng bộ toàn bộ file còn lại**
-
-```bash
-rsync -avhP --numeric-ids \
-    --password-file="$PWFILE" \
+rsync -avhP \
+    -e "ssh -T -o Compression=no" \
     /raid/models/kimi/ \
-    rsync://transfer@10.65.1.19:18730/kimi/
+    root@10.64.105.31:/raid/models/kimi/
 ```
 
-## **4. Theo dõi tốc độ**
+Lệnh trên sẽ:
+- Chạy 16 luồng song song, mỗi luồng 6 shard.
+- Không nén dữ liệu.
+- Đồng bộ lại toàn bộ thư mục sau khi hoàn thành, bao gồm config, tokenizer, assets và các shard còn thiếu.
+- Không cần rsync daemon.
 
-Mở terminal khác:
+Giả định DGX07 đã SSH không cần nhập mật khẩu sang DGX01.
+
+## 2. Theo dõi tốc độ tổng
+
+Mở terminal khác trên DGX07:
 
 ```bash
-tail -f /tmp/kimi-copy/rail*.log
+sar -n DEV 1 | grep --line-buffered bond0
+```
+
+Hoặc:
+
+```bash
+iostat -xm 1
+```
+
+Xem tiến độ từng luồng:
+
+```bash
+tail -f /tmp/kimi-internal/thread*.log
+```
+
+## 3. Về vấn đề InfiniBand
+
+Việc thiết lập IPoIB thường khá đơn giản nếu các port đã Active, cùng fabric và P_Key phù hợp.
+
+Anh chạy thêm hai lệnh này trên DGX07 khi đang copy:
+
+```bash
+ip -br addr | grep ibp
 ```
 
 ```bash
-sar -n DEV 1
+ip route | grep 10.65
 ```
 
-## **5. Dừng daemon sau khi hoàn thành**
+Tôi muốn kiểm tra đặc biệt **subnet mask của 8 rail IB**, vì nếu cả 8 interface đang dùng chung `/16` thay vì các subnet `/24` riêng biệt thì có khả năng Linux chọn sai interface khi truyền dữ liệu.
 
-```bash
-ssh root@10.64.105.31 '
-    for f in /run/kimi-rsync/*.pid; do
-        kill "$(cat "$f")"
-    done
-    rm -rf /run/kimi-rsync
-'
+Ngoài ra, nhớ dừng rsync daemon tạm thời đã tạo ở bước trước trên DGX01 nếu nó vẫn đang chạy.
 
-rm -f "$PWFILE"
-```
-
-**Ưu điểm của phương án này:**
-
-- SSH chỉ sử dụng Internal Network.
-- 96 shard được truyền song song qua 8 rail IB.
-- Không tốn CPU mã hóa dữ liệu truyền qua SSH.
-- Hỗ trợ tiếp tục copy khi gián đoạn.
-- Không cần cài đặt thêm phần mềm nếu đã có `rsync`.
-
-Lưu ý: Phương án này sử dụng TCP/IP qua InfiniBand (IPoIB), không phải native RDMA. Dữ liệu truyền không được mã hóa, vì vậy chỉ nên sử dụng trên fabric IB nội bộ tin cậy. Daemon được giới hạn theo IP nguồn và có mật khẩu xác thực tạm thời.
+**Trước mắt cứ copy qua Internal Network, không cần đợi sửa IB.**
