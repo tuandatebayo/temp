@@ -1,150 +1,228 @@
-root@hl3-dgx-b300-02f:~# bash a.txt
-===== SECURE BOOT =====
-SecureBoot disabled
-===== GRUB CONFIG =====
-total 180K
-drwxr-xr-x   2 root root 4.0K Dec 14 13:54 .
-drwxr-xr-x 178 root root  12K Dec 29 15:42 ..
--rwxr-xr-x   1 root root  11K Mar 17  2025 00_header
--rwxr-xr-x   1 root root 6.2K Mar 17  2025 05_debian_theme
--rw-r--r--   1 root root  18K Mar 17  2025 10_linux
--rw-r--r--   1 root root  19K Aug 14 04:11 10_linux_cm
--rwxr-xr-x   1 root root  43K Mar 17  2025 10_linux_zfs
--rwxr-xr-x   1 root root  15K Mar 17  2025 20_linux_xen
--rwxr-xr-x   1 root root  786 Mar 17  2025 25_bli
--rwxr-xr-x   1 root root  13K Mar 17  2025 30_os-prober
--rwxr-xr-x   1 root root 1.2K Mar 17  2025 30_uefi-firmware
--rwxr-xr-x   1 root root  722 Feb 10  2026 35_fwupd
--rwxr-xr-x   1 root root  214 Mar 17  2025 40_custom
--rwxr-xr-x   1 root root  215 Mar 17  2025 41_custom
--rwxr-xr-x   1 root root  697 Aug 14 04:11 50_pxe
--rw-r--r--   1 root root  483 Mar 17  2025 README
-# If you change this file, run 'update-grub' afterwards to update
-# /boot/grub/grub.cfg.
-# For full documentation of the options in this file, see:
-#   info -f grub -n 'Simple configuration'
+Đủ thông tin rồi anh. **Node `hl3-dgx-b300-02f` có thể tiến hành cấu hình boot local trực tiếp, chưa cần cài lại OS.**
 
-GRUB_DEFAULT=0
-GRUB_TIMEOUT_STYLE=hidden
-GRUB_TIMEOUT=10
-GRUB_DISTRIBUTOR=`( . /etc/os-release; echo ${NAME:-Ubuntu} ) 2>/dev/null || echo Ubuntu`
-GRUB_CMDLINE_LINUX_DEFAULT=""
-GRUB_CMDLINE_LINUX="biosdevname=0"
+Đã xác định được các vấn đề:
 
-# If your computer has multiple operating systems installed, then you
-# probably want to run os-prober. However, if your computer is a host
-# for guest OSes installed via LVM or raw disk devices, running
-# os-prober can cause damage to those guest OSes as it mounts
-# filesystems to look for things.
-#GRUB_DISABLE_OS_PROBER=false
+- Secure Boot đã tắt.
+- Hai file `10_linux` và `10_linux_cm` đều không có quyền execute, nên GRUB không tạo menu boot Linux.
+- `50_pxe` đang được kích hoạt.
+- Initramfs Ubuntu đã có module NVMe, RAID1 và mdadm.
+- GRUB nhận diện được RAID1 `/boot` với `mdraid09`.
+- Hai phân vùng EFI đều trống.
 
-# Uncomment to enable BadRAM filtering, modify to suit your needs
-# This works with Linux (no patch required) and with any kernel that obtains
-# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
-#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+Tôi đề xuất tạo **GRUB EFI độc lập tên `DGX-LOCAL`**, giữ nguyên cấu hình GRUB của BCM để sau này có thể quay lại PXE.
 
-# Uncomment to disable graphical terminal
-#GRUB_TERMINAL=console
+## Bước 1. Backup cấu hình hiện tại
 
-# The resolution used on graphical terminal
-# note that you can use only modes which your graphic card supports via VBE
-# you can see them in real GRUB with the command `vbeinfo'
-#GRUB_GFXMODE=640x480
+Chạy trên DGX, không chạy trên Headnode.
 
-# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
-#GRUB_DISABLE_LINUX_UUID=true
+```bash
+mkdir -p /root/backup-boot-bcm
 
-# Uncomment to disable generation of recovery mode menu entries
-#GRUB_DISABLE_RECOVERY="true"
+cp -a /etc/default/grub /root/backup-boot-bcm/
+cp -a /etc/grub.d /root/backup-boot-bcm/
+cp -a /boot/grub/grub.cfg /root/backup-boot-bcm/
+cp -a /etc/fstab /root/backup-boot-bcm/
 
-# Uncomment to get a beep at grub start
-#GRUB_INIT_TUNE="480 440 1"
+efibootmgr -v > /root/backup-boot-bcm/efibootmgr.txt
+cat /proc/cmdline > /root/backup-boot-bcm/cmdline.txt
+```
 
-GRUB_GFXMODE="1024x768,800x600,auto"
-GRUB_BACKGROUND="/boot/grub/bcm.png"
-===== BCM GRUB =====
-#! /bin/sh
-set -e
+## Bước 2. Tạo cấu hình GRUB local
 
-# grub-mkconfig helper script.
-#
+Block này sử dụng đúng UUID của node `02f`.
 
-pxe_image="/boot/ipxe.lkrn"
-if grep -q 'cmopenstack=' /proc/cmdline; then
-  pxe_image="/boot/ipxe.openstack.lkrn"
-fi
-prefix="/usr"
-exec_prefix="/usr"
-datarootdir="/usr/share"
+```bash
+cat > /root/backup-boot-bcm/dgx-local.cfg <<'EOF'
+set default=0
+set timeout=5
 
-. "/usr/share/grub/grub-mkconfig_lib"
+insmod part_gpt
+insmod diskfilter
+insmod mdraid09
+insmod mdraid1x
+insmod ext2
+insmod search_fs_uuid
+insmod linux
 
-export TEXTDOMAIN=grub
-export TEXTDOMAINDIR="${datarootdir}/locale"
+menuentry "DGX B300 - Local Ubuntu 6.8.0-149" {
+    search --no-floppy --fs-uuid --set=root e9049c51-ebd1-4723-beed-06e7b35ead52
 
-prepare_boot_cache="$(prepare_grub_to_access_device ${GRUB_DEVICE_BOOT} | sed -e "s/^/\t/")"
+    linux /vmlinuz-6.8.0-149-generic root=UUID=9ac13d62-8f29-4989-b5e8-45dbe939e7d4 ro iommu=pt biosdevname=0 rd.driver.blacklist=nouveau modprobe.blacklist=nouveau console=tty0
 
-if test -e "$pxe_image" ; then
-  IPXEPATH=$( make_system_path_relative_to_its_root "$pxe_image" )
-  echo "Found iPXE image: $pxe_image" >&2
-  cat << EOF
-menuentry "Network boot (iPXE)" --users "" --class network {
-${prepare_boot_cache}
-  linux16 $IPXEPATH
+    initrd /initrd.img-6.8.0-149-generic
 }
 EOF
-fi
+```
 
-===== EFI FILES =====
-total 4.7M
-drwxr-xr-x   3 root root 4.0K Mar 24  2026 .
-drwxr-xr-x 104 root root  12K Dec 17 11:45 ..
--rw-r--r--   1 root root  108 Apr  4  2024 BOOTX64.CSV
--rw-r--r--   1 root root  87K Apr  4  2024 fbx64.efi
--rwxr-xr-x   1 root root 1.6K Jan 24  2024 is-not-revoked
--rw-r--r--   1 root root 837K Apr  4  2024 mmx64.efi
-drwxr-xr-x   2 root root 4.0K Mar 24  2026 mok
--rw-r--r--   1 root root 935K Apr  4  2024 shimx64.efi
--rw-r--r--   1 root root 946K Apr  4  2024 shimx64.efi.dualsigned
-lrwxrwxrwx   1 root root   36 Apr  4  2024 shimx64.efi.signed -> /etc/alternatives/shimx64.efi.signed
--rw-r--r--   1 root root 945K Apr  4  2024 shimx64.efi.signed.latest
--rw-r--r--   1 root root 934K Apr  4  2024 shimx64.efi.signed.previous
-total 6.9M
-drwxr-xr-x 2 root root 4.0K Mar 24  2026 .
-drwxr-xr-x 5 root root 4.0K Dec 14 13:47 ..
--rw-r--r-- 1 root root 2.3M Mar 28  2025 gcdx64.efi.signed
--rw-r--r-- 1 root root 2.3M Mar 28  2025 grubnetx64.efi.signed
--rw-r--r-- 1 root root 2.6M Mar 28  2025 grubx64.efi.signed
--rw-r--r-- 1 root root   16 Mar 28  2025 version
-===== RAID STATUS =====
-Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10]
-md2 : active raid0 nvme0n1p1[0] nvme8n1p1[7] nvme7n1p1[6] nvme4n1p1[5] nvme6n1p1[4] nvme2n1p1[3] nvme9n1p1[2] nvme1n1p1[1]
-      30004822016 blocks super 1.2 64k chunks
+Giữ nguyên `iommu=pt` của hệ thống hiện tại, sử dụng initramfs Ubuntu thay cho initramfs provisioning của BCM.
 
-md1 : active raid1 nvme5n1p3[0] nvme3n1p3[1]
-      1870940160 blocks super 1.2 [2/2] [UU]
-      [=====>...............]  resync = 28.5% (534506112/1870940160) finish=111.3min speed=200039K/sec
-      bitmap: 12/14 pages [48KB], 65536KB chunk
+## Bước 3. Tạo EFI bootloader
 
-md0 : active raid1 nvme5n1p2[0] nvme3n1p2[1]
-      4194240 blocks [2/2] [UU]
+Sử dụng `grub-mkstandalone` để đóng gói cấu hình boot riêng vào file EFI. [make a memdisk-based GRUB image](https://manpages.ubuntu.com/manpages/noble/man1/grub-mkstandalone.1.html?utm_source=chatgpt.com)
 
-unused devices: <none>
-===== INITRAMFS =====
-usr/lib/modules/6.8.0-149-generic/kernel/drivers/md/raid1.ko.zst
-usr/lib/modules/6.8.0-149-generic/kernel/drivers/nvme/host/nvme.ko.zst
-etc/mdadm
-etc/mdadm/mdadm.conf
-etc/modprobe.d/mdadm.conf
-scripts/local-block/mdadm
-scripts/local-bottom/mdadm
-usr/sbin/mdadm
-===== CURRENT KERNEL =====
-6.8.0-149-generic
-BOOT_IMAGE=images/dgx-image-standalone/vmlinuz initrd=images/dgx-image-standalone/initrd  rd.driver.blacklist=nouveau iommu=pt console=tty0 ip=10.64.106.24:10.64.106.101:10.64.106.100:255.255.255.0 BOOTIF=01-4c-bb-47-c5-35-70
-===== GRUB PROBE =====
-9ac13d62-8f29-4989-b5e8-45dbe939e7d4
-e9049c51-ebd1-4723-beed-06e7b35ead52
-diskfilter
-mdraid09
-root@hl3-dgx-b300-02f:~#
+```bash
+(
+set -e
+
+test "$(grub-probe --target=fs_uuid /)" = \
+"9ac13d62-8f29-4989-b5e8-45dbe939e7d4"
+
+test "$(grub-probe --target=fs_uuid /boot)" = \
+"e9049c51-ebd1-4723-beed-06e7b35ead52"
+
+mountpoint -q /boot/efi
+
+test "$(findmnt -n -o SOURCE /boot/efi)" = "/dev/nvme3n1p1"
+
+test -s /boot/vmlinuz-6.8.0-149-generic
+test -s /boot/initrd.img-6.8.0-149-generic
+
+grub-script-check /root/backup-boot-bcm/dgx-local.cfg
+
+grub-mkstandalone \
+  -O x86_64-efi \
+  --modules="part_gpt diskfilter mdraid09 mdraid1x ext2 search search_fs_uuid linux normal" \
+  -o /root/backup-boot-bcm/grubx64.efi \
+  "boot/grub/grub.cfg=/root/backup-boot-bcm/dgx-local.cfg"
+
+mkdir -p /boot/efi/EFI/DGX-LOCAL
+
+cp /root/backup-boot-bcm/grubx64.efi \
+   /boot/efi/EFI/DGX-LOCAL/grubx64.efi
+
+sync
+
+echo "===== CREATE EFI SUCCESS ====="
+ls -lh /boot/efi/EFI/DGX-LOCAL/
+)
+```
+
+Nếu không xuất hiện `CREATE EFI SUCCESS` thì dừng tại đây để kiểm tra lỗi.
+
+## Bước 4. Đăng ký boot entry mới
+
+```bash
+efibootmgr -C \
+  -d /dev/nvme3n1 \
+  -p 1 \
+  -L "DGX-LOCAL" \
+  -l '\EFI\DGX-LOCAL\grubx64.efi'
+```
+
+Kiểm tra:
+
+```bash
+efibootmgr
+```
+
+Kết quả dự kiến dạng:
+
+```text
+BootCurrent: 0004
+BootOrder: 0004,0005
+
+Boot0004* UEFI: PXE IPv4 Intel(R) I210
+Boot0005* UEFI: PXE IPv4 American Megatrends
+Boot0006* DGX-LOCAL
+```
+
+Sử dụng `-C` để tạo entry mới mà chưa thay đổi Boot Order hiện tại. [change the UEFI Boot Manager configuration](https://manpages.ubuntu.com/manpages/noble/man8/efibootmgr.8.html?utm_source=chatgpt.com)
+
+## Bước 5. Test boot local một lần
+
+**Chưa reboot ngay.** RAID1 của anh tại thời điểm lấy log vẫn đang resync 28,5%.
+
+Kiểm tra:
+
+```bash
+watch -n 10 cat /proc/mdstat
+```
+
+Đợi resync hoàn tất. Đồng thời đảm bảo đã drain node, mở sẵn BMC Remote Console và kiểm tra chính sách provisioning trên BCM để tránh tự cài lại nếu firmware fallback sang PXE.
+
+Giả sử entry mới là `0006`:
+
+```bash
+efibootmgr -n 0006
+```
+
+```bash
+efibootmgr
+```
+
+Phải thấy:
+
+```text
+BootNext: 0006
+BootOrder: 0004,0005
+```
+
+Sau đó mới:
+
+```bash
+reboot
+```
+
+`BootNext` chỉ áp dụng cho một lần khởi động.
+
+## Bước 6. Sau khi boot local thành công
+
+Kiểm tra:
+
+```bash
+efibootmgr
+cat /proc/cmdline
+findmnt /
+findmnt /boot
+findmnt /raid
+nvidia-smi
+ip -br a
+```
+
+Nếu thành công, kernel command line sẽ không còn các thông số provisioning:
+
+```text
+BOOT_IMAGE=images/dgx-image-standalone/vmlinuz
+initrd=images/dgx-image-standalone/initrd
+BOOTIF=...
+```
+
+Lúc đó mới chuyển local thành mặc định, sử dụng đúng mã entry thực tế:
+
+```bash
+efibootmgr -o 0006,0004,0005
+```
+
+Nếu muốn tránh hoàn toàn việc tự fallback về BCM khi local boot lỗi, chỉ đưa local vào Boot Order và kiểm tra lại thiết lập PXE trong BIOS:
+
+```bash
+efibootmgr -o 0006
+```
+
+## Bước 7. Khi muốn quay lại BCM
+
+```bash
+efibootmgr -o 0004,0005,0006
+reboot
+```
+
+## Những điểm cần lưu ý
+
+- Không cần clear MAC.
+- Không cần sửa Disk Setup.
+- Các lệnh trên không format hay thay đổi RAID0 `/raid` 27,9 TB.
+- Chưa cần tắt `cmd` trong lần thử đầu tiên.
+- `/home` và `/cm/shared` vẫn phụ thuộc NFS `gpu-share`.
+- Bootloader riêng này đang cố định kernel `6.8.0-149-generic`. Khi nâng kernel cần cập nhật lại file EFI.
+- Hiện mới cấu hình EFI trên một ổ OS. Sau khi test thành công nên bổ sung EFI trên ổ OS thứ hai để có khả năng dự phòng.
+- Chưa thể xác nhận boot local thành công cho đến khi thử reboot thực tế.
+
+**Anh cứ chạy từ bước 1 đến hết bước 4 ngay bây giờ, chưa cần đợi RAID resync để tạo EFI.** Sau đó gửi tôi output của:
+
+```bash
+efibootmgr -v
+ls -lh /boot/efi/EFI/DGX-LOCAL/
+cat /proc/mdstat
+```
+
+Tôi sẽ kiểm tra lại trước khi anh reboot.
