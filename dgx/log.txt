@@ -1,273 +1,29 @@
-root@localhost:/home/dgx05# apt install \
-    -o Dpkg::Options::=--force-overwrite \
-    --allow-downgrades \
-    nvidia-driver-open=620.70.10-1ubuntu1 \
-    nvidia-modprobe \
-    libnvidia-nscq \
-    nvidia-fabricmanager \
-    nvlsm \
-    libnvsdm \
-    "*nvidia*580*-"
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-Note, selecting 'libnvidia-common-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-fbc1-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-compute-utils-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-gpucomp-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-utils-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-nscq-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-decode-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-common-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-kernel-source-580-open' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580-server' for glob '*nvidia*580*'
-Note, selecting 'nvidia-fabricmanager-580' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-cfg1-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-firmware-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-dkms-580-open' for glob '*nvidia*580*'
-Note, selecting 'libnvidia-compute-580' for glob '*nvidia*580*'
-Note, selecting 'nvidia-driver-pinning-580' for glob '*nvidia*580*'
-Package 'libnvidia-decode-580' is not installed, so not removed
-Package 'nvidia-compute-utils-580' is not installed, so not removed
-Package 'nvidia-utils-580' is not installed, so not removed
-Package 'nvidia-firmware-580-server' is not installed, so not removed
-Package 'libnvidia-compute-580' is not installed, so not removed
-Package 'nvidia-driver-pinning-580' is not installed, so not removed
-The following packages were automatically installed and are no longer required:
-  libnvidia-egl-wayland1 libwayland-server0
-Use 'apt autoremove' to remove them.
-The following additional packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common nvidia-persistenced xserver-xorg-video-nvidia
-Suggested packages:
-  nvidia-driver-pinning-620 libdoca-sdk-telemetry-dev libnvidia-compute:i386 libnvidia-decode:i386 libnvidia-encode:i386 libnvidia-fbc1:i386 libnvidia-gl:i386
-Recommended packages:
-  switcheroo-control nvidia-settings
-The following packages will be REMOVED:
-  libnvidia-cfg1-580 libnvidia-common-580 libnvidia-fbc1-580 libnvidia-gpucomp-580 nvidia-dkms-580-open nvidia-firmware-580 nvidia-kernel-common-580
-  nvidia-kernel-source-580-open
-The following NEW packages will be installed:
-  libnvidia-cfg1 libnvidia-compute libnvidia-decode libnvidia-egl-wayland21 libnvidia-encode libnvidia-fbc1 libnvidia-fmdrv1 libnvidia-gl libnvidia-gpucomp
-  nvidia-dkms-open nvidia-driver-open nvidia-fabricmanager-direct nvidia-firmware nvidia-kernel-common xserver-xorg-video-nvidia
-The following packages will be upgraded:
-  libnvidia-nscq libnvsdm nvidia-fabricmanager nvidia-modprobe nvidia-persistenced nvlsm
-6 upgraded, 15 newly installed, 8 to remove and 4 not upgraded.
-Need to get 0 B/377 MB of archives.
-After this operation, 984 MB of additional disk space will be used.
-Do you want to continue? [Y/n] y
-Get:1 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-cfg1 620.70.10-1ubuntu1 [159 kB]
-Get:2 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-dkms-open 620.70.10-1ubuntu1 [8935 kB]
-Get:3 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-firmware 620.70.10-1ubuntu1 [62.0 MB]
-Get:4 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-modprobe 620.70.10-1ubuntu1 [15.6 kB]
-Get:5 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-kernel-common 620.70.10-1ubuntu1 [1253 kB]
-Get:6 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-decode 620.70.10-1ubuntu1 [2864 kB]
-Get:7 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gpucomp 620.70.10-1ubuntu1 [28.7 MB]
-Get:8 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-persistenced 620.70.10-1ubuntu1 [24.5 kB]
-Get:9 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-compute 620.70.10-1ubuntu1 [84.8 MB]
-Get:10 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-egl-wayland21 1.0.2-1ubuntu1 [36.7 kB]
-Get:11 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-encode 620.70.10-1ubuntu1 [116 kB]
-Get:12 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fbc1 620.70.10-1ubuntu1 [102 kB]
-Get:13 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-fmdrv1 620.70.10-1ubuntu1 [147 kB]
-Get:14 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-gl 620.70.10-1ubuntu1 [164 MB]
-Get:15 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvidia-nscq 620.70.10-1ubuntu1 [436 kB]
-Get:16 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  libnvsdm 620.70.10-1ubuntu1 [606 kB]
-Get:17 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-driver-open 620.70.10-1ubuntu1 [505 kB]
-Get:18 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager 620-1 [11.2 kB]
-Get:19 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvidia-fabricmanager-direct 2.0.0.rel106-1 [10.1 MB]
-Get:20 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  nvlsm 2025.12.211-1 [10.7 MB]
-Get:21 file:/var/nvidia-driver-local-repo-ubuntu2404-620.70.10  xserver-xorg-video-nvidia 620.70.10-1ubuntu1 [1398 kB]
-(Reading database ... 112322 files and directories currently installed.)
-Preparing to unpack .../libnvidia-cfg1_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
-dpkg: warning: overriding problem because --force enabled:
-dpkg: warning: trying to overwrite '/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.1', which is also in package libnvidia-cfg1-580:amd64 580.126.20-1ubuntu1
-(Reading database ... 112326 files and directories currently installed.)
-Removing libnvidia-common-580 (580.126.20-1ubuntu1) ...
-Removing libnvidia-fbc1-580:amd64 (580.126.20-1ubuntu1) ...
-Removing libnvidia-gpucomp-580:amd64 (580.126.20-1ubuntu1) ...
-dpkg: nvidia-dkms-580-open: dependency problems, but removing anyway as you requested:
- nvidia-fs-dkms depends on nvidia-prebuilt-kernel | nvidia-dkms-kernel | nvidia-kernel-dkms | nvidia-kernel-open-dkms; however:
-  Package nvidia-prebuilt-kernel is not installed.
-  Package nvidia-dkms-kernel is not installed.
-  Package nvidia-dkms-580-open which provides nvidia-dkms-kernel is to be removed.
-  Package nvidia-kernel-dkms is not installed.
-  Package nvidia-kernel-open-dkms is not installed.
+echo "===== SECURE BOOT ====="
+mokutil --sb-state
 
-Removing nvidia-dkms-580-open (580.126.20-1ubuntu1) ...
-Removing all DKMS Modules
-Done.
-INFO:Disable nvidia
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/lenovo_thinkpad
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/dell_latitude
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/put_your_quirks_here
-update-initramfs: deferring update (trigger activated)
-dpkg: libnvidia-cfg1-580:amd64: dependency problems, but removing anyway as you requested:
- nvidia-persistenced depends on libnvidia-cfg1; however:
-  Package libnvidia-cfg1:amd64 is not configured yet.
-  Package libnvidia-cfg1-580:amd64 which provides libnvidia-cfg1 is to be removed.
+echo "===== GRUB CONFIG ====="
+ls -lah /etc/grub.d/
+cat /etc/default/grub
 
-Removing libnvidia-cfg1-580:amd64 (580.126.20-1ubuntu1) ...
-Selecting previously unselected package nvidia-dkms-open.
-(Reading database ... 112303 files and directories currently installed.)
-Preparing to unpack .../nvidia-dkms-open_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-dkms-open (620.70.10-1ubuntu1) ...
-dpkg: nvidia-kernel-common-580: dependency problems, but removing anyway as you requested:
- nvidia-dkms-open depends on nvidia-kernel-common (= 620.70.10-1ubuntu1); however:
-  Package nvidia-kernel-common is not installed.
-  Package nvidia-kernel-common-580 which provides nvidia-kernel-common is to be removed.
+echo "===== BCM GRUB ====="
+cat /etc/grub.d/50_pxe
 
-(Reading database ... 112801 files and directories currently installed.)
-Removing nvidia-kernel-common-580 (580.126.20-1ubuntu1) ...
-update-initramfs: deferring update (trigger activated)
-Removing nvidia-firmware-580 (580.126.20-1ubuntu1) ...
-Selecting previously unselected package nvidia-firmware.
-(Reading database ... 112778 files and directories currently installed.)
-Preparing to unpack .../nvidia-firmware_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-firmware (620.70.10-1ubuntu1) ...
-Preparing to unpack .../nvidia-modprobe_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-modprobe (620.70.10-1ubuntu1) over (580.126.20-1ubuntu1) ...
-Selecting previously unselected package nvidia-kernel-common.
-Preparing to unpack .../nvidia-kernel-common_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-kernel-common (620.70.10-1ubuntu1) ...
-(Reading database ... 112801 files and directories currently installed.)
-Removing nvidia-kernel-source-580-open (580.126.20-1ubuntu1) ...
-Selecting previously unselected package libnvidia-decode:amd64.
-(Reading database ... 112300 files and directories currently installed.)
-Preparing to unpack .../00-libnvidia-decode_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-decode:amd64 (620.70.10-1ubuntu1) ...
-Selecting previously unselected package libnvidia-gpucomp:amd64.
-Preparing to unpack .../01-libnvidia-gpucomp_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-gpucomp:amd64 (620.70.10-1ubuntu1) ...
-Preparing to unpack .../02-nvidia-persistenced_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-persistenced (620.70.10-1ubuntu1) over (580.126.20-1ubuntu1) ...
-Selecting previously unselected package libnvidia-compute:amd64.
-Preparing to unpack .../03-libnvidia-compute_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-compute:amd64 (620.70.10-1ubuntu1) ...
-Selecting previously unselected package libnvidia-egl-wayland21:amd64.
-Preparing to unpack .../04-libnvidia-egl-wayland21_1.0.2-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-egl-wayland21:amd64 (1.0.2-1ubuntu1) ...
-Selecting previously unselected package libnvidia-encode:amd64.
-Preparing to unpack .../05-libnvidia-encode_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-encode:amd64 (620.70.10-1ubuntu1) ...
-Selecting previously unselected package libnvidia-fbc1:amd64.
-Preparing to unpack .../06-libnvidia-fbc1_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-fbc1:amd64 (620.70.10-1ubuntu1) ...
-Selecting previously unselected package libnvidia-fmdrv1:amd64.
-Preparing to unpack .../07-libnvidia-fmdrv1_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-fmdrv1:amd64 (620.70.10-1ubuntu1) ...
-Selecting previously unselected package libnvidia-gl:amd64.
-Preparing to unpack .../08-libnvidia-gl_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-gl:amd64 (620.70.10-1ubuntu1) ...
-Preparing to unpack .../09-libnvidia-nscq_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvidia-nscq (620.70.10-1ubuntu1) over (580.126.20-1) ...
-Preparing to unpack .../10-libnvsdm_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking libnvsdm (620.70.10-1ubuntu1) over (580.126.20-1) ...
-Selecting previously unselected package nvidia-driver-open.
-Preparing to unpack .../11-nvidia-driver-open_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking nvidia-driver-open (620.70.10-1ubuntu1) ...
-Preparing to unpack .../12-nvidia-fabricmanager_620-1_amd64.deb ...
-Unpacking nvidia-fabricmanager (620-1) over (580.126.20-1) ...
-Selecting previously unselected package nvidia-fabricmanager-direct.
-Preparing to unpack .../13-nvidia-fabricmanager-direct_2.0.0.rel106-1_amd64.deb ...
-Unpacking nvidia-fabricmanager-direct (2.0.0.rel106-1) ...
-Preparing to unpack .../14-nvlsm_2025.12.211-1_amd64.deb ...
-Unpacking nvlsm (2025.12.211-1) over (2025.10.11-1) ...
-Selecting previously unselected package xserver-xorg-video-nvidia.
-Preparing to unpack .../15-xserver-xorg-video-nvidia_620.70.10-1ubuntu1_amd64.deb ...
-Unpacking xserver-xorg-video-nvidia (620.70.10-1ubuntu1) ...
-Setting up libnvidia-egl-wayland21:amd64 (1.0.2-1ubuntu1) ...
-Setting up libnvidia-cfg1:amd64 (620.70.10-1ubuntu1) ...
-Setting up nvlsm (2025.12.211-1) ...
-Setting up nvidia-modprobe (620.70.10-1ubuntu1) ...
-Setting up libnvsdm (620.70.10-1ubuntu1) ...
-Setting up libnvidia-fbc1:amd64 (620.70.10-1ubuntu1) ...
-Setting up nvidia-firmware (620.70.10-1ubuntu1) ...
-Setting up libnvidia-fmdrv1:amd64 (620.70.10-1ubuntu1) ...
-Setting up libnvidia-gpucomp:amd64 (620.70.10-1ubuntu1) ...
-Setting up libnvidia-nscq (620.70.10-1ubuntu1) ...
-Setting up nvidia-persistenced (620.70.10-1ubuntu1) ...
-Could not execute systemctl:  at /usr/bin/deb-systemd-invoke line 148.
-Setting up nvidia-kernel-common (620.70.10-1ubuntu1) ...
-update-initramfs: deferring update (trigger activated)
-Setting up nvidia-dkms-open (620.70.10-1ubuntu1) ...
-update-initramfs: deferring update (trigger activated)
-INFO:Enable nvidia
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/lenovo_thinkpad
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/dell_latitude
-DEBUG:Parsing /usr/share/ubuntu-drivers-common/quirks/put_your_quirks_here
-Loading new nvidia/620.70.10 DKMS files...
-Building for 6.8.0-106-generic
+echo "===== EFI FILES ====="
+ls -lah /usr/lib/shim/
+ls -lah /usr/lib/grub/x86_64-efi-signed/
 
-Building initial module nvidia/620.70.10 for 6.8.0-106-generic
-Sign command: /usr/bin/kmodsign
-Signing key: /var/lib/shim-signed/mok/MOK.priv
-Public certificate (MOK): /var/lib/shim-signed/mok/MOK.der
+echo "===== RAID STATUS ====="
+cat /proc/mdstat
 
-Building module(s)............ done.
-Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia.ko
-Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-modeset.ko
-Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-drm.ko
-Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-uvm.ko
-Signing module /var/lib/dkms/nvidia/620.70.10/build/nvidia-peermem.ko
-Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia.ko.zst
-Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-modeset.ko.zst
-Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-drm.ko.zst
-Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-uvm.ko.zst
-Installing /lib/modules/6.8.0-106-generic/updates/dkms/nvidia-peermem.ko.zst
-Running depmod... done.
-Setting up nvidia-fabricmanager-direct (2.0.0.rel106-1) ...
-Setting up nvidia-fabricmanager (620-1) ...
-Setting up libnvidia-decode:amd64 (620.70.10-1ubuntu1) ...
-Setting up libnvidia-encode:amd64 (620.70.10-1ubuntu1) ...
-Setting up libnvidia-compute:amd64 (620.70.10-1ubuntu1) ...
-Setting up libnvidia-gl:amd64 (620.70.10-1ubuntu1) ...
-Setting up nvidia-driver-open (620.70.10-1ubuntu1) ...
-Setting up xserver-xorg-video-nvidia (620.70.10-1ubuntu1) ...
-Processing triggers for dbus (1.14.10-4ubuntu4.1) ...
-Processing triggers for initramfs-tools (0.142ubuntu25.8) ...
-update-initramfs: Generating /boot/initrd.img-6.8.0-106-generic
-Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
-Processing triggers for man-db (2.12.0-4build2) ...
-Scanning processes...
-Scanning candidates...
-Scanning processor microcode...
-Scanning linux images...
+echo "===== INITRAMFS ====="
+lsinitramfs /boot/initrd.img-6.8.0-149-generic | \
+grep -E 'mdadm|raid1\.ko|nvme\.ko|md-mod\.ko'
 
-Running kernel seems to be up-to-date.
+echo "===== CURRENT KERNEL ====="
+uname -r
+cat /proc/cmdline
 
-The processor microcode seems to be up-to-date.
-
-Restarting services...
- systemctl restart nvidia-dcgm.service nvidia-fabricmanager.service nvsm-core.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-root@localhost:/home/dgx05# dpkg --configure -a
-root@localhost:/home/dgx05# systemctl daemon-reload
-root@localhost:/home/dgx05# systemctl enable nvidia-fabricmanager
-root@localhost:/home/dgx05# dkms status
-iser/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-isert/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-kernel-mft-dkms/4.34.1.12, 6.8.0-106-generic, x86_64: installed
-knem/1.1.4.90mlnx4, 6.8.0-106-generic, x86_64: installed
-mlnx-nfsrdma/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-mlnx-nvme/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-mlnx-ofed-kernel/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-nvidia-fs/2.28.2, 6.8.0-106-generic, x86_64: installed
-nvidia/620.70.10, 6.8.0-106-generic, x86_64: installed
-srp/25.10.OFED.25.10.1.7.1.409.1, 6.8.0-106-generic, x86_64: installed (Original modules exist)
-xpmem/2510.0.16, 6.8.0-106-generic, x86_64: installed
-root@localhost:/home/dgx05# modinfo -F version nvidia
-620.70.10
-root@localhost:/home/dgx05# dpkg --audit
-root@localhost:/home/dgx05# apt-get check
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-root@localhost:/home/dgx05# nvidia-smi
-Failed to initialize NVML: Driver/library version mismatch
-NVML library version: 620.70
-root@localhost:/home/dgx05#
+echo "===== GRUB PROBE ====="
+grub-probe --target=fs_uuid /
+grub-probe --target=fs_uuid /boot
+grub-probe --target=abstraction /boot
