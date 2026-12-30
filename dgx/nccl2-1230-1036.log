@@ -1,0 +1,40 @@
+[2026-12-30T10:36:19.333] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:36:19.369] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:36:19.612] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:36:19.650] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:36:20.664] error: pyxis: container start failed with error code: 1
+[2026-12-30T10:36:20.664] error: pyxis: printing enroot log file:
+[2026-12-30T10:36:20.664] error: pyxis:     enroot-mount: failed to mount: /dev/infiniband/rdma_cm at /raid/enroot/0/pyxis_nccl-test/dev/infiniband/rdma_cm: No such file or directory
+[2026-12-30T10:36:20.664] error: pyxis:     [ERROR] /etc/enroot/hooks.d/99-mellanox.sh exited with return code 1
+[2026-12-30T10:36:20.664] error: pyxis: container was not started successfully by another task
+[2026-12-30T10:36:20.664] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-12-30T10:36:20.664] error: Failed to invoke spank plugin stack
+srun: error: hl3-dgx-b300-02d: task 1: Exited with exit code 1
+[2026-12-30T10:37:04.555] error:  mpi/pmix_v4: pmixp_p2p_send: hl3-dgx-b300-02c [0]: pmixp_utils.c:469: send failed, rc=2, exceeded the retry limit
+[2026-12-30T10:37:04.555] error:  mpi/pmix_v4: _slurm_send: hl3-dgx-b300-02c [0]: pmixp_server.c:1584: Cannot send message to /var/spool/slurmd/stepd.slurm.pmix.12.0, size = 464, hostlist:
+(null)
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_reset_if_to: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:737: 0x15542c080120: collective timeout seq=0
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_log: hl3-dgx-b300-02c [0]: pmixp_coll.c:286: Dumping collective state
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:755: 0x15542c080120: COLL_FENCE_RING state seq=0
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:758: my peerid: 0:hl3-dgx-b300-02c
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:765: neighbor id: next 1:hl3-dgx-b300-02d, prev 1:hl3-dgx-b300-02d
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:774: Context ptr=0x15542c080198, #0, in-use=0
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:774: Context ptr=0x15542c0801d0, #1, in-use=0
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:774: Context ptr=0x15542c080208, #2, in-use=1
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:783: 	 seq=0 contribs: loc=1/prev=0/fwd=1
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:787: 	 neighbor contribs [2]:
+[2026-12-30T10:41:33.680] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:820: 		 done contrib: -
+[2026-12-30T10:41:33.681] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:822: 		 wait contrib: hl3-dgx-b300-02d
+[2026-12-30T10:41:33.681] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:824: 	 status=PMIXP_COLL_RING_PROGRESS
+[2026-12-30T10:41:33.681] error:  mpi/pmix_v4: pmixp_coll_ring_log: hl3-dgx-b300-02c [0]: pmixp_coll_ring.c:827: 	 buf (offset/size): 369/16384
+[hl3-dgx-b300-02c:2040692] pml_ucx.c:178  Error: Failed to receive UCX worker address: Not found (-13)
+[hl3-dgx-b300-02c:2040692] pml_ucx.c:477  Error: Failed to resolve UCX endpoint for rank 1
+[hl3-dgx-b300-02c:2040692] *** An error occurred in MPI_Allgather
+[hl3-dgx-b300-02c:2040692] *** reported by process [365115530,0]
+[hl3-dgx-b300-02c:2040692] *** on communicator MPI_COMM_WORLD
+[hl3-dgx-b300-02c:2040692] *** MPI_ERR_OTHER: known error not in list
+[hl3-dgx-b300-02c:2040692] *** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+[hl3-dgx-b300-02c:2040692] ***    and potentially your MPI job)
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-30T10:46:47.011] error: *** STEP 12.0 ON hl3-dgx-b300-02c CANCELLED AT 2026-12-30T10:46:47 DUE to SIGNAL Killed ***
+srun: error: hl3-dgx-b300-02c: task 0: Exited with exit code 16

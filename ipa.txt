@@ -1,0 +1,696 @@
+root@hl3-dgx-b300-02a:~# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 4c:bb:47:c5:35:e2 brd ff:ff:ff:ff:ff:ff
+    altname enp42s0
+    altname ens303
+    inet 10.64.106.19/24 brd 10.64.106.255 scope global eno1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4ebb:47ff:fec5:35e2/64 scope link
+       valid_lft forever preferred_lft forever
+3: bmc_redfish0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether 4e:a9:1b:d9:dc:e4 brd ff:ff:ff:ff:ff:ff
+4: enp83s0f1np1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master bond0 state UP group default qlen 1000
+    link/ether da:c5:02:57:68:84 brd ff:ff:ff:ff:ff:ff permaddr 04:23:a3:3b:54:27
+261: ibo7v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:5d:ca:09:42:46:4e:7e:c7 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v0
+5: enp204s0f1np1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master bond0 state UP group default qlen 1000
+    link/ether da:c5:02:57:68:84 brd ff:ff:ff:ff:ff:ff permaddr 04:23:a3:3b:4a:47
+262: ibo7v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:6d:4c:0d:ba:ae:ce:b9:31 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v1
+6: ibo10: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:27:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:a2 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0
+    inet 10.65.5.19/16 brd 10.65.255.255 scope global ibp23s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4ba2/64 scope link
+       valid_lft forever preferred_lft forever
+263: ibo7v10: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:a4:50:c3:c6:5f:48:c3:24 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v10
+7: ibo4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:3e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp39s0f0
+    altname ibs301f0
+264: ibo7v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:97:27:1b:99:65:5c:1f:cc brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v11
+8: ibs301f1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:2f:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:3f brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp39s0f1
+265: ibo7v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:25:a3:d1:10:a3:41:b0:f8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v12
+9: ibs301f2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:19:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:40 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp39s0f2
+266: ibo7v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:d3:57:38:4d:ed:db:e0:5c brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v13
+10: ibs301f3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:19:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:41 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp39s0f3
+267: ibo7v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:cf:42:ca:3e:13:15:80:cf brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v14
+11: ibo12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:00:dd:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:92 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0
+    inet 10.65.7.19/16 brd 10.65.255.255 scope global ibp57s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b92/64 scope link
+       valid_lft forever preferred_lft forever
+268: ibo7v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:f3:ed:dd:62:c5:5f:9f:bb brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v15
+12: ibp83s0f0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:8c:fe:80:00:00:00:00:00:00:04:23:a3:03:00:3b:54:26 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+269: ibo7v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:ef:1d:bb:06:b5:3a:15:75 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v2
+13: ibo13: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:22:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:b2 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0
+    inet 10.65.8.19/16 brd 10.65.255.255 scope global ibp95s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4bb2/64 scope link
+       valid_lft forever preferred_lft forever
+270: ibo7v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:39:21:67:81:96:b0:a0:ba brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v3
+14: ibo11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:01:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:82 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0
+    inet 10.65.6.19/16 brd 10.65.255.255 scope global ibp112s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b82/64 scope link
+       valid_lft forever preferred_lft forever
+271: ibo7v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:0c:aa:28:36:c5:a5:03:bc brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v4
+15: ibo7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:01:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:62 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0
+    inet 10.65.2.19/16 brd 10.65.255.255 scope global ibp151s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b62/64 scope link
+       valid_lft forever preferred_lft forever
+272: ibo7v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:c0:a8:80:62:6f:c3:2a:a7 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v5
+16: ibo9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:03:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:52 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0
+    inet 10.65.4.19/16 brd 10.65.255.255 scope global ibp185s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b52/64 scope link
+       valid_lft forever preferred_lft forever
+273: ibo7v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:b5:8b:19:ea:a9:80:a8:65 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v6
+17: ibp204s0f0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:5e:fe:80:00:00:00:00:00:00:04:23:a3:03:00:3b:4a:46 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+274: ibo7v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:47:2d:40:15:0a:68:e0:f5 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v7
+18: ibo8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:15:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:72 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0
+    inet 10.65.3.19/16 brd 10.65.255.255 scope global ibp220s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b72/64 scope link
+       valid_lft forever preferred_lft forever
+275: ibo7v8: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:24:90:ca:55:76:71:76:8c brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v8
+19: ibo6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 1000
+    link/infiniband 00:00:01:1b:fe:80:00:00:00:00:00:00:48:31:06:03:00:5b:4b:42 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0
+    inet 10.65.1.19/16 brd 10.65.255.255 scope global ibp237s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4a31:603:5b:4b42/64 scope link
+       valid_lft forever preferred_lft forever
+276: ibo7v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:a6:79:d7:cd:e8:18:a7:40 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp151s0v9
+20: bond0: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether da:c5:02:57:68:84 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::d8c5:2ff:fe57:6884/64 scope link
+       valid_lft forever preferred_lft forever
+21: bond0.242@bond0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether da:c5:02:57:68:84 brd ff:ff:ff:ff:ff:ff
+    inet 10.64.105.31/24 brd 10.64.105.255 scope global bond0.242
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d8c5:2ff:fe57:6884/64 scope link
+       valid_lft forever preferred_lft forever
+22: tmfifo_net0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 00:1a:ca:ff:ff:02 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::21a:caff:feff:ff02/64 scope link
+       valid_lft forever preferred_lft forever
+23: tmfifo_net1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 00:1a:ca:ff:ff:04 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::21a:caff:feff:ff04/64 scope link
+       valid_lft forever preferred_lft forever
+24: tunl0@NONE: <NOARP,UP,LOWER_UP> mtu 1480 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+    inet 10.126.136.64/32 scope global tunl0
+       valid_lft forever preferred_lft forever
+27: cali5d37805c965@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-a6504c61-497e-321e-cb5d-9a53a7509e86
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+28: calibb065ddc653@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether fe:a5:0a:0d:1e:86 brd ff:ff:ff:ff:ff:ff link-netns cni-d16dc468-6860-bf48-ef53-14af5f1ef451
+    inet6 fe80::fca5:aff:fe0d:1e86/64 scope link
+       valid_lft forever preferred_lft forever
+29: calif0468d0f3a5@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-32321b3e-34c6-b313-5710-6948cf2879e3
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+30: calie558f67e4de@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-f48fb4c2-4782-ac93-c662-78ba0315af52
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+31: cali8bfe7c9ebc0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-6c604503-4f21-c0f1-e60b-66ed74694194
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+32: cali6439e932374@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-036687d0-fd91-56d7-be74-76260429e207
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+33: calif2448d621c5@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-75a70b63-7343-32e0-5342-5498c7e23d70
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+34: cali5dac7c5cf83@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-baaa7acb-f088-8f0a-c3bb-0ab4bb626511
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+35: calia79b7fbb98a@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-2aa8601a-bcb1-004e-4b4d-3cfb14660640
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+36: cali44c8963a1f2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-fcd01e10-5611-ed61-29a3-6f33c22630f2
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+293: ibo9v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:1e:cd:c4:d6:eb:de:8a:61 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v0
+294: ibo9v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:df:8a:ef:bd:98:a6:b6:4b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v1
+38: califb59bc00430@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether 82:5b:ee:a7:65:a7 brd ff:ff:ff:ff:ff:ff link-netns cni-3ae5d772-1068-679b-dd4e-3c105118ac2c
+    inet6 fe80::805b:eeff:fea7:65a7/64 scope link
+       valid_lft forever preferred_lft forever
+295: ibo9v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:68:f7:81:65:99:44:11:1d brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v10
+39: cali7f479dae688@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-1cee54a7-b880-fb3f-f480-518cadb475bb
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+296: ibo9v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:39:da:92:64:11:c3:dc:36 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v11
+40: cali493f22f3ed8@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether d6:d0:f1:cf:e2:f9 brd ff:ff:ff:ff:ff:ff link-netns cni-6cc61e7c-b534-1e46-4d3b-6070888d74d8
+    inet6 fe80::d4d0:f1ff:fecf:e2f9/64 scope link
+       valid_lft forever preferred_lft forever
+297: ibo9v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:90:5b:57:13:94:6c:2e:20 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v12
+41: cali752dad996ad@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-e78b6ad1-4e2d-f843-c7c3-858e2e20141d
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+298: ibo9v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:cf:93:60:0f:8b:67:ed:cd brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v13
+299: ibo9v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:36:a1:85:82:70:29:47:2e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v14
+43: calicc882714d40@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-a8c74851-30ee-72bb-b475-58db6fff2d95
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+300: ibo9v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:a8:f1:e6:a8:47:89:65:0b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v15
+301: ibo9v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:e8:f9:03:f1:75:58:e8:57 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v2
+45: calid019b652711@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-2e3ccaf7-028c-0a66-13a8-d18898818586
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+302: ibo9v3: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:4a:6a:93:c3:33:f7:75:ac brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v3
+46: cali8ab4ddc3a4f@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-a44ac9a8-9f12-bf3e-c5ff-fdf5177ab4be
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+303: ibo9v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:4d:10:83:65:6d:2a:dc:08 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v4
+47: cali0a8c9400a8d@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-7309407f-1527-61da-beba-6462f6fde76b
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+304: ibo9v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:27:d8:ba:5a:0e:49:d7:09 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v5
+305: ibo9v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:4d:8a:50:b4:de:94:a0:e9 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v6
+49: cali4242282213a@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-906c4fe0-8a0f-47ee-568d-eebb0acb5026
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+306: ibo9v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:e7:38:42:68:9f:0c:06:b7 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v7
+307: ibo9v8: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:9b:32:7e:d3:f1:c4:f2:66 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v8
+308: ibo9v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:c5:b1:c7:48:f5:3b:3b:07 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp185s0v9
+52: calic0d5bbf3999@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-258b7a63-2bbf-2267-ccbe-a2042cea3174
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+53: cali39f8dee98c5@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-c1e82011-4d68-5b56-6a27-00bc15cb46ef
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+54: calid95a39e9679@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-cc9a3c25-2a18-e0b6-343f-865b06645d6d
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+55: calida9b791cbc7@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-afc9ee0a-c7f7-6305-d1ec-2fd4475c9836
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+56: calif18dcd4d7f0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether 62:5f:c0:4d:79:d3 brd ff:ff:ff:ff:ff:ff link-netns cni-3c34f5d3-725f-033b-6918-dcaa530be633
+    inet6 fe80::605f:c0ff:fe4d:79d3/64 scope link
+       valid_lft forever preferred_lft forever
+57: calic40d0bbe2be@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-49534563-597f-3a40-63cb-b71c7d5e122f
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+58: calicff911b40f2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-a7e56815-16d2-0ca5-c680-fa58f2fd8858
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+59: cali885289cca10@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-dfae98f8-b375-c6b1-788e-eff65fea2f40
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+61: cali16cab4d9751@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-bbebbf6a-1c2e-1869-b438-964126b95fc1
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+63: cali798d66a759f@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-b3407893-d9b4-26dd-1585-324e59b34d3b
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+65: cali6473e0dd252@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-884101b4-c29f-43a9-e159-743b430f5785
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+325: ibo8v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:71:cb:52:a5:fe:01:59:d4 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v0
+326: ibo8v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:a0:1e:0a:88:37:1c:df:25 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v1
+327: ibo8v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:e9:6f:aa:72:8b:fc:1b:96 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v10
+328: ibo8v11: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:58:cf:bf:d6:9e:32:dc:cd brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v11
+329: ibo8v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:41:94:8e:a9:1d:08:9b:de brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v12
+330: ibo8v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:e7:b8:76:94:2f:39:6c:97 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v13
+331: ibo8v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:42:5f:81:e7:ad:ba:e4:d1 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v14
+332: ibo8v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:7a:17:3b:e5:21:a6:fb:45 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v15
+333: ibo8v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:db:9c:78:62:59:7b:e4:ee brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v2
+334: ibo8v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:ed:02:86:c3:98:76:f7:ae brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v3
+335: ibo8v4: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:c1:aa:eb:9d:a7:c6:b3:f9 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v4
+336: ibo8v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:77:67:8f:ea:8f:a9:4c:a2 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v5
+80: cali349db1b5db6@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-a6ef8175-20d5-cd64-0c62-48c6d47f3c86
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+337: ibo8v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:02:95:75:f5:2d:dc:ca:1f brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v6
+81: cali521b1e27ff8@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-30978ec0-da3b-1bc7-6a94-0c2c8734e226
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+338: ibo8v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:13:c0:29:ed:01:c9:0b:a2 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v7
+82: calia98cf9f8060@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-02547ad9-b750-138a-d8dc-a861c8f6cb55
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+339: ibo8v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:5a:81:af:3e:6c:94:c0:60 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v8
+83: calidc5bd43a9cf@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-62c9b889-d876-d326-4902-3fe05adb83e5
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+340: ibo8v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:21:6d:5e:76:a9:ad:3b:95 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp220s0v9
+84: calibc9a07db9a1@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-078bcc5c-0ddd-0038-d77c-0787ba84b270
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+85: cali35763539da3@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ba:3b:8d:85:9d:98 brd ff:ff:ff:ff:ff:ff link-netns cni-506350e5-d602-65fd-cb8a-820c40373eac
+    inet6 fe80::b83b:8dff:fe85:9d98/64 scope link
+       valid_lft forever preferred_lft forever
+357: ibo6v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:a4:a6:db:49:4f:93:10:1c brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v0
+358: ibo6v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:06:3b:bf:0f:36:19:a3:5e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v1
+359: ibo6v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:70:88:28:b0:b5:e6:93:6d brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v10
+360: ibo6v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:0a:08:93:0c:14:2c:09:4e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v11
+361: ibo6v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:8d:b5:7b:cc:5c:68:f0:c6 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v12
+362: ibo6v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:1d:8a:36:6b:51:eb:23:23 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v13
+363: ibo6v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:a1:f4:5d:4a:05:74:89:40 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v14
+364: ibo6v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:a8:4d:e8:e3:a4:a8:c9:10 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v15
+365: ibo6v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:d6:52:81:1d:87:01:43:22 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v2
+366: ibo6v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:73:db:73:32:5c:eb:1a:4e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v3
+367: ibo6v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:9f:8f:67:1b:42:6b:10:4a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v4
+368: ibo6v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:bc:88:7c:b9:de:89:98:b3 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v5
+369: ibo6v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:c4:cb:df:cd:99:e1:bf:f8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v6
+370: ibo6v7: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:cd:c1:a1:6c:e0:24:49:28 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v7
+371: ibo6v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:19:f9:50:a8:8f:6c:17:a8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v8
+372: ibo6v9: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:d5:86:4a:29:e5:bf:48:36 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp237s0v9
+116: calic33efd495e8@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-dd672657-ee0e-4811-ca75-37d3632f79d1
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+377: cali5a0111fc3cf@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-649bf6a3-fe11-7e94-839d-9c96b2325853
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+378: caliaf030dc613d@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether 36:54:41:6d:80:e4 brd ff:ff:ff:ff:ff:ff link-netns cni-90755269-1d4b-230c-0b07-6201734b6b9f
+    inet6 fe80::3454:41ff:fe6d:80e4/64 scope link
+       valid_lft forever preferred_lft forever
+379: calia167ac33dfd@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-cfad6591-5908-cfb2-8dd2-34cae9d96348
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+380: cali4ea2937e7df@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-3b95c44a-351c-70aa-2eac-f94f1668f942
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+381: cali5c18d8f6389@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-9e48d1db-f834-19c8-fcb6-c8e60059eb7e
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+382: calia11e2787077@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether 4e:2b:a5:ee:33:c7 brd ff:ff:ff:ff:ff:ff link-netns cni-16186157-cb38-8719-6e88-efcecfe63b3d
+    inet6 fe80::4c2b:a5ff:feee:33c7/64 scope link
+       valid_lft forever preferred_lft forever
+383: cali6415167b78b@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether 8e:ff:73:ea:85:f3 brd ff:ff:ff:ff:ff:ff link-netns cni-1ed42b08-e842-805f-cd6d-9e403b742250
+    inet6 fe80::8cff:73ff:feea:85f3/64 scope link
+       valid_lft forever preferred_lft forever
+385: cali9ae3d9ecefb@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-ab47dfcf-6514-b1d1-c01a-cfe8d54ff41e
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+133: ibo10v0: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:61:a1:22:db:54:eb:32:14 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v0
+134: ibo10v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:bc:db:4c:a8:90:e1:80:2c brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v1
+135: ibo10v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:44:da:c0:de:e3:94:fd:43 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v10
+136: ibo10v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:16:15:30:d7:19:17:c3:74 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v11
+137: ibo10v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:09:f9:54:4c:f2:6b:6a:ea brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v12
+394: calie03f644171f@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-7e764c0d-4cca-4705-4f6f-83e391babbda
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+138: ibo10v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:86:a2:5e:ba:0c:c5:03:38 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v13
+395: calic81fa720c93@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-8f3e432f-4abc-aeea-503a-0c7891dba110
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+139: ibo10v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:13:a2:eb:96:21:64:7e:1b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v14
+396: calie4439b1109d@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-1f003a02-4de4-c07b-151f-bc88141600aa
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+140: ibo10v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:e7:d5:5f:64:5f:b7:1e:6a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v15
+397: cali09c951947bb@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1480 qdisc noqueue state UP group default
+    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netns cni-ba8d76b6-335d-a74d-9c83-6bb78caded8b
+    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
+       valid_lft forever preferred_lft forever
+141: ibo10v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:bf:5b:ed:7f:e0:44:a7:5c brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v2
+142: ibo10v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:19:f6:3d:1b:19:ef:2a:55 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v3
+143: ibo10v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:f9:65:14:d9:9d:50:05:39 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v4
+144: ibo10v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:49:6f:87:45:5f:f3:0a:8d brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v5
+145: ibo10v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:47:6f:c1:62:08:45:67:65 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v6
+146: ibo10v7: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:0b:25:91:a3:06:68:8f:c8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v7
+147: ibo10v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:87:32:77:67:2c:c4:0d:33 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v8
+148: ibo10v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:53:b7:ba:cc:dc:5b:92:11 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp23s0v9
+165: ibo12v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:26:2e:7a:f5:ba:da:57:5f brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v0
+166: ibo12v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:7e:f0:92:bf:78:f0:c4:d8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v1
+167: ibo12v10: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:ac:cb:c0:bd:3e:6e:ff:22 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v10
+168: ibo12v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:17:e0:b1:61:3a:11:a5:9a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v11
+169: ibo12v12: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:34:12:1b:75:5e:c8:20:b5 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v12
+170: ibo12v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:62:a5:f5:7a:24:9d:d9:32 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v13
+171: ibo12v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:0b:ce:56:20:f0:2b:92:6b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v14
+172: ibo12v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:bf:2d:17:d0:64:29:8e:9b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v15
+173: ibo12v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:6d:38:e9:01:4b:9f:b4:e0 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v2
+174: ibo12v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:d5:7c:39:44:99:74:e3:55 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v3
+175: ibo12v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:d3:f5:95:18:37:39:20:bf brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v4
+176: ibo12v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:c3:51:a2:d0:a2:c8:0b:ef brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v5
+177: ibo12v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:07:52:21:6e:4d:75:f8:9a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v6
+178: ibo12v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:17:2f:12:e9:d5:d9:c6:12 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v7
+179: ibo12v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:82:c5:4b:ab:91:de:62:41 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v8
+180: ibo12v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:44:e6:df:70:5f:70:16:e5 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp57s0v9
+197: ibo13v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:14:dd:92:0a:de:11:6a:af brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v0
+198: ibo13v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:a3:e5:1d:bd:d0:c3:2d:01 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v1
+199: ibo13v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:1b:c3:50:1a:e7:b9:da:47 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v10
+200: ibo13v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:63:65:eb:e5:ee:fb:2e:84 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v11
+201: ibo13v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:b4:61:3f:16:a6:c5:97:12 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v12
+202: ibo13v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:33:76:0e:23:62:78:2e:21 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v13
+203: ibo13v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:e0:35:e1:4f:28:8c:6f:cb brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v14
+204: ibo13v15: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:5c:4e:bb:c4:ef:ac:76:c9 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v15
+205: ibo13v2: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:8e:c3:fc:fb:66:c6:43:91 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v2
+206: ibo13v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:67:d0:ed:ec:7c:64:28:06 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v3
+207: ibo13v4: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:b1:d2:3b:04:22:51:c8:2e brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v4
+208: ibo13v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:0b:56:62:8f:a6:7b:85:2f brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v5
+209: ibo13v6: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:cc:33:0d:93:7c:b9:d0:98 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v6
+210: ibo13v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:72:f1:07:50:4f:15:fe:8a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v7
+211: ibo13v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:e8:f4:f6:3a:bb:83:84:64 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v8
+212: ibo13v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:ae:21:fb:5c:3e:4b:d1:4b brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp95s0v9
+229: ibo11v0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:26:fe:80:00:00:00:00:00:00:2b:57:04:2b:84:01:a5:58 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v0
+230: ibo11v1: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:a6:fe:80:00:00:00:00:00:00:9a:89:a4:ca:d9:c9:bf:96 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v1
+231: ibo11v10: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:c6:fe:80:00:00:00:00:00:00:63:dc:51:ea:c3:84:e5:74 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v10
+232: ibo11v11: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:86:fe:80:00:00:00:00:00:00:4c:7d:bf:05:0f:94:34:67 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v11
+233: ibo11v12: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:86:fe:80:00:00:00:00:00:00:ba:51:87:c2:fa:fc:34:c6 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v12
+234: ibo11v13: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:06:fe:80:00:00:00:00:00:00:a0:22:04:e0:55:eb:66:82 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v13
+235: ibo11v14: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:02:06:fe:80:00:00:00:00:00:00:ef:94:b9:d2:31:01:da:c9 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v14
+236: ibo11v15: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:36:fe:80:00:00:00:00:00:00:c6:c7:58:a1:31:f0:32:c3 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v15
+237: ibo11v2: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:a6:fe:80:00:00:00:00:00:00:f8:a4:20:23:3b:cb:e2:85 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v2
+238: ibo11v3: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:66:fe:80:00:00:00:00:00:00:56:37:ab:86:30:ac:1f:8a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v3
+239: ibo11v4: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:66:fe:80:00:00:00:00:00:00:37:28:a4:0e:9a:21:90:ac brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v4
+240: ibo11v5: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:e6:fe:80:00:00:00:00:00:00:30:6e:3d:9b:9b:8a:38:8a brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v5
+241: ibo11v6: <BROADCAST,MULTICAST> mtu 2044 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:e6:fe:80:00:00:00:00:00:00:fd:48:b0:c2:68:8c:f2:30 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v6
+242: ibo11v7: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:46:fe:80:00:00:00:00:00:00:30:63:1a:2e:51:83:7b:78 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v7
+243: ibo11v8: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:01:46:fe:80:00:00:00:00:00:00:b7:ed:b3:e8:a5:a6:bf:a4 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v8
+244: ibo11v9: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN group default qlen 1000
+    link/infiniband 00:00:00:c6:fe:80:00:00:00:00:00:00:44:fe:9c:f6:b6:c3:94:d9 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
+    altname ibp112s0v9

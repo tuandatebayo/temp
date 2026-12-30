@@ -1,0 +1,949 @@
+[2026-12-30T11:27:49.417] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T11:27:49.492] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T11:27:49.699] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T11:27:49.778] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+# nThread 1 nGpus 8 minBytes 1073741824 maxBytes 17179869184 step: 2(factor) warmup iters: 5 iters: 20 agg iters: 1 validation: 1 graph: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  1 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank  2 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank  3 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank  4 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank  5 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank  6 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank  7 Group  0 Pid 2156194 on hl3-dgx-b300-02c device  7 [0xf0] NVIDIA B300 SXM6 AC
+#  Rank  8 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  0 [0x1a] NVIDIA B300 SXM6 AC
+#  Rank  9 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  1 [0x3c] NVIDIA B300 SXM6 AC
+#  Rank 10 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  2 [0x62] NVIDIA B300 SXM6 AC
+#  Rank 11 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  3 [0x73] NVIDIA B300 SXM6 AC
+#  Rank 12 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  4 [0x9a] NVIDIA B300 SXM6 AC
+#  Rank 13 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  5 [0xbc] NVIDIA B300 SXM6 AC
+#  Rank 14 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  6 [0xdf] NVIDIA B300 SXM6 AC
+#  Rank 15 Group  0 Pid 1920269 on hl3-dgx-b300-02d device  7 [0xf0] NVIDIA B300 SXM6 AC
+hl3-dgx-b300-02c:2156194:2156194 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0.242
+hl3-dgx-b300-02c:2156194:2156194 [0] NCCL INFO Bootstrap: Using bond0.242:10.64.105.33<0>
+hl3-dgx-b300-02d:1920269:1920269 [0] NCCL INFO cudaDriverVersion 13000
+hl3-dgx-b300-02c:2156194:2156194 [0] NCCL INFO cudaDriverVersion 13000
+hl3-dgx-b300-02d:1920269:1920269 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0.242
+hl3-dgx-b300-02d:1920269:1920269 [0] NCCL INFO Bootstrap: Using bond0.242:10.64.105.34<0>
+hl3-dgx-b300-02d:1920269:1920269 [0] NCCL INFO NCCL version 2.25.1+cuda12.8
+hl3-dgx-b300-02c:2156194:2156194 [0] NCCL INFO NCCL version 2.25.1+cuda12.8
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v9 (v9)
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v9)
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO P2P plugin v9 IBext_v9
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0.242
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v9 (v9)
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO NET/Plugin: Loaded collnet plugin SHARP (v9)
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Plugin Path : /opt/hpcx/nccl_rdma_sharp_plugin/lib/libnccl-net.so
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO P2P plugin v9 IBext_v9
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to bond0.242
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_5:1/IB/SHARP [2]mlx5_14:1/IB/SHARP [3]mlx5_15:1/IB/SHARP [RO]; OOB bond0.242:10.64.105.33<0>
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so.
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so.
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB/SHARP [1]mlx5_5:1/IB/SHARP [2]mlx5_14:1/IB/SHARP [3]mlx5_15:1/IB/SHARP [RO]; OOB bond0.242:10.64.105.34<0>
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so.
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO Using network IBext_v9
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO DMA-BUF is available on GPU device 5
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO DMA-BUF is available on GPU device 0
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO DMA-BUF is available on GPU device 6
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO DMA-BUF is available on GPU device 2
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO DMA-BUF is available on GPU device 3
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO DMA-BUF is available on GPU device 4
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO DMA-BUF is available on GPU device 7
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO DMA-BUF is available on GPU device 1
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO ncclCommInitRank comm 0x55555c88ebe0 rank 5 nranks 16 cudaDev 5 nvmlDev 5 busId bc000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO ncclCommInitRank comm 0x55555c5fb5a0 rank 0 nranks 16 cudaDev 0 nvmlDev 0 busId 1a000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO ncclCommInitRank comm 0x55555c913070 rank 6 nranks 16 cudaDev 6 nvmlDev 6 busId df000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO ncclCommInitRank comm 0x55555c7862c0 rank 3 nranks 16 cudaDev 3 nvmlDev 3 busId 73000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO ncclCommInitRank comm 0x55555c80a750 rank 4 nranks 16 cudaDev 4 nvmlDev 4 busId 9a000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO ncclCommInitRank comm 0x55555c997500 rank 7 nranks 16 cudaDev 7 nvmlDev 7 busId f0000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO ncclCommInitRank comm 0x55555c67d840 rank 1 nranks 16 cudaDev 1 nvmlDev 1 busId 3c000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO ncclCommInitRank comm 0x55555c701d80 rank 2 nranks 16 cudaDev 2 nvmlDev 2 busId 62000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO DMA-BUF is available on GPU device 0
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO DMA-BUF is available on GPU device 4
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO DMA-BUF is available on GPU device 2
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO DMA-BUF is available on GPU device 1
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO DMA-BUF is available on GPU device 5
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO DMA-BUF is available on GPU device 6
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO DMA-BUF is available on GPU device 3
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO DMA-BUF is available on GPU device 7
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO ncclCommInitRank comm 0x55555c883600 rank 12 nranks 16 cudaDev 4 nvmlDev 4 busId 9a000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO ncclCommInitRank comm 0x55555c673ff0 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 1a000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO ncclCommInitRank comm 0x55555c7ff170 rank 11 nranks 16 cudaDev 3 nvmlDev 3 busId 73000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO ncclCommInitRank comm 0x55555c907a90 rank 13 nranks 16 cudaDev 5 nvmlDev 5 busId bc000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO ncclCommInitRank comm 0x55555c77ac30 rank 10 nranks 16 cudaDev 2 nvmlDev 2 busId 62000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO ncclCommInitRank comm 0x55555c6f66f0 rank 9 nranks 16 cudaDev 1 nvmlDev 1 busId 3c000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO ncclCommInitRank comm 0x55555ca103b0 rank 15 nranks 16 cudaDev 7 nvmlDev 7 busId f0000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO ncclCommInitRank comm 0x55555c98bf20 rank 14 nranks 16 cudaDev 6 nvmlDev 6 busId df000 commId 0xc4ceb37b17b0f449 - Init START
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO Bootstrap timings total 0.005041 (create 0.000044, send 0.000787, recv 0.002759, ring 0.001272, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO Bootstrap timings total 0.003882 (create 0.000041, send 0.000577, recv 0.002315, ring 0.000733, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO Bootstrap timings total 0.004234 (create 0.000038, send 0.000434, recv 0.001923, ring 0.000741, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Bootstrap timings total 0.056046 (create 0.000037, send 0.000175, recv 0.004807, ring 0.001347, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO Bootstrap timings total 0.051359 (create 0.000036, send 0.000194, recv 0.000221, ring 0.050748, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO Bootstrap timings total 0.051298 (create 0.000040, send 0.000180, recv 0.000287, ring 0.050638, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO Bootstrap timings total 0.053903 (create 0.000035, send 0.000181, recv 0.001145, ring 0.050659, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO Bootstrap timings total 0.052928 (create 0.000037, send 0.000206, recv 0.000243, ring 0.052046, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO Bootstrap timings total 0.052293 (create 0.000038, send 0.000173, recv 0.046872, ring 0.004595, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Bootstrap timings total 0.005987 (create 0.000038, send 0.000370, recv 0.002565, ring 0.002841, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO Bootstrap timings total 0.004815 (create 0.000035, send 0.000364, recv 0.002039, ring 0.002197, delay 0.000000)
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO Bootstrap timings total 0.056979 (create 0.000042, send 0.000189, recv 0.001775, ring 0.051931, delay 0.000001)
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO Bootstrap timings total 0.055542 (create 0.000036, send 0.000189, recv 0.003352, ring 0.051793, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO Bootstrap timings total 0.006764 (create 0.000051, send 0.000539, recv 0.002523, ring 0.003144, delay 0.000001)
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO Bootstrap timings total 0.005190 (create 0.000037, send 0.000440, recv 0.001430, ring 0.002215, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO Bootstrap timings total 0.005970 (create 0.000028, send 0.000282, recv 0.000712, ring 0.003117, delay 0.000000)
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO MNNVL busId 0xbc000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO MNNVL busId 0x73000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO MNNVL busId 0xdf000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO MNNVL busId 0x1a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO MNNVL busId 0x62000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO MNNVL busId 0x9a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO MNNVL busId 0x9a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO MNNVL busId 0x62000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO MNNVL busId 0x1a000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO MNNVL busId 0xbc000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO MNNVL busId 0x3c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO MNNVL busId 0x3c000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO MNNVL busId 0xf0000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO MNNVL busId 0xdf000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO MNNVL busId 0xf0000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO MNNVL busId 0x73000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO Setting affinity for GPU 3 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO NVLS multicast support is available on dev 3
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO NVLS multicast support is available on dev 0
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO NVLS multicast support is available on dev 4
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO Setting affinity for GPU 2 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO NVLS multicast support is available on dev 2
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO NVLS multicast support is available on dev 5
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO NVLS multicast support is available on dev 1
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO NVLS multicast support is available on dev 6
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO NVLS multicast support is available on dev 7
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO Setting affinity for GPU 2 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO NVLS multicast support is available on dev 2
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO NVLS multicast support is available on dev 4
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO NVLS multicast support is available on dev 6
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO NVLS multicast support is available on dev 1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO NVLS multicast support is available on dev 0
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO Setting affinity for GPU 3 to ffffffff,00000000,00000000,00000000,ffffffff
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO NVLS multicast support is available on dev 3
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NVLS multicast support is available on dev 5
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO NVLS multicast support is available on dev 7
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO comm 0x55555ca103b0 rank 15 nRanks 16 nNodes 2 localRanks 8 localRank 7 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO comm 0x55555c907a90 rank 13 nRanks 16 nNodes 2 localRanks 8 localRank 5 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO comm 0x55555c883600 rank 12 nRanks 16 nNodes 2 localRanks 8 localRank 4 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO comm 0x55555c98bf20 rank 14 nRanks 16 nNodes 2 localRanks 8 localRank 6 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO comm 0x55555c80a750 rank 4 nRanks 16 nNodes 2 localRanks 8 localRank 4 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO comm 0x55555c997500 rank 7 nRanks 16 nNodes 2 localRanks 8 localRank 7 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO comm 0x55555c913070 rank 6 nRanks 16 nNodes 2 localRanks 8 localRank 6 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO Trees [0] 12/-1/-1->15->14 [1] 12/-1/-1->15->14 [2] 12/-1/-1->15->14 [3] 12/-1/-1->15->7 [4] 12/-1/-1->15->14 [5] 12/-1/-1->15->14 [6] 12/-1/-1->15->14 [7] 12/-1/-1->15->7 [8] 12/-1/-1->15->14 [9] 12/-1/-1->15->14 [10] 12/-1/-1->15->14 [11] 12/7/-1->15->-1 [12] 12/-1/-1->15->14 [13] 12/-1/-1->15->14 [14] 12/-1/-1->15->14 [15] 12/7/-1->15->-1 [16] 12/-1/-1->15->14 [17] 12/-1/-1->15->14 [18] 12/-1/-1->15->14 [19] 12/-1/-1->15->7 [20] 12/-1/-1->15->14 [21] 12/-1/-1->15->14 [22] 12/-1/-1->15->14 [23] 12/-1/-1->15->7 [24] 12/-1/-1->15->14 [25] 12/-1/-1->15->14 [26] 12/-1/-1->15->14 [27] 12/7/-1->15->-1 [28] 12/-1/-1->15->14 [29] 12/-1/-1->15->14 [30] 12/-1/-1->15->14 [31] 12/7/-1->15->-1
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO Trees [0] 5/-1/-1->4->7 [1] 5/-1/-1->4->7 [2] 5/-1/-1->4->7 [3] 5/-1/-1->4->7 [4] 5/-1/-1->4->7 [5] 5/-1/-1->4->7 [6] 5/-1/-1->4->7 [7] 5/-1/-1->4->7 [8] 5/-1/-1->4->7 [9] 5/-1/-1->4->7 [10] 5/-1/-1->4->7 [11] 5/-1/-1->4->7 [12] 5/-1/-1->4->7 [13] 5/-1/-1->4->7 [14] 5/-1/-1->4->7 [15] 5/-1/-1->4->7 [16] 5/-1/-1->4->7 [17] 5/-1/-1->4->7 [18] 5/-1/-1->4->7 [19] 5/-1/-1->4->7 [20] 5/-1/-1->4->7 [21] 5/-1/-1->4->7 [22] 5/-1/-1->4->7 [23] 5/-1/-1->4->7 [24] 5/-1/-1->4->7 [25] 5/-1/-1->4->7 [26] 5/-1/-1->4->7 [27] 5/-1/-1->4->7 [28] 5/-1/-1->4->7 [29] 5/-1/-1->4->7 [30] 5/-1/-1->4->7 [31] 5/-1/-1->4->7
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO Trees [0] -1/-1/-1->13->12 [1] 8/-1/-1->13->12 [2] 8/-1/-1->13->12 [3] 8/-1/-1->13->12 [4] -1/-1/-1->13->12 [5] 8/-1/-1->13->12 [6] 8/-1/-1->13->12 [7] 8/-1/-1->13->12 [8] -1/-1/-1->13->12 [9] 8/-1/-1->13->12 [10] 8/-1/-1->13->12 [11] 8/-1/-1->13->12 [12] -1/-1/-1->13->12 [13] 8/-1/-1->13->12 [14] 8/-1/-1->13->12 [15] 8/-1/-1->13->12 [16] -1/-1/-1->13->12 [17] 8/-1/-1->13->12 [18] 8/-1/-1->13->12 [19] 8/-1/-1->13->12 [20] -1/-1/-1->13->12 [21] 8/-1/-1->13->12 [22] 8/-1/-1->13->12 [23] 8/-1/-1->13->12 [24] -1/-1/-1->13->12 [25] 8/-1/-1->13->12 [26] 8/-1/-1->13->12 [27] 8/-1/-1->13->12 [28] -1/-1/-1->13->12 [29] 8/-1/-1->13->12 [30] 8/-1/-1->13->12 [31] 8/-1/-1->13->12
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO Trees [0] 4/-1/-1->7->6 [1] 4/-1/-1->7->6 [2] 4/-1/-1->7->6 [3] 4/15/-1->7->-1 [4] 4/-1/-1->7->6 [5] 4/-1/-1->7->6 [6] 4/-1/-1->7->6 [7] 4/15/-1->7->-1 [8] 4/-1/-1->7->6 [9] 4/-1/-1->7->6 [10] 4/-1/-1->7->6 [11] 4/-1/-1->7->15 [12] 4/-1/-1->7->6 [13] 4/-1/-1->7->6 [14] 4/-1/-1->7->6 [15] 4/-1/-1->7->15 [16] 4/-1/-1->7->6 [17] 4/-1/-1->7->6 [18] 4/-1/-1->7->6 [19] 4/15/-1->7->-1 [20] 4/-1/-1->7->6 [21] 4/-1/-1->7->6 [22] 4/-1/-1->7->6 [23] 4/15/-1->7->-1 [24] 4/-1/-1->7->6 [25] 4/-1/-1->7->6 [26] 4/-1/-1->7->6 [27] 4/-1/-1->7->15 [28] 4/-1/-1->7->6 [29] 4/-1/-1->7->6 [30] 4/-1/-1->7->6 [31] 4/-1/-1->7->15
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO comm 0x55555c5fb5a0 rank 0 nRanks 16 nNodes 2 localRanks 8 localRank 0 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO Trees [0] 15/-1/-1->14->11 [1] 15/-1/-1->14->11 [2] 15/-1/-1->14->6 [3] -1/-1/-1->14->11 [4] 15/-1/-1->14->11 [5] 15/-1/-1->14->11 [6] 15/-1/-1->14->6 [7] -1/-1/-1->14->11 [8] 15/-1/-1->14->11 [9] 15/-1/-1->14->11 [10] 15/6/-1->14->-1 [11] -1/-1/-1->14->11 [12] 15/-1/-1->14->11 [13] 15/-1/-1->14->11 [14] 15/6/-1->14->-1 [15] -1/-1/-1->14->11 [16] 15/-1/-1->14->11 [17] 15/-1/-1->14->11 [18] 15/-1/-1->14->6 [19] -1/-1/-1->14->11 [20] 15/-1/-1->14->11 [21] 15/-1/-1->14->11 [22] 15/-1/-1->14->6 [23] -1/-1/-1->14->11 [24] 15/-1/-1->14->11 [25] 15/-1/-1->14->11 [26] 15/6/-1->14->-1 [27] -1/-1/-1->14->11 [28] 15/-1/-1->14->11 [29] 15/-1/-1->14->11 [30] 15/6/-1->14->-1 [31] -1/-1/-1->14->11
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO comm 0x55555c67d840 rank 1 nRanks 16 nNodes 2 localRanks 8 localRank 1 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO comm 0x55555c7862c0 rank 3 nRanks 16 nNodes 2 localRanks 8 localRank 3 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO Trees [0] 13/-1/-1->12->15 [1] 13/-1/-1->12->15 [2] 13/-1/-1->12->15 [3] 13/-1/-1->12->15 [4] 13/-1/-1->12->15 [5] 13/-1/-1->12->15 [6] 13/-1/-1->12->15 [7] 13/-1/-1->12->15 [8] 13/-1/-1->12->15 [9] 13/-1/-1->12->15 [10] 13/-1/-1->12->15 [11] 13/-1/-1->12->15 [12] 13/-1/-1->12->15 [13] 13/-1/-1->12->15 [14] 13/-1/-1->12->15 [15] 13/-1/-1->12->15 [16] 13/-1/-1->12->15 [17] 13/-1/-1->12->15 [18] 13/-1/-1->12->15 [19] 13/-1/-1->12->15 [20] 13/-1/-1->12->15 [21] 13/-1/-1->12->15 [22] 13/-1/-1->12->15 [23] 13/-1/-1->12->15 [24] 13/-1/-1->12->15 [25] 13/-1/-1->12->15 [26] 13/-1/-1->12->15 [27] 13/-1/-1->12->15 [28] 13/-1/-1->12->15 [29] 13/-1/-1->12->15 [30] 13/-1/-1->12->15 [31] 13/-1/-1->12->15
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO Trees [0] 7/-1/-1->6->3 [1] 7/-1/-1->6->3 [2] 7/14/-1->6->-1 [3] -1/-1/-1->6->3 [4] 7/-1/-1->6->3 [5] 7/-1/-1->6->3 [6] 7/14/-1->6->-1 [7] -1/-1/-1->6->3 [8] 7/-1/-1->6->3 [9] 7/-1/-1->6->3 [10] 7/-1/-1->6->14 [11] -1/-1/-1->6->3 [12] 7/-1/-1->6->3 [13] 7/-1/-1->6->3 [14] 7/-1/-1->6->14 [15] -1/-1/-1->6->3 [16] 7/-1/-1->6->3 [17] 7/-1/-1->6->3 [18] 7/14/-1->6->-1 [19] -1/-1/-1->6->3 [20] 7/-1/-1->6->3 [21] 7/-1/-1->6->3 [22] 7/14/-1->6->-1 [23] -1/-1/-1->6->3 [24] 7/-1/-1->6->3 [25] 7/-1/-1->6->3 [26] 7/-1/-1->6->14 [27] -1/-1/-1->6->3 [28] 7/-1/-1->6->3 [29] 7/-1/-1->6->3 [30] 7/-1/-1->6->14 [31] -1/-1/-1->6->3
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO comm 0x55555c673ff0 rank 8 nRanks 16 nNodes 2 localRanks 8 localRank 0 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO comm 0x55555c77ac30 rank 10 nRanks 16 nNodes 2 localRanks 8 localRank 2 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO comm 0x55555c7ff170 rank 11 nRanks 16 nNodes 2 localRanks 8 localRank 3 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO comm 0x55555c701d80 rank 2 nRanks 16 nNodes 2 localRanks 8 localRank 2 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 00/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 01/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 02/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO comm 0x55555c6f66f0 rank 9 nRanks 16 nNodes 2 localRanks 8 localRank 1 MNNVL 0
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Trees [0] 9/-1/-1->8->0 [1] -1/-1/-1->8->13 [2] 9/-1/-1->8->13 [3] 9/-1/-1->8->13 [4] 9/-1/-1->8->0 [5] -1/-1/-1->8->13 [6] 9/-1/-1->8->13 [7] 9/-1/-1->8->13 [8] 9/0/-1->8->-1 [9] -1/-1/-1->8->13 [10] 9/-1/-1->8->13 [11] 9/-1/-1->8->13 [12] 9/0/-1->8->-1 [13] -1/-1/-1->8->13 [14] 9/-1/-1->8->13 [15] 9/-1/-1->8->13 [16] 9/-1/-1->8->0 [17] -1/-1/-1->8->13 [18] 9/-1/-1->8->13 [19] 9/-1/-1->8->13 [20] 9/-1/-1->8->0 [21] -1/-1/-1->8->13 [22] 9/-1/-1->8->13 [23] 9/-1/-1->8->13 [24] 9/0/-1->8->-1 [25] -1/-1/-1->8->13 [26] 9/-1/-1->8->13 [27] 9/-1/-1->8->13 [28] 9/0/-1->8->-1 [29] -1/-1/-1->8->13 [30] 9/-1/-1->8->13 [31] 9/-1/-1->8->13
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 03/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO Trees [0] 6/-1/-1->3->2 [1] 6/-1/-1->3->2 [2] -1/-1/-1->3->2 [3] 6/-1/-1->3->2 [4] 6/-1/-1->3->2 [5] 6/-1/-1->3->2 [6] -1/-1/-1->3->2 [7] 6/-1/-1->3->2 [8] 6/-1/-1->3->2 [9] 6/-1/-1->3->2 [10] -1/-1/-1->3->2 [11] 6/-1/-1->3->2 [12] 6/-1/-1->3->2 [13] 6/-1/-1->3->2 [14] -1/-1/-1->3->2 [15] 6/-1/-1->3->2 [16] 6/-1/-1->3->2 [17] 6/-1/-1->3->2 [18] -1/-1/-1->3->2 [19] 6/-1/-1->3->2 [20] 6/-1/-1->3->2 [21] 6/-1/-1->3->2 [22] -1/-1/-1->3->2 [23] 6/-1/-1->3->2 [24] 6/-1/-1->3->2 [25] 6/-1/-1->3->2 [26] -1/-1/-1->3->2 [27] 6/-1/-1->3->2 [28] 6/-1/-1->3->2 [29] 6/-1/-1->3->2 [30] -1/-1/-1->3->2 [31] 6/-1/-1->3->2
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO Trees [0] 14/-1/-1->11->10 [1] 14/-1/-1->11->10 [2] -1/-1/-1->11->10 [3] 14/-1/-1->11->10 [4] 14/-1/-1->11->10 [5] 14/-1/-1->11->10 [6] -1/-1/-1->11->10 [7] 14/-1/-1->11->10 [8] 14/-1/-1->11->10 [9] 14/-1/-1->11->10 [10] -1/-1/-1->11->10 [11] 14/-1/-1->11->10 [12] 14/-1/-1->11->10 [13] 14/-1/-1->11->10 [14] -1/-1/-1->11->10 [15] 14/-1/-1->11->10 [16] 14/-1/-1->11->10 [17] 14/-1/-1->11->10 [18] -1/-1/-1->11->10 [19] 14/-1/-1->11->10 [20] 14/-1/-1->11->10 [21] 14/-1/-1->11->10 [22] -1/-1/-1->11->10 [23] 14/-1/-1->11->10 [24] 14/-1/-1->11->10 [25] 14/-1/-1->11->10 [26] -1/-1/-1->11->10 [27] 14/-1/-1->11->10 [28] 14/-1/-1->11->10 [29] 14/-1/-1->11->10 [30] -1/-1/-1->11->10 [31] 14/-1/-1->11->10
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO comm 0x55555c88ebe0 rank 5 nRanks 16 nNodes 2 localRanks 8 localRank 5 MNNVL 0
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 2/9/-1->1->-1 [2] 2/-1/-1->1->0 [3] 2/-1/-1->1->0 [4] 2/-1/-1->1->0 [5] 2/9/-1->1->-1 [6] 2/-1/-1->1->0 [7] 2/-1/-1->1->0 [8] 2/-1/-1->1->0 [9] 2/-1/-1->1->9 [10] 2/-1/-1->1->0 [11] 2/-1/-1->1->0 [12] 2/-1/-1->1->0 [13] 2/-1/-1->1->9 [14] 2/-1/-1->1->0 [15] 2/-1/-1->1->0 [16] 2/-1/-1->1->0 [17] 2/9/-1->1->-1 [18] 2/-1/-1->1->0 [19] 2/-1/-1->1->0 [20] 2/-1/-1->1->0 [21] 2/9/-1->1->-1 [22] 2/-1/-1->1->0 [23] 2/-1/-1->1->0 [24] 2/-1/-1->1->0 [25] 2/-1/-1->1->9 [26] 2/-1/-1->1->0 [27] 2/-1/-1->1->0 [28] 2/-1/-1->1->0 [29] 2/-1/-1->1->9 [30] 2/-1/-1->1->0 [31] 2/-1/-1->1->0
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NVLS Head  0:  0  8
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NVLS Head  1:  1  9
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO Trees [0] 10/-1/-1->9->8 [1] 10/-1/-1->9->1 [2] 10/-1/-1->9->8 [3] 10/-1/-1->9->8 [4] 10/-1/-1->9->8 [5] 10/-1/-1->9->1 [6] 10/-1/-1->9->8 [7] 10/-1/-1->9->8 [8] 10/-1/-1->9->8 [9] 10/1/-1->9->-1 [10] 10/-1/-1->9->8 [11] 10/-1/-1->9->8 [12] 10/-1/-1->9->8 [13] 10/1/-1->9->-1 [14] 10/-1/-1->9->8 [15] 10/-1/-1->9->8 [16] 10/-1/-1->9->8 [17] 10/-1/-1->9->1 [18] 10/-1/-1->9->8 [19] 10/-1/-1->9->8 [20] 10/-1/-1->9->8 [21] 10/-1/-1->9->1 [22] 10/-1/-1->9->8 [23] 10/-1/-1->9->8 [24] 10/-1/-1->9->8 [25] 10/1/-1->9->-1 [26] 10/-1/-1->9->8 [27] 10/-1/-1->9->8 [28] 10/-1/-1->9->8 [29] 10/1/-1->9->-1 [30] 10/-1/-1->9->8 [31] 10/-1/-1->9->8
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO NVLS Head  2:  6 14
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO NVLS Head  3:  7 15
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO Trees [0] -1/-1/-1->5->4 [1] 0/-1/-1->5->4 [2] 0/-1/-1->5->4 [3] 0/-1/-1->5->4 [4] -1/-1/-1->5->4 [5] 0/-1/-1->5->4 [6] 0/-1/-1->5->4 [7] 0/-1/-1->5->4 [8] -1/-1/-1->5->4 [9] 0/-1/-1->5->4 [10] 0/-1/-1->5->4 [11] 0/-1/-1->5->4 [12] -1/-1/-1->5->4 [13] 0/-1/-1->5->4 [14] 0/-1/-1->5->4 [15] 0/-1/-1->5->4 [16] -1/-1/-1->5->4 [17] 0/-1/-1->5->4 [18] 0/-1/-1->5->4 [19] 0/-1/-1->5->4 [20] -1/-1/-1->5->4 [21] 0/-1/-1->5->4 [22] 0/-1/-1->5->4 [23] 0/-1/-1->5->4 [24] -1/-1/-1->5->4 [25] 0/-1/-1->5->4 [26] 0/-1/-1->5->4 [27] 0/-1/-1->5->4 [28] -1/-1/-1->5->4 [29] 0/-1/-1->5->4 [30] 0/-1/-1->5->4 [31] 0/-1/-1->5->4
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] 3/-1/-1->2->1 [2] 3/-1/-1->2->1 [3] 3/-1/-1->2->1 [4] 3/-1/-1->2->1 [5] 3/-1/-1->2->1 [6] 3/-1/-1->2->1 [7] 3/-1/-1->2->1 [8] 3/-1/-1->2->1 [9] 3/-1/-1->2->1 [10] 3/-1/-1->2->1 [11] 3/-1/-1->2->1 [12] 3/-1/-1->2->1 [13] 3/-1/-1->2->1 [14] 3/-1/-1->2->1 [15] 3/-1/-1->2->1 [16] 3/-1/-1->2->1 [17] 3/-1/-1->2->1 [18] 3/-1/-1->2->1 [19] 3/-1/-1->2->1 [20] 3/-1/-1->2->1 [21] 3/-1/-1->2->1 [22] 3/-1/-1->2->1 [23] 3/-1/-1->2->1 [24] 3/-1/-1->2->1 [25] 3/-1/-1->2->1 [26] 3/-1/-1->2->1 [27] 3/-1/-1->2->1 [28] 3/-1/-1->2->1 [29] 3/-1/-1->2->1 [30] 3/-1/-1->2->1 [31] 3/-1/-1->2->1
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO Trees [0] 11/-1/-1->10->9 [1] 11/-1/-1->10->9 [2] 11/-1/-1->10->9 [3] 11/-1/-1->10->9 [4] 11/-1/-1->10->9 [5] 11/-1/-1->10->9 [6] 11/-1/-1->10->9 [7] 11/-1/-1->10->9 [8] 11/-1/-1->10->9 [9] 11/-1/-1->10->9 [10] 11/-1/-1->10->9 [11] 11/-1/-1->10->9 [12] 11/-1/-1->10->9 [13] 11/-1/-1->10->9 [14] 11/-1/-1->10->9 [15] 11/-1/-1->10->9 [16] 11/-1/-1->10->9 [17] 11/-1/-1->10->9 [18] 11/-1/-1->10->9 [19] 11/-1/-1->10->9 [20] 11/-1/-1->10->9 [21] 11/-1/-1->10->9 [22] 11/-1/-1->10->9 [23] 11/-1/-1->10->9 [24] 11/-1/-1->10->9 [25] 11/-1/-1->10->9 [26] 11/-1/-1->10->9 [27] 11/-1/-1->10->9 [28] 11/-1/-1->10->9 [29] 11/-1/-1->10->9 [30] 11/-1/-1->10->9 [31] 11/-1/-1->10->9
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02d:1920269:1924206 [0] NCCL INFO [Proxy Service] Device 0 CPU core 128
+hl3-dgx-b300-02d:1920269:1924195 [4] NCCL INFO [Proxy Service] Device 4 CPU core 137
+hl3-dgx-b300-02c:2156194:2160425 [6] NCCL INFO [Proxy Service UDS] Device 6 CPU core 18
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 04/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 05/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 06/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 07/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 08/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 09/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 10/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 11/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 12/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 13/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 14/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 15/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 16/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 17/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 18/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 19/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 20/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 21/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 22/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 23/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 24/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02d:1920269:1924205 [1] NCCL INFO [Proxy Service] Device 1 CPU core 31
+hl3-dgx-b300-02d:1920269:1924203 [3] NCCL INFO [Proxy Service] Device 3 CPU core 130
+hl3-dgx-b300-02c:2156194:2160428 [5] NCCL INFO [Proxy Service UDS] Device 5 CPU core 149
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 25/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 26/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 27/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 28/32 :  0  5  4  7  6  3  2  1  8 13 12 15 14 11 10  9
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 29/32 :  0  5  4  7  6  3  2  9  8 13 12 15 14 11 10  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 30/32 :  0  5  4  7 14 11 10  9  8 13 12 15  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Channel 31/32 :  0  5  4 15 14 11 10  9  8 13 12  7  6  3  2  1
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Trees [0] 1/8/-1->0->-1 [1] -1/-1/-1->0->5 [2] 1/-1/-1->0->5 [3] 1/-1/-1->0->5 [4] 1/8/-1->0->-1 [5] -1/-1/-1->0->5 [6] 1/-1/-1->0->5 [7] 1/-1/-1->0->5 [8] 1/-1/-1->0->8 [9] -1/-1/-1->0->5 [10] 1/-1/-1->0->5 [11] 1/-1/-1->0->5 [12] 1/-1/-1->0->8 [13] -1/-1/-1->0->5 [14] 1/-1/-1->0->5 [15] 1/-1/-1->0->5 [16] 1/8/-1->0->-1 [17] -1/-1/-1->0->5 [18] 1/-1/-1->0->5 [19] 1/-1/-1->0->5 [20] 1/8/-1->0->-1 [21] -1/-1/-1->0->5 [22] 1/-1/-1->0->5 [23] 1/-1/-1->0->5 [24] 1/-1/-1->0->8 [25] -1/-1/-1->0->5 [26] 1/-1/-1->0->5 [27] 1/-1/-1->0->5 [28] 1/-1/-1->0->8 [29] -1/-1/-1->0->5 [30] 1/-1/-1->0->5 [31] 1/-1/-1->0->5
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO P2P Chunksize set to 131072
+hl3-dgx-b300-02c:2156194:2160421 [4] NCCL INFO [Proxy Service] Device 4 CPU core 137
+hl3-dgx-b300-02c:2156194:2160426 [4] NCCL INFO [Proxy Service UDS] Device 4 CPU core 19
+hl3-dgx-b300-02c:2156194:2160422 [6] NCCL INFO [Proxy Service] Device 6 CPU core 12
+hl3-dgx-b300-02c:2156194:2160424 [7] NCCL INFO [Proxy Service UDS] Device 7 CPU core 144
+hl3-dgx-b300-02c:2156194:2160423 [1] NCCL INFO [Proxy Service] Device 1 CPU core 159
+hl3-dgx-b300-02c:2156194:2160427 [5] NCCL INFO [Proxy Service] Device 5 CPU core 20
+hl3-dgx-b300-02c:2156194:2160420 [7] NCCL INFO [Proxy Service] Device 7 CPU core 143
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Check P2P Type intraNodeP2pSupport 1 directMode 1
+hl3-dgx-b300-02c:2156194:2160431 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 152
+hl3-dgx-b300-02d:1920269:1924199 [6] NCCL INFO [Proxy Service UDS] Device 6 CPU core 14
+hl3-dgx-b300-02d:1920269:1924196 [6] NCCL INFO [Proxy Service] Device 6 CPU core 11
+hl3-dgx-b300-02c:2156194:2160433 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 26
+hl3-dgx-b300-02c:2156194:2160429 [3] NCCL INFO [Proxy Service] Device 3 CPU core 22
+hl3-dgx-b300-02c:2156194:2160435 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 3
+hl3-dgx-b300-02c:2156194:2160432 [2] NCCL INFO [Proxy Service] Device 2 CPU core 133
+hl3-dgx-b300-02c:2156194:2160434 [0] NCCL INFO [Proxy Service] Device 0 CPU core 2
+hl3-dgx-b300-02c:2156194:2160430 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 0
+hl3-dgx-b300-02d:1920269:1924197 [5] NCCL INFO [Proxy Service] Device 5 CPU core 140
+hl3-dgx-b300-02d:1920269:1924200 [4] NCCL INFO [Proxy Service UDS] Device 4 CPU core 19
+hl3-dgx-b300-02d:1920269:1924201 [5] NCCL INFO [Proxy Service UDS] Device 5 CPU core 143
+hl3-dgx-b300-02d:1920269:1924204 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 131
+hl3-dgx-b300-02d:1920269:1924202 [7] NCCL INFO [Proxy Service UDS] Device 7 CPU core 157
+hl3-dgx-b300-02d:1920269:1924198 [7] NCCL INFO [Proxy Service] Device 7 CPU core 156
+hl3-dgx-b300-02d:1920269:1924208 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 133
+hl3-dgx-b300-02d:1920269:1924209 [2] NCCL INFO [Proxy Service] Device 2 CPU core 16
+hl3-dgx-b300-02d:1920269:1924207 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 30
+hl3-dgx-b300-02d:1920269:1924210 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 145
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO ncclCommInitRank comm 0x55555c907a90 rank 13 nranks 16 cudaDev 5 nvmlDev 5 busId bc000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923663 [5] NCCL INFO Init timings - ncclCommInitRank: rank 13 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.01, allgathers 0.06, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO ncclCommInitRank comm 0x55555c98bf20 rank 14 nranks 16 cudaDev 6 nvmlDev 6 busId df000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923664 [6] NCCL INFO Init timings - ncclCommInitRank: rank 14 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.00, allgathers 0.05, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO ncclCommInitRank comm 0x55555c7ff170 rank 11 nranks 16 cudaDev 3 nvmlDev 3 busId 73000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923661 [3] NCCL INFO Init timings - ncclCommInitRank: rank 11 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.01, allgathers 0.09, topo 0.16, graphs 0.03, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO ncclCommInitRank comm 0x55555c6f66f0 rank 9 nranks 16 cudaDev 1 nvmlDev 1 busId 3c000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923659 [1] NCCL INFO Init timings - ncclCommInitRank: rank 9 nranks 16 total 33.79 (kernels 31.14, alloc 1.74, bootstrap 0.00, allgathers 0.05, topo 0.16, graphs 0.07, connections 0.62, rest 0.01)
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO ncclCommInitRank comm 0x55555c883600 rank 12 nranks 16 cudaDev 4 nvmlDev 4 busId 9a000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923662 [4] NCCL INFO Init timings - ncclCommInitRank: rank 12 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.01, allgathers 0.05, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO ncclCommInitRank comm 0x55555c77ac30 rank 10 nranks 16 cudaDev 2 nvmlDev 2 busId 62000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923660 [2] NCCL INFO Init timings - ncclCommInitRank: rank 10 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.01, allgathers 0.06, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO ncclCommInitRank comm 0x55555ca103b0 rank 15 nranks 16 cudaDev 7 nvmlDev 7 busId f0000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO ncclCommInitRank comm 0x55555c673ff0 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 1a000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02d:1920269:1923665 [7] NCCL INFO Init timings - ncclCommInitRank: rank 15 nranks 16 total 33.79 (kernels 31.14, alloc 1.73, bootstrap 0.00, allgathers 0.05, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02d:1920269:1923658 [0] NCCL INFO Init timings - ncclCommInitRank: rank 8 nranks 16 total 33.79 (kernels 31.13, alloc 1.74, bootstrap 0.01, allgathers 0.06, topo 0.16, graphs 0.07, connections 0.63, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO 32 coll channels, 32 collnet channels, 32 nvls channels, 32 p2p channels, 2 p2p channels per peer
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO CC Off, workFifoBytes 1048576
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO ncclCommInitRank comm 0x55555c7862c0 rank 3 nranks 16 cudaDev 3 nvmlDev 3 busId 73000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159855 [3] NCCL INFO Init timings - ncclCommInitRank: rank 3 nranks 16 total 33.29 (kernels 30.54, alloc 1.73, bootstrap 0.05, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.67, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO ncclCommInitRank comm 0x55555c67d840 rank 1 nranks 16 cudaDev 1 nvmlDev 1 busId 3c000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159853 [1] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 16 total 33.29 (kernels 30.54, alloc 1.74, bootstrap 0.05, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.68, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO ncclCommInitRank comm 0x55555c997500 rank 7 nranks 16 cudaDev 7 nvmlDev 7 busId f0000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159859 [7] NCCL INFO Init timings - ncclCommInitRank: rank 7 nranks 16 total 33.29 (kernels 30.54, alloc 1.74, bootstrap 0.05, allgathers 0.00, topo 0.21, graphs 0.07, connections 0.68, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO ncclCommInitRank comm 0x55555c701d80 rank 2 nranks 16 cudaDev 2 nvmlDev 2 busId 62000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159854 [2] NCCL INFO Init timings - ncclCommInitRank: rank 2 nranks 16 total 33.29 (kernels 30.54, alloc 1.74, bootstrap 0.05, allgathers 0.01, topo 0.20, graphs 0.07, connections 0.67, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO ncclCommInitRank comm 0x55555c5fb5a0 rank 0 nranks 16 cudaDev 0 nvmlDev 0 busId 1a000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO ncclCommInitRank comm 0x55555c88ebe0 rank 5 nranks 16 cudaDev 5 nvmlDev 5 busId bc000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159857 [5] NCCL INFO Init timings - ncclCommInitRank: rank 5 nranks 16 total 33.29 (kernels 30.53, alloc 1.74, bootstrap 0.06, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.67, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO ncclCommInitRank comm 0x55555c913070 rank 6 nranks 16 cudaDev 6 nvmlDev 6 busId df000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159852 [0] NCCL INFO Init timings - ncclCommInitRank: rank 0 nranks 16 total 33.29 (kernels 30.54, alloc 1.74, bootstrap 0.06, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.68, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO ncclCommInitRank comm 0x55555c80a750 rank 4 nranks 16 cudaDev 4 nvmlDev 4 busId 9a000 commId 0xc4ceb37b17b0f449 - Init COMPLETE
+hl3-dgx-b300-02c:2156194:2159858 [6] NCCL INFO Init timings - ncclCommInitRank: rank 6 nranks 16 total 33.29 (kernels 30.54, alloc 1.73, bootstrap 0.06, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.68, rest 0.00)
+hl3-dgx-b300-02c:2156194:2159856 [4] NCCL INFO Init timings - ncclCommInitRank: rank 4 nranks 16 total 33.29 (kernels 30.54, alloc 1.74, bootstrap 0.05, allgathers 0.01, topo 0.21, graphs 0.07, connections 0.68, rest 0.00)
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)       
+hl3-dgx-b300-02c:2156194:2160450 [5] NCCL INFO NVLS comm 0x55555c88ebe0 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO NVLS comm 0x55555c913070 headRank 2 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO NVLS comm 0x55555c997500 headRank 3 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160453 [2] NCCL INFO NVLS comm 0x55555c701d80 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160451 [4] NCCL INFO NVLS comm 0x55555c80a750 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160452 [3] NCCL INFO NVLS comm 0x55555c7862c0 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO NVLS comm 0x55555c67d840 headRank 1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO NVLS comm 0x55555c5fb5a0 headRank 0 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO NVLS comm 0x55555c98bf20 headRank 2 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924223 [5] NCCL INFO NVLS comm 0x55555c907a90 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO NVLS comm 0x55555ca103b0 headRank 3 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924224 [4] NCCL INFO NVLS comm 0x55555c883600 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924225 [3] NCCL INFO NVLS comm 0x55555c7ff170 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO NVLS comm 0x55555c6f66f0 headRank 1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924226 [2] NCCL INFO NVLS comm 0x55555c77ac30 headRank -1 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO NVLS comm 0x55555c673ff0 headRank 0 nHeads 4 buffSize 1048576 nvlsPerRankSize 67108864 nvlsTotalSize 268435456
+hl3-dgx-b300-02d:1920269:1924226 [2] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924224 [4] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924223 [5] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924225 [3] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924230 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 0
+hl3-dgx-b300-02d:1920269:1924231 [6] NCCL INFO [Proxy Progress] Device 6 CPU core 143
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 00/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 00/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 01/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924232 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 154
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 00/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924233 [7] NCCL INFO [Proxy Progress] Device 7 CPU core 157
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 00/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 02/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 01/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 01/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 03/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 02/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 04/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 01/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 03/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 05/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 02/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 04/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 06/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 05/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 07/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 06/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 02/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 08/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 09/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 07/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 03/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 03/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 08/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 10/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 04/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 04/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 09/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 11/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 05/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 10/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 12/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 06/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 13/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 11/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 07/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 05/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 14/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 12/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 08/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 06/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 15/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 13/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 09/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 07/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 16/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 10/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 14/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 08/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 17/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 11/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 15/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 09/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160451 [4] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160452 [3] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160453 [2] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160450 [5] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 18/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 12/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 16/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 10/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 19/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 17/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 11/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 20/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 18/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 13/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 12/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 21/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 19/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 14/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 13/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 22/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 20/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 15/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 14/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 23/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 21/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 16/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 15/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 24/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 22/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 17/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 16/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 25/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 23/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 18/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 17/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 26/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 24/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 19/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 18/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 27/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 25/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 20/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 19/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 28/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 26/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 21/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 20/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 29/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 27/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 22/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 21/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 30/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 28/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 23/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 22/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 31/0 : 1[1] -> 9[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 29/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 24/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 23/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 00/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 25/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 30/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 24/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 01/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 26/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 31/0 : 7[7] -> 15[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 02/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 25/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 27/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 00/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 03/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 26/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 01/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 28/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 04/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 02/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 05/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 03/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 06/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 04/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 07/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 05/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 08/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 06/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 09/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 07/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 10/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 11/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 08/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 12/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 09/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 13/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 10/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 14/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 11/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 15/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 12/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 16/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 13/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 17/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 14/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 18/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 15/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 16/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 19/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 17/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 20/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 21/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 18/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 22/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 19/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 23/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 20/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 24/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 21/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 22/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 25/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 26/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 23/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 27/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 24/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 28/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 25/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 29/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 26/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 30/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 27/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Channel 31/0 : 9[1] -> 1[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 28/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 29/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 30/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Channel 31/0 : 15[7] -> 7[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 27/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 28/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 29/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 29/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 30/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 30/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 31/0 : 0[0] -> 8[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 00/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 31/0 : 6[6] -> 14[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 01/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 00/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 02/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 01/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 03/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 02/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 04/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 03/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 05/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 04/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 05/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 06/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 07/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 06/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 08/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 07/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 09/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 08/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 10/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 09/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 11/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 10/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 12/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 11/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 13/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 12/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 14/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 13/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 15/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 14/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 16/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 15/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 17/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 16/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 18/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 17/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 19/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 18/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 20/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 19/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 21/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 20/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 22/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 21/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 23/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 22/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 24/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 23/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 25/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 24/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 26/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 25/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 27/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 26/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 28/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 27/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 29/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 28/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 30/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 29/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Channel 31/0 : 8[0] -> 0[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 30/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Channel 31/0 : 14[6] -> 6[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160458 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 0
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 00/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160459 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 3
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 00/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 01/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 01/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 02/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 03/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 02/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 04/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 03/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 05/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 04/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 05/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 06/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 06/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 07/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 08/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 07/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 09/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 08/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 10/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 09/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 11/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 10/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 12/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 11/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 13/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 12/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 14/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 13/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 15/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 14/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 16/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 15/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 17/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 16/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 18/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 17/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 19/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 18/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 20/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 19/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 21/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 20/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 22/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 21/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 23/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 22/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 24/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 23/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 25/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 24/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 26/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 25/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 27/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 26/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 28/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 27/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 29/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 28/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 30/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 29/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 31/0 : 9[1] -> 1[1] [receive] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 30/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160460 [6] NCCL INFO [Proxy Progress] Device 6 CPU core 14
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 00/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 31/0 : 8[0] -> 0[0] [receive] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 01/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 00/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 00/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160461 [7] NCCL INFO [Proxy Progress] Device 7 CPU core 146
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 00/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 02/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 01/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 01/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 03/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 02/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 01/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 04/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 02/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 03/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 05/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 02/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 04/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 03/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 05/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 06/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 03/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 04/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 06/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 07/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 07/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 08/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 04/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 05/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 08/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 09/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 05/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 09/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 06/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 10/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 10/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 11/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 06/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 07/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 11/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 12/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 07/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 12/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 08/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 13/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 13/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 14/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 08/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 09/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 14/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 15/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 09/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 15/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 10/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 16/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 16/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 17/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 10/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 11/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 17/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 18/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 18/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 11/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 12/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 19/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 19/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 20/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 12/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 20/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 13/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 21/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 21/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 13/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 14/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 22/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 22/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 23/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 14/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 23/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 15/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 24/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 24/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 15/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 25/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 16/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 25/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 26/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 16/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 26/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 17/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 27/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 27/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 17/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 18/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 28/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 28/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 29/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 29/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 18/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 19/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 30/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 30/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 19/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 20/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Channel 31/0 : 0[0] -> 8[0] [send] via NET/IBext_v9/4/GDRDMA
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Channel 31/0 : 1[1] -> 9[1] [send] via NET/IBext_v9/5/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 20/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 21/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 21/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 22/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 22/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 23/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 23/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 24/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 24/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 25/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 25/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 26/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 26/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 27/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 27/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 28/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 28/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 29/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 29/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 30/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 30/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 31/0 : 15[7] -> 7[7] [receive] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 31/0 : 14[6] -> 6[6] [receive] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 00/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 00/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 01/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 01/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 02/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 02/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 03/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 03/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 04/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 04/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 05/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 05/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 06/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 06/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 07/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 07/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 08/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 08/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 09/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 09/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 10/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 10/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 11/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 11/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 12/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 12/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 13/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 13/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 14/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 14/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 15/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 15/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 16/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 16/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 17/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 17/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 18/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 18/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 19/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 19/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 20/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 20/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 21/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 21/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 22/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 22/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 23/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 23/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 24/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 24/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 25/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 25/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 26/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 26/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 27/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 27/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 28/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 28/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 29/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 29/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 30/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 30/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Channel 31/0 : 7[7] -> 15[7] [send] via NET/IBext_v9/7/GDRDMA
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Channel 31/0 : 6[6] -> 14[6] [send] via NET/IBext_v9/6/GDRDMA
+hl3-dgx-b300-02d:1920269:1924228 [0] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160455 [0] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924221 [7] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160448 [7] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924227 [1] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160454 [1] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02c:2156194:2160449 [6] NCCL INFO Connected NVLS tree
+hl3-dgx-b300-02d:1920269:1924222 [6] NCCL INFO Connected NVLS tree
+  1073741824     268435456     float     sum      -1   4013.6  267.52  501.60      0   3931.2  273.13  512.13      0
+  2147483648     536870912     float     sum      -1   7537.4  284.91  534.20      0   7627.1  281.56  527.93      0
+  4294967296    1073741824     float     sum      -1    15133  283.81  532.15      0    15275  281.17  527.20      0
+  8589934592    2147483648     float     sum      -1    30799  278.90  522.95      0    30553  281.15  527.15      0
+ 17179869184    4294967296     float     sum      -1    60354  284.65  533.72      0    61311  280.21  525.39      0
+hl3-dgx-b300-02c:2156194:2161443 [0] NCCL INFO comm 0x55555c5fb5a0 rank 0 nranks 16 cudaDev 0 busId 1a000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [0] NCCL INFO comm 0x55555c673ff0 rank 8 nranks 16 cudaDev 0 busId 1a000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [7] NCCL INFO comm 0x55555ca103b0 rank 15 nranks 16 cudaDev 7 busId f0000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [7] NCCL INFO comm 0x55555c997500 rank 7 nranks 16 cudaDev 7 busId f0000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [6] NCCL INFO comm 0x55555c98bf20 rank 14 nranks 16 cudaDev 6 busId df000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [6] NCCL INFO comm 0x55555c913070 rank 6 nranks 16 cudaDev 6 busId df000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [5] NCCL INFO comm 0x55555c907a90 rank 13 nranks 16 cudaDev 5 busId bc000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [5] NCCL INFO comm 0x55555c88ebe0 rank 5 nranks 16 cudaDev 5 busId bc000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [4] NCCL INFO comm 0x55555c883600 rank 12 nranks 16 cudaDev 4 busId 9a000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [4] NCCL INFO comm 0x55555c80a750 rank 4 nranks 16 cudaDev 4 busId 9a000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [3] NCCL INFO comm 0x55555c7ff170 rank 11 nranks 16 cudaDev 3 busId 73000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [2] NCCL INFO comm 0x55555c77ac30 rank 10 nranks 16 cudaDev 2 busId 62000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [3] NCCL INFO comm 0x55555c7862c0 rank 3 nranks 16 cudaDev 3 busId 73000 - Destroy COMPLETE
+hl3-dgx-b300-02d:1920269:1925655 [1] NCCL INFO comm 0x55555c6f66f0 rank 9 nranks 16 cudaDev 1 busId 3c000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [2] NCCL INFO comm 0x55555c701d80 rank 2 nranks 16 cudaDev 2 busId 62000 - Destroy COMPLETE
+hl3-dgx-b300-02c:2156194:2161443 [1] NCCL INFO comm 0x55555c67d840 rank 1 nranks 16 cudaDev 1 busId 3c000 - Destroy COMPLETE
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 524.442 
+#
+

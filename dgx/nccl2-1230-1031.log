@@ -1,0 +1,31 @@
+[2026-12-30T10:31:59.390] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:31:59.480] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:31:59.663] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+[2026-12-30T10:31:59.768] error: couldn't chdir to `/root/temp/dgx': No such file or directory: going to /tmp instead
+pyxis: imported docker image: docker://brightcomputing/nccl-test:25.02-py3-x86
+pyxis: imported docker image: docker://brightcomputing/nccl-test:25.02-py3-x86
+[2026-12-30T10:33:24.354] error: pyxis: container start failed with error code: 1
+[2026-12-30T10:33:24.354] error: pyxis: printing enroot log file:
+[2026-12-30T10:33:24.354] error: pyxis:     enroot-mount: failed to mount: /dev/infiniband/rdma_cm at /raid/enroot/0/pyxis_nccl-test/dev/infiniband/rdma_cm: No such file or directory
+[2026-12-30T10:33:24.354] error: pyxis:     [ERROR] /etc/enroot/hooks.d/99-mellanox.sh exited with return code 1
+[2026-12-30T10:33:24.354] error: pyxis: container was not started successfully by another task
+[2026-12-30T10:33:24.354] error: spank: required plugin spank_pyxis.so: task_init() failed with rc=-1
+[2026-12-30T10:33:24.354] error: Failed to invoke spank plugin stack
+srun: error: hl3-dgx-b300-02d: task 1: Exited with exit code 1
+[1798601621.948552] [hl3-dgx-b300-02c:2028863:0]     ucp_context.c:1263 UCX  WARN  network device 'bond0' is not available, please use one or more of: 'bond0.242'(tcp), 'eno1'(tcp), 'lo'(tcp), 'mlx5_105:1'(ib), 'mlx5_106:1'(ib), 'mlx5_10:1'(ib), 'mlx5_11:1'(ib), 'mlx5_13:1'(gga), 'mlx5_13:1'(ib), 'mlx5_1:1'(ib), 'mlx5_2:1'(ib), 'mlx5_3:1'(ib), 'mlx5_48:1'(ib), 'mlx5_49:1'(ib), 'mlx5_4:1'(ib), 'mlx5_66:1
+[1798601621.948573] [hl3-dgx-b300-02c:2028863:0]     ucp_context.c:1524 UCX  ERROR no usable transports/devices (asked tcp on network:bond0 )
+--------------------------------------------------------------------------
+No components were able to be opened in the pml framework.
+
+This typically means that either no components of this type were
+installed, or none of the installed components can be loaded.
+Sometimes this means that shared libraries required by these
+components are unable to be found/loaded.
+
+  Host:      hl3-dgx-b300-02c
+  Framework: pml
+--------------------------------------------------------------------------
+[hl3-dgx-b300-02c:2028863] PML ucx cannot be selected
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-30T10:33:41.961] error: *** STEP 11.0 ON hl3-dgx-b300-02c CANCELLED AT 2026-12-30T10:33:41 DUE to SIGNAL Killed ***
+srun: error: hl3-dgx-b300-02c: task 0: Exited with exit code 1
