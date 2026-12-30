@@ -1,0 +1,60 @@
+Anh bổ sung mã **`MTC40F2046S1RC64BH1*`** vào `ExpectedPartNumbers` để nhận cả hai phiên bản `2SKK` và `2XCC`, đồng thời giữ nguyên các mã RAM hiện có.
+
+### 1. Backup và bổ sung mã RAM
+
+Chạy trên DGX `02c` trước:
+
+```bash
+FILE=/etc/nvsm/platforms/plat_def_dgxb300.yaml
+
+cp -an "$FILE" "${FILE}.bak"
+
+sed -i '/ExpectedPartNumbers:.*MTC40F2046S1RC64BD2/ {
+    /MTC40F2046S1RC64BH1/! s/\][[:space:]]*$/, "MTC40F2046S1RC64BH1*"]/
+}' "$FILE"
+```
+
+### 2. Kiểm tra kết quả
+
+```bash
+grep 'ExpectedPartNumbers' "$FILE"
+```
+
+Kết quả mong muốn:
+
+```yaml
+ExpectedPartNumbers: ["M321R8GA0EB2-*", "HMCG94AHBRA48*", "MTC40F2046S1RC64BD2*", "MTC40F2046S1RC64BH1*"]
+```
+
+Kiểm tra cú pháp YAML:
+
+```bash
+python3 -c "import yaml; yaml.safe_load(open('$FILE')); print('YAML OK')"
+```
+
+### 3. Chạy lại Health Check
+
+```bash
+nvsm show health
+```
+
+Kỳ vọng:
+
+```text
+Verify installed DIMM memory sticks........ Healthy
+Verify DIMM part number................... Healthy
+Verify DIMM vendors....................... Healthy
+Verify DIMM vendors consistency........... Healthy
+```
+
+Chưa cần restart NVSM hoặc reboot node. Kiểm tra kết quả trước.
+
+### 4. Rollback nếu cần
+
+```bash
+cp -a "${FILE}.bak" "$FILE"
+```
+
+**Lưu ý:** Đây là thay đổi danh sách linh kiện được chấp nhận cục bộ, chưa phải xác nhận hỗ trợ chính thức từ NVIDIA. Các bài kiểm tra DIMM khác vẫn được giữ nguyên. Lỗi PCI `0x101E` vẫn cần xử lý riêng.
+
+Nếu thành công trên `02c`, nên áp dụng tương tự vào BCM software image để cấu hình được duy trì khi reprovision node.
