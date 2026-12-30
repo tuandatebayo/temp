@@ -1,0 +1,67 @@
+root@hl3-dgx-b300-02c:~# nvsm show health --help
+usage: nvsm show health [-h|--help] [-o OUTPUT] [--with_callhome]
+
+NVIDIA System Information
+
+options:
+  -h, --help            show this help message and exit
+  -o [OUTPUT], --output [OUTPUT]
+                        File path in which to write output.
+  -wch, --with_callhome
+                        Dial callhome on unhealthy status.
+  -lgh, --legacy_health
+                        Run old nvsm health.
+  -c, --cached          Run nvsm show health with cached result on single node
+  -r, --refresh         Run nvsm show health with force refresh result on multinode
+  -swh, --software_health
+                        Run nvsm show software health.
+root@hl3-dgx-b300-02c:~# grep -rniE 'MTC40F2046S1RC64BD2|Verify DIMM part number' /etc/nvsm /opt/nvidia /usr/share/nvsm /usr/lib/python3/dist-packages/
+/etc/nvsm/platforms/plat_def_dgxb300_busbar.yaml:937:          ExpectedPartNumbers: ["M321R8GA0EB2-*", "HMCG94AHBRA48*", "MTC40F2046S1RC64BD2*"]
+/etc/nvsm/platforms/plat_def_dgxb300.yaml:1221:          ExpectedPartNumbers: ["M321R8GA0EB2-*", "HMCG94AHBRA48*", "MTC40F2046S1RC64BD2*"]
+/usr/lib/python3/dist-packages/nvsmhealth/modules/dimm.py:106:    .title('Verify DIMM part number') \
+grep: /usr/lib/python3/dist-packages/nvsm/backend/__pycache__/health.cpython-312.pyc: binary file matches
+/usr/lib/python3/dist-packages/nvsm/backend/health.py:631:                            "Verify DIMM part number",
+/usr/lib/python3/dist-packages/nvsm/backend/health.py:698:                            "Verify DIMM part number",
+root@hl3-dgx-b300-02c:~# dpkg -l | grep -i nvsm
+ii  nvsm                                        25.09.07                                      amd64        REST API services for DGX System Management
+root@hl3-dgx-b300-02c:~# find /etc /opt /usr/share -iname '*nvsm*'
+/etc/systemd/system/multi-user.target.wants/nvsm.service
+/etc/systemd/system/nvsm.service.wants
+/etc/systemd/system/nvsm.service.wants/nvsm-mqtt.service
+/etc/systemd/system/nvsm.service.wants/nvsm-core.service
+/etc/systemd/system/nvsm.service.wants/nvsm-notifier.service
+/etc/systemd/system/nvsm.service.wants/nvsm-api-gateway.service
+/etc/nvsm
+/etc/nvsm/nvsm-ca.srl
+/etc/nvsm/nvsm-server.crt
+/etc/nvsm/nvsmfwupd_platform_components.yaml
+/etc/nvsm/nvsm-services.json
+/etc/nvsm/nvsm-perpetual.jwt
+/etc/nvsm/nvsm-mqtt.config
+/etc/nvsm/nvsm-ca.crt
+/etc/nvsm/nvsm-ca.key
+/etc/nvsm/mn-nvsm-mqtt.config
+/etc/nvsm/nvsm.config
+/etc/nvsm/nvsm-exporter
+/etc/nvsm/nvsm-server.csr
+/etc/nvsm/grafana/dashboards/nvsm_node.json
+/etc/nvsm/nvsm-server.key
+/etc/nvsm/dshm/nvsm_dshm.env
+/etc/nvsm/dshm/nvsm_dshm.cfg
+/usr/share/man/man1/nvsm_dumphealth.1
+/usr/share/man/man1/nvsm_set.1
+/usr/share/man/man1/nvsm_create.1
+/usr/share/man/man1/nvsm_cd.1
+/usr/share/man/man1/nvsm_safe-restart.1
+/usr/share/man/man1/nvsm.1
+/usr/share/man/man1/nvsm_start.1
+/usr/share/man/man1/nvsm_lock.1
+/usr/share/man/man1/nvsm-health.1
+/usr/share/man/man1/nvsm_show.1
+/usr/share/man/man1/nvsm_stress.1
+/usr/share/doc/nvsm
+/usr/share/nvsm
+/usr/share/nvsm/doc/python-sdk/NVSMApi.md
+/usr/share/nvsm/doc/python-sdk/NvsmConfigPostRequest.md
+root@hl3-dgx-b300-02c:~# find /cm/local/apps/cmd/ -iname '*nvsm'
+root@hl3-dgx-b300-02c:~#
