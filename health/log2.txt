@@ -1,0 +1,352 @@
+root@hl3-dgx-b300-02c:~# ibv_devinfo -d "$(ls /sys/class/net/ibo6/device/infiniband/)"
+hca_id: mlx5_15
+        transport:                      InfiniBand (0)
+        fw_ver:                         40.49.1118
+        node_guid:                      4449:c003:00d5:c09e
+        sys_image_guid:                 4449:c003:00d5:c09e
+        vendor_id:                      0x02c9
+        vendor_part_id:                 4131
+        hw_ver:                         0x0
+        board_id:                       NVD0000000072
+        phys_port_cnt:                  1
+                port:   1
+                        state:                  PORT_ACTIVE (4)
+                        max_mtu:                4096 (5)
+                        active_mtu:             4096 (5)
+                        sm_lid:                 1
+                        port_lid:               40
+                        port_lmc:               0x00
+                        link_layer:             InfiniBand
+
+root@hl3-dgx-b300-02c:~# saquery -C  "$(ls /sys/class/net/ibo6/device/infiniband/)" -P 1 -g
+MCMemberRecord group dump:
+                MGID....................ff12:401b:ffff::1
+                Mlid....................0xC002
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:401b:ffff::ffff:ffff
+                Mlid....................0xC000
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1
+                Mlid....................0xC001
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::2
+                Mlid....................0xC004
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff00:0
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff3a:88c0
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff3a:8c60
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:537a
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:538a
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:539a
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:53aa
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:53ba
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:53ca
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:53da
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff59:53ea
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b42
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b52
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b62
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b72
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b82
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4b92
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4ba2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:4bb2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:94c2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:94d2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:94e2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:94f2
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:9502
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:9512
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:9522
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff5b:9532
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db16
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db26
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db36
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db46
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db56
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db66
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db76
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ff73:db86
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c09e
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0ae
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0be
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0ce
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0de
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0ee
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c0fe
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+MCMemberRecord group dump:
+                MGID....................ff12:601b:ffff::1:ffd5:c10e
+                Mlid....................0xC003
+                Mtu.....................0x84
+                pkey....................0xFFFF
+                Rate....................0x82
+                SL......................0x0
+root@hl3-dgx-b300-02c:~# journalctl -k -b | grep -iE 'mtu|ipoib'
+root@hl3-dgx-b300-02c:~#
