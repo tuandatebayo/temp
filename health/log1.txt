@@ -1,0 +1,106 @@
+root@hl3-dgx-b300-02c:~# nvsm show health
+Running standard show health
+
+Info
+----
+Timestamp           :     Wed Dec 30 15:11:56 +07 2026
+Version             :     25.09.07
+
+Checks
+------
+Check for Unsupported PCI devices.................................... Unhealthy
+    ETH[0000:97:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:b9:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:ed:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:39:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:17:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:dc:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:70:00.1]: DeviceID 0x101E is not in [0x1023]
+    ETH[0000:5f:00.1]: DeviceID 0x101E is not in [0x1023]
+        Warning: Found unsupported hardware configuration in the machine.
+                 Hence skipping health checks for all the PCIe devices.
+                 Please remove these unsupported devices.
+Verify installed DIMM memory sticks.................................. Healthy
+Verify DIMM part number.............................................. Healthy
+Verify DIMM vendors.................................................. Healthy
+Verify DIMM vendors consistency...................................... Healthy
+Verify chassis [Serial:1954026000173] fan presence................... Healthy
+Number of logical CPU cores[256]..................................... Healthy
+    Observed 256 logical CPU cores, matching expectations
+Status of volumes.................................................... Healthy
+Check SMART status of NVMe devices................................... Healthy
+Verify chassis [Serial:1954026000173] power supply presence.......... Healthy
+Check PSU Info (Vendor, Model) for Consistency....................... Healthy
+NVIDIA Driver Version [580.173.02]
+Check BMC sensor thresholds for chassis [Serial: 1954026000173] ..... Healthy
+    Checked 284 sensor values against BMC thresholds.
+BMC Firmware Revision [1.02.08]
+HGX Management Controller Firmware Revision [Version Unavailable]
+BaseOS Version [7.5.0]
+BIOS Version [01.01.03]
+Linux kernel version [6.8.0-149-generic]
+System Uptime [up 1 week, 4 hours, 43 minutes]
+Serial Number [1954026000173]
+Chassis [1954026000173] Power Supply Info
+    [PSU0] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016313L8] Firmware[Firmware Error]
+    [PSU1] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016315SE] Firmware[Firmware Error]
+    [PSU2] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016285A5] Firmware[Firmware Error]
+    [PSU3] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016282BX] Firmware[Firmware Error]
+    [PSU4] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016314N7] Firmware[Firmware Error]
+    [PSU5] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016312EN] Firmware[Firmware Error]
+    [PSU6] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016313M3] Firmware[Firmware Error]
+    [PSU7] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016313P4] Firmware[Firmware Error]
+    [PSU8] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R0401628247] Firmware[Firmware Error]
+    [PSU9] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R0401628253] Firmware[Firmware Error]
+    [PSU10] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016314JQ] Firmware[Firmware Error]
+    [PSU11] Vendor[Liteon Power] Model[SP-2552-6R] Serial[6PL6R04016312QH] Firmware[Firmware Error]
+
+System Summary
+--------------
+    Product Name:DGXB300
+    Manufacturer:NVIDIA
+    Serial Number:1954026000173
+    Uptime:up 1 week, 4 hours, 43 minutes
+
+MotherBoard:
+    BIOS Version:01.01.03
+    Serial Number:5550B902000163996E
+
+BMC:
+    Firmware Version:1.02.08
+    IPMI Version:2.0
+
+HGX Management Controller:
+    Product Name:GPU Base board
+    Firmware Version:Version Unavailable
+
+GPU:
+    NVIDIA Driver Version:580.173.02
+    Product Name:NVIDIA B300 SXM6 AC
+    VBIOS Version(s):97.10.86.00.0D
+
+Software:
+    BaseOS Version:7.5.0
+    Kernel Version:6.8.0-149-generic
+    OS Version:Ubuntu 24.04.4 LTS (Noble Numbat)
+
+Health Summary
+--------------
+
+11 out of 12 checks are healthy
+1 out of 12 checks are unhealthy
+0 out of 12 checks are unknown
+0 out of 12 checks are informational
+0 out of 12 checks are disabled
+0 out of 12 checks are skipped
+Overall system status is unhealthy
+
+Problem detected.
+
+
+1. Please run 'sudo nvsm dump health'
+2. Please open a case with NVIDIA Enterprise Support at this address https://nvid.nvidia.com/dashboard/
+3. Attach the log file from /tmp/nvsm-health-<hostname>-<timestamp>.tar.xz
+100.0% [=========================================]
+Status: Unhealthy
+root@hl3-dgx-b300-02c:~#
