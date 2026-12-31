@@ -1,15 +1,27 @@
-findmnt /boot/efi
+echo "===== NVSM VOLUMES ====="
+nvsm show volumes
 
+echo "===== EFI BOOT ENTRY ====="
+efibootmgr -v
+
+echo "===== EFI PARTITIONS ====="
 lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS,PARTUUID
 
+echo "===== EFI FILES ====="
 ls -lhR /boot/efi/EFI/
 
+echo "===== GRUB PACKAGES ====="
+dpkg -l | grep -E 'grub|shim'
+
+echo "===== GRUB CONFIG ====="
+ls -lh /boot/grub/grub.cfg
+cat /etc/default/grub
+
+echo "===== EFI FREE SPACE ====="
+df -h /boot/efi
+
+echo "===== DGX BOOT TOOLS ====="
+dpkg -l | grep -Ei 'dgx|nvsm|efiboot|mdadm'
+
+echo "===== RAID ====="
 cat /proc/mdstat
-
-uname -r
-
-ls -lh /boot/vmlinuz* /boot/initrd*
-
-grub-probe --target=fs_uuid /
-
-grub-probe --target=fs_uuid /boot
