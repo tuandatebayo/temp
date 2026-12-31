@@ -1,29 +1,15 @@
-echo "===== SECURE BOOT ====="
-mokutil --sb-state
+findmnt /boot/efi
 
-echo "===== GRUB CONFIG ====="
-ls -lah /etc/grub.d/
-cat /etc/default/grub
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS,PARTUUID
 
-echo "===== BCM GRUB ====="
-cat /etc/grub.d/50_pxe
+ls -lhR /boot/efi/EFI/
 
-echo "===== EFI FILES ====="
-ls -lah /usr/lib/shim/
-ls -lah /usr/lib/grub/x86_64-efi-signed/
-
-echo "===== RAID STATUS ====="
 cat /proc/mdstat
 
-echo "===== INITRAMFS ====="
-lsinitramfs /boot/initrd.img-6.8.0-149-generic | \
-grep -E 'mdadm|raid1\.ko|nvme\.ko|md-mod\.ko'
-
-echo "===== CURRENT KERNEL ====="
 uname -r
-cat /proc/cmdline
 
-echo "===== GRUB PROBE ====="
+ls -lh /boot/vmlinuz* /boot/initrd*
+
 grub-probe --target=fs_uuid /
+
 grub-probe --target=fs_uuid /boot
-grub-probe --target=abstraction /boot
