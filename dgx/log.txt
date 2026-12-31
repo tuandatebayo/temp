@@ -1,27 +1,19 @@
-echo "===== NVSM VOLUMES ====="
-nvsm show volumes
+echo "===== GPT DISK 1 ====="
+sgdisk -i 1 /dev/nvme1n1
 
-echo "===== EFI BOOT ENTRY ====="
-efibootmgr -v
-
-echo "===== EFI PARTITIONS ====="
-lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS,PARTUUID
-
-echo "===== EFI FILES ====="
-ls -lhR /boot/efi/EFI/
-
-echo "===== GRUB PACKAGES ====="
-dpkg -l | grep -E 'grub|shim'
+echo "===== GPT DISK 2 ====="
+sgdisk -i 1 /dev/nvme4n1
 
 echo "===== GRUB CONFIG ====="
-ls -lh /boot/grub/grub.cfg
-cat /etc/default/grub
+cat /boot/grub/grub.cfg
 
-echo "===== EFI FREE SPACE ====="
-df -h /boot/efi
+echo "===== KERNEL PARAMETERS ====="
+cat /proc/cmdline
+grep -E '^GRUB_CMDLINE' /etc/default/grub
 
-echo "===== DGX BOOT TOOLS ====="
-dpkg -l | grep -Ei 'dgx|nvsm|efiboot|mdadm'
+echo "===== SIGNED EFI ====="
+ls -lh /usr/lib/shim/
+ls -lh /usr/lib/grub/x86_64-efi-signed/
 
 echo "===== RAID ====="
 cat /proc/mdstat
