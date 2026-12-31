@@ -1,19 +1,16 @@
-echo "===== GPT DISK 1 ====="
-sgdisk -i 1 /dev/nvme1n1
+1. Tắt monitoring và notification cho cả hai EFI
+Chạy trực tiếp trên node 6 bằng root:
+EFI_UUIDS="c77d588c-7cc5-4bac-881b-9fdf4dca7e3d,b1e58b85-575c-41d9-983f-2ad949db389c"
 
-echo "===== GPT DISK 2 ====="
-sgdisk -i 1 /dev/nvme4n1
+nvsm set /systems/localhost/storage/policy volume_mute_monitoring="$EFI_UUIDS"
 
-echo "===== GRUB CONFIG ====="
-cat /boot/grub/grub.cfg
+nvsm set /systems/localhost/storage/policy volume_mute_notification="$EFI_UUIDS"
 
-echo "===== KERNEL PARAMETERS ====="
-cat /proc/cmdline
-grep -E '^GRUB_CMDLINE' /etc/default/grub
+2. Kiểm tra cấu hình
+nvsm show /systems/localhost/storage/policy
 
-echo "===== SIGNED EFI ====="
-ls -lh /usr/lib/shim/
-ls -lh /usr/lib/grub/x86_64-efi-signed/
-
-echo "===== RAID ====="
-cat /proc/mdstat
+Đảm bảo hai thuộc tính volume_mute_monitoring và volume_mute_notification đều chứa đủ hai UUID.
+3. Kiểm tra cảnh báo sau 120 giây
+sleep 120
+nvsm show alerts
+nvsm show health
